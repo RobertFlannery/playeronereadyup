@@ -760,62 +760,435 @@ function fromBank(item){
   return finish(p, distractorsFor(item,area));
 }
 
-/* recent-id memory so a game does not keep drawing the same card */
-var recent=[];
-function remember(id){ recent.push(id); if(recent.length>14) recent.shift(); }
+/* ---- extra curated bank (generated, verified from dimensions) ---- */
+add({"id":"A1-15","topic":"A1","level":1,"kind":"grid","d":{"cells":["##","##"]},"html":"Each square is 1 square unit. What is the area of the shaded shape?"});
+add({"id":"A1-16","topic":"A1","level":1,"kind":"grid","d":{"cells":["####","####"]},"html":"Each square is 1 square unit. Count the shaded squares. What is the area?"});
+add({"id":"A1-17","topic":"A1","level":1,"kind":"grid","d":{"cells":["#####","#####"]},"html":"Each square is 1 square unit. How many square units is the shaded shape?"});
+add({"id":"A1-18","topic":"A1","level":1,"kind":"grid","d":{"cells":["###","###","###"]},"html":"Each square is 1 square unit. What is the area of the shaded shape?"});
+add({"id":"A1-19","topic":"A1","level":1,"kind":"grid","d":{"cells":["#####","#####","#####"]},"html":"Each square is 1 square unit. Count the shaded squares. What is the area?"});
+add({"id":"A1-20","topic":"A1","level":1,"kind":"grid","d":{"cells":["##","##","##","##"]},"html":"Each square is 1 square unit. How many square units is the shaded shape?"});
+add({"id":"A1-21","topic":"A1","level":2,"kind":"grid","d":{"cells":["####","####","####","####"]},"html":"Each square is 1 square unit. What is the area of the shaded shape?"});
+add({"id":"A1-22","topic":"A1","level":2,"kind":"grid","d":{"cells":["###","###","###","###","###"]},"html":"Each square is 1 square unit. Count the shaded squares. What is the area?"});
+add({"id":"A1-23","topic":"A1","level":2,"kind":"grid","d":{"cells":["####","####","####","####","####"]},"html":"Each square is 1 square unit. How many square units is the shaded shape?"});
+add({"id":"A1-24","topic":"A1","level":2,"kind":"grid","d":{"cells":["###","###","###","###","###","###"]},"html":"Each square is 1 square unit. What is the area of the shaded shape?"});
+add({"id":"A1-25","topic":"A1","level":3,"kind":"grid","d":{"cells":["####","####","####","####","####","####"]},"html":"Each square is 1 square unit. Count the shaded squares. What is the area?"});
+add({"id":"A1-26","topic":"A1","level":3,"kind":"grid","d":{"cells":["###","###","###","###","###","###","###"]},"html":"Each square is 1 square unit. How many square units is the shaded shape?"});
+add({"id":"A1-27","topic":"A1","level":2,"kind":"grid","d":{"cells":["#####","#####","#####","#####"]},"html":"Each square is 1 square unit. What is the area of the shaded shape?"});
+add({"id":"A1-28","topic":"A1","level":2,"kind":"grid","d":{"cells":["######","######","######"]},"html":"Each square is 1 square unit. Count the shaded squares. What is the area?"});
+add({"id":"A1-29","topic":"A1","level":1,"kind":"grid","d":{"cells":["#..","###","###"]},"html":"Each square is 1 square unit. What is the area of this L-shape?"});
+add({"id":"A1-30","topic":"A1","level":1,"kind":"grid","d":{"cells":["##..","####","####"]},"html":"Each square is 1 square unit. What is the area of this L-shape?"});
+add({"id":"A1-31","topic":"A1","level":1,"kind":"grid","d":{"cells":["####","...#","...#"]},"html":"Each square is 1 square unit. What is the area of this L-shape?"});
+add({"id":"A1-32","topic":"A1","level":1,"kind":"grid","d":{"cells":["###","###","#..","#.."]},"html":"Each square is 1 square unit. What is the area of this L-shape?"});
+add({"id":"A1-33","topic":"A1","level":1,"kind":"grid","d":{"cells":["..##","..##","####","####"]},"html":"Each square is 1 square unit. What is the area of this L-shape?"});
+add({"id":"A1-34","topic":"A1","level":1,"kind":"grid","d":{"cells":["###..","###..","#####","#####"]},"html":"Each square is 1 square unit. What is the area of this L-shape?"});
+add({"id":"A1-35","topic":"A1","level":2,"kind":"grid","d":{"cells":["#####","#####","#####","...##"]},"html":"Each square is 1 square unit. What is the area of this L-shape?"});
+add({"id":"A1-36","topic":"A1","level":2,"kind":"grid","d":{"cells":["####","####","##..","##..","##.."]},"html":"Each square is 1 square unit. What is the area of this L-shape?"});
+add({"id":"A1-37","topic":"A1","level":2,"kind":"grid","d":{"cells":["###..","###..","#####","#####","#####"]},"html":"Each square is 1 square unit. What is the area of this L-shape?"});
+add({"id":"A1-38","topic":"A1","level":2,"kind":"grid","d":{"cells":["....##","....##","....##","######","######"]},"html":"Each square is 1 square unit. What is the area of this L-shape?"});
+add({"id":"A1-39","topic":"A1","level":2,"kind":"grid","d":{"cells":["####","####","####","##..","##..","##.."]},"html":"Each square is 1 square unit. What is the area of this L-shape?"});
+add({"id":"A1-40","topic":"A1","level":2,"kind":"grid","d":{"cells":["#####","#####","#####","#####","..###","..###"]},"html":"Each square is 1 square unit. What is the area of this L-shape?"});
+add({"id":"A1-41","topic":"A1","level":3,"kind":"grid","d":{"cells":["###...","###...","###...","######","######","######"]},"html":"Each square is 1 square unit. What is the area of this L-shape?"});
+add({"id":"A1-42","topic":"A1","level":3,"kind":"grid","d":{"cells":["...##","...##","...##","...##","#####","#####","#####"]},"html":"Each square is 1 square unit. What is the area of this L-shape?"});
+add({"id":"A1-43","topic":"A1","level":3,"kind":"grid","d":{"cells":["######","######","######","######","####..","####..","####.."]},"html":"Each square is 1 square unit. What is the area of this L-shape?"});
+add({"id":"A1-44","topic":"A1","level":3,"kind":"grid","d":{"cells":["#######","#######","#######","...####","...####"]},"html":"Each square is 1 square unit. What is the area of this L-shape?"});
+add({"id":"A1-45","topic":"A1","level":2,"kind":"grid","d":{"cells":["##....","##....","######","######"]},"html":"Each square is 1 square unit. What is the area of this L-shape?"});
+add({"id":"A1-46","topic":"A1","level":1,"kind":"grid","d":{"cells":["..###","..###","#####"]},"html":"Each square is 1 square unit. What is the area of this L-shape?"});
+add({"id":"A1-47","topic":"A1","level":1,"kind":"grid","d":{"cells":["###","###","###","#..","#.."]},"html":"Each square is 1 square unit. What is the area of this L-shape?"});
+add({"id":"A1-48","topic":"A1","level":3,"kind":"grid","d":{"cells":["######","######","...###","...###","...###","...###"]},"html":"Each square is 1 square unit. What is the area of this L-shape?"});
+add({"id":"A1-49","topic":"A1","level":1,"kind":"grid","d":{"cells":["#####","..#..","..#..","..#.."]},"html":"Each square is 1 square unit. What is the area of this T-shape?"});
+add({"id":"A1-50","topic":"A1","level":1,"kind":"grid","d":{"cells":["#####","#####","..#..","..#.."]},"html":"Each square is 1 square unit. What is the area of this T-shape?"});
+add({"id":"A1-51","topic":"A1","level":2,"kind":"grid","d":{"cells":["#######","...#...","...#...","...#..."]},"html":"Each square is 1 square unit. What is the area of this T-shape?"});
+add({"id":"A1-52","topic":"A1","level":2,"kind":"grid","d":{"cells":["#######","#######","...#...","...#...","...#..."]},"html":"Each square is 1 square unit. What is the area of this T-shape?"});
+add({"id":"A1-53","topic":"A1","level":2,"kind":"grid","d":{"cells":["#######","...#...","...#...","...#...","...#..."]},"html":"Each square is 1 square unit. What is the area of this T-shape?"});
+add({"id":"A1-54","topic":"A1","level":3,"kind":"grid","d":{"cells":["#########","....#....","....#....","....#...."]},"html":"Each square is 1 square unit. What is the area of this T-shape?"});
+add({"id":"A1-55","topic":"A1","level":3,"kind":"grid","d":{"cells":["#########","#########","....#....","....#....","....#....","....#...."]},"html":"Each square is 1 square unit. What is the area of this T-shape?"});
+add({"id":"A1-56","topic":"A1","level":2,"kind":"grid","d":{"cells":["#####","#####","..#..","..#..","..#.."]},"html":"Each square is 1 square unit. What is the area of this T-shape?"});
+add({"id":"A1-57","topic":"A1","level":2,"kind":"grid","d":{"cells":["#######","#######","...#...","...#..."]},"html":"Each square is 1 square unit. What is the area of this T-shape?"});
+add({"id":"A1-58","topic":"A1","level":1,"kind":"grid","d":{"cells":["#...#","#####","#####"]},"html":"Each square is 1 square unit. What is the area of this U-shape?"});
+add({"id":"A1-59","topic":"A1","level":1,"kind":"grid","d":{"cells":["#...#","#...#","#####","#####"]},"html":"Each square is 1 square unit. What is the area of this U-shape?"});
+add({"id":"A1-60","topic":"A1","level":2,"kind":"grid","d":{"cells":["##..##","##..##","######","######"]},"html":"Each square is 1 square unit. What is the area of this U-shape?"});
+add({"id":"A1-61","topic":"A1","level":2,"kind":"grid","d":{"cells":["##...##","##...##","#######","#######"]},"html":"Each square is 1 square unit. What is the area of this U-shape?"});
+add({"id":"A1-62","topic":"A1","level":2,"kind":"grid","d":{"cells":["##...##","##...##","##...##","#######","#######"]},"html":"Each square is 1 square unit. What is the area of this U-shape?"});
+add({"id":"A1-63","topic":"A1","level":3,"kind":"grid","d":{"cells":["##....##","##....##","##....##","########","########"]},"html":"Each square is 1 square unit. What is the area of this U-shape?"});
+add({"id":"A1-64","topic":"A1","level":3,"kind":"grid","d":{"cells":["##.....##","##.....##","##.....##","#########","#########","#########"]},"html":"Each square is 1 square unit. What is the area of this U-shape?"});
+add({"id":"A1-65","topic":"A1","level":1,"kind":"grid","d":{"cells":["##..##","##..##","######"]},"html":"Each square is 1 square unit. What is the area of this U-shape?"});
+add({"id":"A1-66","topic":"A1","level":1,"kind":"grid","d":{"cells":["#..","##.","###"]},"html":"Each square is 1 square unit. What is the area of this staircase?"});
+add({"id":"A1-67","topic":"A1","level":1,"kind":"grid","d":{"cells":["#...","##..","###.","####"]},"html":"Each square is 1 square unit. What is the area of this staircase?"});
+add({"id":"A1-68","topic":"A1","level":2,"kind":"grid","d":{"cells":["##....","####..","######"]},"html":"Each square is 1 square unit. What is the area of this staircase?"});
+add({"id":"A1-69","topic":"A1","level":2,"kind":"grid","d":{"cells":["#....","##...","###..","####.","#####"]},"html":"Each square is 1 square unit. What is the area of this staircase?"});
+add({"id":"A1-70","topic":"A1","level":2,"kind":"grid","d":{"cells":["#...","#...","##..","##..","###.","###.","####","####"]},"html":"Each square is 1 square unit. What is the area of this staircase?"});
+add({"id":"A1-71","topic":"A1","level":2,"kind":"grid","d":{"cells":["#..","#..","##.","##.","###","###"]},"html":"Each square is 1 square unit. What is the area of this staircase?"});
+add({"id":"A1-72","topic":"A1","level":3,"kind":"grid","d":{"cells":["#....","#....","##...","##...","###..","###..","####.","####.","#####","#####"]},"html":"Each square is 1 square unit. What is the area of this staircase?"});
+add({"id":"A1-73","topic":"A1","level":3,"kind":"grid","d":{"cells":["##......","####....","######..","########"]},"html":"Each square is 1 square unit. What is the area of this staircase?"});
+add({"id":"A1-74","topic":"A1","level":3,"kind":"grid","d":{"cells":["#.....","##....","###...","####..","#####.","######"]},"html":"Each square is 1 square unit. What is the area of this staircase?"});
+add({"id":"A1-75","topic":"A1","level":1,"kind":"grid","d":{"cells":["..#..","..#..","#####","..#..","..#.."]},"html":"Each square is 1 square unit. What is the area of the plus-sign shape?"});
+add({"id":"A1-76","topic":"A1","level":1,"kind":"grid","d":{"cells":[".##.","####","####",".##."]},"html":"Each square is 1 square unit. What is the area of the plus-sign shape?"});
+add({"id":"A1-77","topic":"A1","level":2,"kind":"grid","d":{"cells":["..##..","..##..","######","######","..##..","..##.."]},"html":"Each square is 1 square unit. What is the area of the plus-sign shape?"});
+add({"id":"A1-78","topic":"A1","level":2,"kind":"grid","d":{"cells":["...#...","...#...","...#...","#######","...#...","...#...","...#..."]},"html":"Each square is 1 square unit. What is the area of the plus-sign shape?"});
+add({"id":"A1-79","topic":"A1","level":3,"kind":"grid","d":{"cells":["...##...","...##...","...##...","########","########","...##...","...##...","...##..."]},"html":"Each square is 1 square unit. What is the area of the plus-sign shape?"});
+add({"id":"A1-80","topic":"A1","level":1,"kind":"grid","d":{"cells":["####","##..","##..","####"]},"html":"Each square is 1 square unit. How many square units is the shaded shape?"});
+add({"id":"A1-81","topic":"A1","level":2,"kind":"grid","d":{"cells":["#####","###..","###..","###..","#####"]},"html":"Each square is 1 square unit. What is the area of the shaded shape?"});
+add({"id":"A1-82","topic":"A1","level":2,"kind":"grid","d":{"cells":["######","###...","###...","###...","######"]},"html":"Each square is 1 square unit. Count the shaded squares. What is the area?"});
+add({"id":"A1-83","topic":"A1","level":3,"kind":"grid","d":{"cells":["######","######","###...","###...","######","######"]},"html":"Each square is 1 square unit. How many square units is the shaded shape?"});
+add({"id":"A1-84","topic":"A1","level":2,"kind":"grid","d":{"cells":["####","#..#","#..#","####"]},"html":"Each square is 1 square unit. What is the area of the shaded shape?"});
+add({"id":"A1-85","topic":"A1","level":2,"kind":"grid","d":{"cells":["#####","#...#","#...#","#...#","#####"]},"html":"Each square is 1 square unit. Count the shaded squares. What is the area?"});
+add({"id":"A1-86","topic":"A1","level":3,"kind":"grid","d":{"cells":["######","######","##..##","##..##","######","######"]},"html":"Each square is 1 square unit. How many square units is the shaded shape?"});
+add({"id":"A1-87","topic":"A1","level":3,"kind":"grid","d":{"cells":["#######","#######","##...##","##...##","#######","#######"]},"html":"Each square is 1 square unit. What is the area of the shaded shape?"});
+add({"id":"A1-88","topic":"A1","level":1,"kind":"grid","d":{"cells":["##..","###.","..##"]},"html":"Each square is 1 square unit. Count the shaded squares. What is the area?"});
+add({"id":"A1-89","topic":"A1","level":1,"kind":"grid","d":{"cells":["#...","###.","..##","...#"]},"html":"Each square is 1 square unit. How many square units is the shaded shape?"});
+add({"id":"A1-90","topic":"A1","level":2,"kind":"grid","d":{"cells":["###.","#...","####"]},"html":"Each square is 1 square unit. What is the area of the shaded shape?"});
+add({"id":"A1-91","topic":"A1","level":2,"kind":"grid","d":{"cells":["..##","####","##.."]},"html":"Each square is 1 square unit. Count the shaded squares. What is the area?"});
+add({"id":"A1-92","topic":"A1","level":2,"kind":"grid","d":{"cells":["#.#","###","#.#"]},"html":"Each square is 1 square unit. How many square units is the shaded shape?"});
+add({"id":"A1-93","topic":"A1","level":3,"kind":"grid","d":{"cells":["####.","...##","...##","####."]},"html":"Each square is 1 square unit. What is the area of the shaded shape?"});
+add({"id":"A1-94","topic":"A1","level":3,"kind":"grid","d":{"cells":["##....","######","....##"]},"html":"Each square is 1 square unit. Count the shaded squares. What is the area?"});
+add({"id":"A1-95","topic":"A1","level":1,"kind":"grid","d":{"cells":["###","#.#","#.#"]},"html":"Each square is 1 square unit. How many square units is the shaded shape?"});
+add({"id":"A1-96","topic":"A1","level":2,"kind":"grid","d":{"cells":["#####","#....","#...."]},"html":"Each square is 1 square unit. What is the area of the shaded shape?"});
+add({"id":"A1-97","topic":"A1","level":2,"kind":"grid","d":{"cells":[".##.","####",".##."]},"html":"Each square is 1 square unit. Count the shaded squares. What is the area?"});
+add({"id":"A2-13","topic":"A2","level":1,"kind":"rect","d":{"w":2,"h":2},"html":"What is the area of this square?"});
+add({"id":"A2-14","topic":"A2","level":1,"kind":"rect","d":{"w":2,"h":3},"html":"What is the area of this rectangle?"});
+add({"id":"A2-15","topic":"A2","level":1,"kind":"rect","d":{"w":3,"h":2},"html":"What is the area of this rectangle?"});
+add({"id":"A2-16","topic":"A2","level":1,"kind":"rect","d":{"w":3,"h":3},"html":"What is the area of this square?"});
+add({"id":"A2-17","topic":"A2","level":1,"kind":"rect","d":{"w":3,"h":4},"html":"What is the area of this rectangle?"});
+add({"id":"A2-18","topic":"A2","level":1,"kind":"rect","d":{"w":4,"h":4},"html":"A square sticker is 4 inches on each side. What is its area?","unitKey":"in"});
+add({"id":"A2-19","topic":"A2","level":1,"kind":"rect","d":{"w":3,"h":5},"html":"What is the area of this rectangle?"});
+add({"id":"A2-20","topic":"A2","level":1,"kind":"rect","d":{"w":4,"h":5},"html":"What is the area of this rectangle?"});
+add({"id":"A2-21","topic":"A2","level":1,"kind":"rect","d":{"w":5,"h":2},"html":"What is the area of this rectangle?"});
+add({"id":"A2-22","topic":"A2","level":1,"kind":"rect","d":{"w":5,"h":3},"html":"What is the area of this rectangle?"});
+add({"id":"A2-23","topic":"A2","level":1,"kind":"rect","d":{"w":5,"h":4},"html":"A rectangle is 5 meters long and 4 meters wide. What is its area?","unitKey":"m"});
+add({"id":"A2-24","topic":"A2","level":1,"kind":"rect","d":{"w":2,"h":6},"html":"What is the area of this rectangle?"});
+add({"id":"A2-25","topic":"A2","level":1,"kind":"rect","d":{"w":3,"h":6},"html":"What is the area of this rectangle?"});
+add({"id":"A2-26","topic":"A2","level":1,"kind":"rect","d":{"w":4,"h":6},"html":"What is the area of this rectangle?"});
+add({"id":"A2-27","topic":"A2","level":1,"kind":"rect","d":{"w":5,"h":6},"html":"What is the area of this rectangle?"});
+add({"id":"A2-28","topic":"A2","level":1,"kind":"rect","d":{"w":6,"h":2},"html":"A rectangle is 6 inches long and 2 inches wide. What is its area?","unitKey":"in"});
+add({"id":"A2-29","topic":"A2","level":1,"kind":"rect","d":{"w":6,"h":3},"html":"What is the area of this rectangle?"});
+add({"id":"A2-30","topic":"A2","level":1,"kind":"rect","d":{"w":6,"h":5},"html":"A rectangle is 6 feet long and 5 feet wide. What is its area?","unitKey":"ft"});
+add({"id":"A2-31","topic":"A2","level":1,"kind":"rect","d":{"w":6,"h":6},"html":"A square tile is 6 centimeters on each side. What is its area?","unitKey":"cm"});
+add({"id":"A2-32","topic":"A2","level":1,"kind":"rect","d":{"w":2,"h":7},"html":"What is the area of this rectangle?"});
+add({"id":"A2-33","topic":"A2","level":1,"kind":"rect","d":{"w":4,"h":7},"html":"What is the area of this rectangle?"});
+add({"id":"A2-34","topic":"A2","level":1,"kind":"rect","d":{"w":5,"h":7},"html":"What is the area of this rectangle?"});
+add({"id":"A2-35","topic":"A2","level":1,"kind":"rect","d":{"w":6,"h":7},"html":"What is the area of this rectangle?"});
+add({"id":"A2-36","topic":"A2","level":1,"kind":"rect","d":{"w":7,"h":2},"html":"What is the area of this rectangle?"});
+add({"id":"A2-37","topic":"A2","level":1,"kind":"rect","d":{"w":7,"h":4},"html":"A rectangle is 7 inches long and 4 inches wide. What is its area?","unitKey":"in"});
+add({"id":"A2-38","topic":"A2","level":1,"kind":"rect","d":{"w":7,"h":5},"html":"A rectangle is 7 feet long and 5 feet wide. What is its area?","unitKey":"ft"});
+add({"id":"A2-39","topic":"A2","level":1,"kind":"rect","d":{"w":7,"h":7},"html":"What is the area of this square?"});
+add({"id":"A2-40","topic":"A2","level":2,"kind":"rect","d":{"w":2,"h":8},"html":"What is the area of this rectangle?"});
+add({"id":"A2-41","topic":"A2","level":2,"kind":"rect","d":{"w":3,"h":8},"html":"What is the area of this rectangle?"});
+add({"id":"A2-42","topic":"A2","level":2,"kind":"rect","d":{"w":4,"h":8},"html":"What is the area of this rectangle?"});
+add({"id":"A2-43","topic":"A2","level":2,"kind":"rect","d":{"w":5,"h":8},"html":"What is the area of this rectangle?"});
+add({"id":"A2-44","topic":"A2","level":2,"kind":"rect","d":{"w":6,"h":8},"html":"What is the area of this rectangle?"});
+add({"id":"A2-45","topic":"A2","level":2,"kind":"rect","d":{"w":7,"h":8},"html":"What is the area of this rectangle?"});
+add({"id":"A2-46","topic":"A2","level":2,"kind":"rect","d":{"w":8,"h":2},"html":"A rectangle is 8 meters long and 2 meters wide. What is its area?","unitKey":"m"});
+add({"id":"A2-47","topic":"A2","level":2,"kind":"rect","d":{"w":8,"h":4},"html":"What is the area of this rectangle?"});
+add({"id":"A2-48","topic":"A2","level":2,"kind":"rect","d":{"w":8,"h":5},"html":"A rectangle is 8 feet long and 5 feet wide. What is its area?","unitKey":"ft"});
+add({"id":"A2-49","topic":"A2","level":2,"kind":"rect","d":{"w":8,"h":6},"html":"A rectangle is 8 centimeters long and 6 centimeters wide. What is its area?","unitKey":"cm"});
+add({"id":"A2-50","topic":"A2","level":2,"kind":"rect","d":{"w":8,"h":8},"html":"What is the area of this square?"});
+add({"id":"A2-51","topic":"A2","level":2,"kind":"rect","d":{"w":3,"h":9},"html":"What is the area of this rectangle?"});
+add({"id":"A2-52","topic":"A2","level":2,"kind":"rect","d":{"w":4,"h":9},"html":"What is the area of this rectangle?"});
+add({"id":"A2-53","topic":"A2","level":2,"kind":"rect","d":{"w":9,"h":3},"html":"A rectangle is 9 feet long and 3 feet wide. What is its area?","unitKey":"ft"});
+add({"id":"A2-54","topic":"A2","level":2,"kind":"rect","d":{"w":9,"h":5},"html":"A rectangle is 9 inches long and 5 inches wide. What is its area?","unitKey":"in"});
+add({"id":"A2-55","topic":"A2","level":2,"kind":"rect","d":{"w":9,"h":6},"html":"A rectangle is 9 feet long and 6 feet wide. What is its area?","unitKey":"ft"});
+add({"id":"A2-56","topic":"A2","level":2,"kind":"rect","d":{"w":9,"h":7},"html":"What is the area of this rectangle?"});
+add({"id":"A2-57","topic":"A2","level":2,"kind":"rect","d":{"w":9,"h":9},"html":"What is the area of this square?"});
+add({"id":"A2-58","topic":"A2","level":2,"kind":"rect","d":{"w":10,"h":2},"html":"What is the area of this rectangle?"});
+add({"id":"A2-59","topic":"A2","level":2,"kind":"rect","d":{"w":10,"h":3},"html":"A rectangle is 10 feet long and 3 feet wide. What is its area?","unitKey":"ft"});
+add({"id":"A2-60","topic":"A2","level":2,"kind":"rect","d":{"w":10,"h":4},"html":"A rectangle is 10 centimeters long and 4 centimeters wide. What is its area?","unitKey":"cm"});
+add({"id":"A2-61","topic":"A2","level":2,"kind":"rect","d":{"w":10,"h":6},"html":"A rectangle is 10 feet long and 6 feet wide. What is its area?","unitKey":"ft"});
+add({"id":"A2-62","topic":"A2","level":2,"kind":"rect","d":{"w":10,"h":7},"html":"What is the area of this rectangle?"});
+add({"id":"A2-63","topic":"A2","level":2,"kind":"rect","d":{"w":10,"h":8},"html":"What is the area of this rectangle?"});
+add({"id":"A2-64","topic":"A2","level":2,"kind":"rect","d":{"w":10,"h":10},"html":"What is the area of this square?"});
+add({"id":"A2-65","topic":"A2","level":2,"kind":"rect","d":{"w":11,"h":3},"html":"What is the area of this rectangle?"});
+add({"id":"A2-66","topic":"A2","level":2,"kind":"rect","d":{"w":11,"h":4},"html":"A rectangle is 11 feet long and 4 feet wide. What is its area?","unitKey":"ft"});
+add({"id":"A2-67","topic":"A2","level":2,"kind":"rect","d":{"w":11,"h":5},"html":"A rectangle is 11 centimeters long and 5 centimeters wide. What is its area?","unitKey":"cm"});
+add({"id":"A2-68","topic":"A2","level":2,"kind":"rect","d":{"w":11,"h":6},"html":"What is the area of this rectangle?"});
+add({"id":"A2-69","topic":"A2","level":2,"kind":"rect","d":{"w":11,"h":11},"html":"What is the area of this square?"});
+add({"id":"A2-70","topic":"A2","level":3,"kind":"rect","d":{"w":12,"h":3},"html":"A rectangle is 12 centimeters long and 3 centimeters wide. What is its area?","unitKey":"cm"});
+add({"id":"A2-71","topic":"A2","level":3,"kind":"rect","d":{"w":12,"h":4},"html":"What is the area of this rectangle?"});
+add({"id":"A2-72","topic":"A2","level":3,"kind":"rect","d":{"w":12,"h":5},"html":"A rectangle is 12 feet long and 5 feet wide. What is its area?","unitKey":"ft"});
+add({"id":"A2-73","topic":"A2","level":3,"kind":"rect","d":{"w":12,"h":6},"html":"What is the area of this rectangle?"});
+add({"id":"A2-74","topic":"A2","level":3,"kind":"rect","d":{"w":12,"h":7},"html":"What is the area of this rectangle?"});
+add({"id":"A2-75","topic":"A2","level":3,"kind":"rect","d":{"w":12,"h":12},"html":"What is the area of this square?"});
+add({"id":"A2-76","topic":"A2","level":3,"kind":"rect","d":{"w":13,"h":4},"html":"A rectangle is 13 feet long and 4 feet wide. What is its area?","unitKey":"ft"});
+add({"id":"A2-77","topic":"A2","level":3,"kind":"rect","d":{"w":13,"h":5},"html":"What is the area of this rectangle?"});
+add({"id":"A2-78","topic":"A2","level":3,"kind":"rect","d":{"w":14,"h":3},"html":"What is the area of this rectangle?"});
+add({"id":"A2-79","topic":"A2","level":3,"kind":"rect","d":{"w":14,"h":6},"html":"What is the area of this rectangle?"});
+add({"id":"A2-80","topic":"A2","level":3,"kind":"rect","d":{"w":16,"h":3},"html":"What is the area of this rectangle?"});
+add({"id":"A3-13","topic":"A3","level":1,"kind":"L","d":{"W":4,"H":5,"cutW":3,"cutH":4,"corner":"TR"},"html":"What is the area of this L-shape?"});
+add({"id":"A3-14","topic":"A3","level":1,"kind":"L","d":{"W":4,"H":8,"cutW":3,"cutH":7,"corner":"TL"},"html":"Split this L-shape into 2 rectangles. What is the area?"});
+add({"id":"A3-15","topic":"A3","level":1,"kind":"L","d":{"W":6,"H":7,"cutW":5,"cutH":6,"corner":"BR"},"html":"This L-shape can be split into 2 rectangles. What is its area?"});
+add({"id":"A3-16","topic":"A3","level":1,"kind":"L","d":{"W":4,"H":4,"cutW":1,"cutH":2,"corner":"BL"},"html":"What is the area of this L-shape?"});
+add({"id":"A3-17","topic":"A3","level":1,"kind":"L","d":{"W":8,"H":4,"cutW":6,"cutH":3,"corner":"TR"},"html":"Split this L-shape into 2 rectangles. What is the area?"});
+add({"id":"A3-18","topic":"A3","level":1,"kind":"L","d":{"W":4,"H":6,"cutW":2,"cutH":4,"corner":"TL"},"html":"This L-shape can be split into 2 rectangles. What is its area?"});
+add({"id":"A3-19","topic":"A3","level":1,"kind":"L","d":{"W":8,"H":5,"cutW":6,"cutH":4,"corner":"BR"},"html":"What is the area of this L-shape?"});
+add({"id":"A3-20","topic":"A3","level":1,"kind":"L","d":{"W":8,"H":4,"cutW":5,"cutH":3,"corner":"BL"},"html":"Split this L-shape into 2 rectangles. What is the area?"});
+add({"id":"A3-21","topic":"A3","level":1,"kind":"L","d":{"W":6,"H":4,"cutW":3,"cutH":2,"corner":"TR"},"html":"This L-shape can be split into 2 rectangles. What is its area?"});
+add({"id":"A3-22","topic":"A3","level":1,"kind":"L","d":{"W":5,"H":4,"cutW":1,"cutH":1,"corner":"TL"},"html":"What is the area of this L-shape?"});
+add({"id":"A3-23","topic":"A3","level":1,"kind":"L","d":{"W":4,"H":6,"cutW":2,"cutH":2,"corner":"BR"},"html":"Split this L-shape into 2 rectangles. What is the area?"});
+add({"id":"A3-24","topic":"A3","level":1,"kind":"L","d":{"W":7,"H":4,"cutW":4,"cutH":2,"corner":"BL"},"html":"This L-shape can be split into 2 rectangles. What is its area?"});
+add({"id":"A3-25","topic":"A3","level":1,"kind":"L","d":{"W":5,"H":5,"cutW":4,"cutH":1,"corner":"TR"},"html":"What is the area of this L-shape?"});
+add({"id":"A3-26","topic":"A3","level":1,"kind":"L","d":{"W":4,"H":7,"cutW":2,"cutH":3,"corner":"TL"},"html":"Split this L-shape into 2 rectangles. What is the area?"});
+add({"id":"A3-27","topic":"A3","level":1,"kind":"L","d":{"W":6,"H":7,"cutW":4,"cutH":5,"corner":"BR"},"html":"This L-shape can be split into 2 rectangles. What is its area?"});
+add({"id":"A3-28","topic":"A3","level":1,"kind":"L","d":{"W":4,"H":7,"cutW":1,"cutH":5,"corner":"BL"},"html":"What is the area of this L-shape?"});
+add({"id":"A3-29","topic":"A3","level":2,"kind":"L","d":{"W":4,"H":7,"cutW":2,"cutH":4,"corner":"TR"},"html":"This L-shape can be split into 2 rectangles. What is its area?"});
+add({"id":"A3-30","topic":"A3","level":2,"kind":"L","d":{"W":8,"H":8,"cutW":7,"cutH":6,"corner":"TL"},"html":"What is the area of this L-shape?"});
+add({"id":"A3-31","topic":"A3","level":2,"kind":"L","d":{"W":10,"H":4,"cutW":8,"cutH":2,"corner":"BR"},"html":"Split this L-shape into 2 rectangles. What is the area?"});
+add({"id":"A3-32","topic":"A3","level":2,"kind":"L","d":{"W":9,"H":4,"cutW":5,"cutH":2,"corner":"BL"},"html":"This L-shape can be split into 2 rectangles. What is its area?"});
+add({"id":"A3-33","topic":"A3","level":2,"kind":"L","d":{"W":7,"H":8,"cutW":4,"cutH":7,"corner":"TR"},"html":"What is the area of this L-shape?"});
+add({"id":"A3-34","topic":"A3","level":2,"kind":"L","d":{"W":4,"H":8,"cutW":2,"cutH":1,"corner":"TL"},"html":"Split this L-shape into 2 rectangles. What is the area?"});
+add({"id":"A3-35","topic":"A3","level":2,"kind":"L","d":{"W":5,"H":9,"cutW":2,"cutH":7,"corner":"BR"},"html":"This L-shape can be split into 2 rectangles. What is its area?"});
+add({"id":"A3-36","topic":"A3","level":2,"kind":"L","d":{"W":9,"H":8,"cutW":8,"cutH":5,"corner":"BL"},"html":"What is the area of this L-shape?"});
+add({"id":"A3-37","topic":"A3","level":2,"kind":"L","d":{"W":4,"H":10,"cutW":1,"cutH":6,"corner":"TR"},"html":"Split this L-shape into 2 rectangles. What is the area?"});
+add({"id":"A3-38","topic":"A3","level":2,"kind":"L","d":{"W":5,"H":11,"cutW":2,"cutH":10,"corner":"TL"},"html":"This L-shape can be split into 2 rectangles. What is its area?"});
+add({"id":"A3-39","topic":"A3","level":2,"kind":"L","d":{"W":8,"H":8,"cutW":7,"cutH":4,"corner":"BR"},"html":"What is the area of this L-shape?"});
+add({"id":"A3-40","topic":"A3","level":2,"kind":"L","d":{"W":11,"H":5,"cutW":6,"cutH":3,"corner":"BL"},"html":"Split this L-shape into 2 rectangles. What is the area?"});
+add({"id":"A3-41","topic":"A3","level":2,"kind":"L","d":{"W":11,"H":10,"cutW":9,"cutH":8,"corner":"TR"},"html":"This L-shape can be split into 2 rectangles. What is its area?"});
+add({"id":"A3-42","topic":"A3","level":2,"kind":"L","d":{"W":4,"H":12,"cutW":2,"cutH":4,"corner":"TL"},"html":"What is the area of this L-shape?"});
+add({"id":"A3-43","topic":"A3","level":2,"kind":"L","d":{"W":6,"H":8,"cutW":1,"cutH":7,"corner":"BR"},"html":"Split this L-shape into 2 rectangles. What is the area?"});
+add({"id":"A3-44","topic":"A3","level":2,"kind":"L","d":{"W":8,"H":9,"cutW":5,"cutH":6,"corner":"BL"},"html":"This L-shape can be split into 2 rectangles. What is its area?"});
+add({"id":"A3-45","topic":"A3","level":3,"kind":"L","d":{"W":4,"H":11,"cutW":1,"cutH":4,"corner":"TR"},"html":"Split this L-shape into 2 rectangles. What is the area?"});
+add({"id":"A3-46","topic":"A3","level":3,"kind":"L","d":{"W":15,"H":15,"cutW":13,"cutH":14,"corner":"TL"},"html":"This L-shape can be split into 2 rectangles. What is its area?"});
+add({"id":"A3-47","topic":"A3","level":3,"kind":"L","d":{"W":8,"H":12,"cutW":7,"cutH":7,"corner":"BR"},"html":"What is the area of this L-shape?"});
+add({"id":"A3-48","topic":"A3","level":3,"kind":"L","d":{"W":13,"H":14,"cutW":12,"cutH":11,"corner":"BL"},"html":"Split this L-shape into 2 rectangles. What is the area?"});
+add({"id":"A3-49","topic":"A3","level":3,"kind":"L","d":{"W":16,"H":5,"cutW":9,"cutH":3,"corner":"TR"},"html":"This L-shape can be split into 2 rectangles. What is its area?"});
+add({"id":"A3-50","topic":"A3","level":3,"kind":"L","d":{"W":14,"H":5,"cutW":7,"cutH":2,"corner":"TL"},"html":"What is the area of this L-shape?"});
+add({"id":"A3-51","topic":"A3","level":3,"kind":"L","d":{"W":14,"H":16,"cutW":11,"cutH":15,"corner":"BR"},"html":"Split this L-shape into 2 rectangles. What is the area?"});
+add({"id":"A3-52","topic":"A3","level":3,"kind":"L","d":{"W":13,"H":5,"cutW":3,"cutH":1,"corner":"BL"},"html":"This L-shape can be split into 2 rectangles. What is its area?"});
+add({"id":"A3-53","topic":"A3","level":3,"kind":"L","d":{"W":11,"H":10,"cutW":9,"cutH":5,"corner":"TR"},"html":"What is the area of this L-shape?"});
+add({"id":"A3-54","topic":"A3","level":3,"kind":"L","d":{"W":10,"H":10,"cutW":8,"cutH":4,"corner":"TL"},"html":"Split this L-shape into 2 rectangles. What is the area?"});
+add({"id":"A3-55","topic":"A3","level":3,"kind":"L","d":{"W":7,"H":11,"cutW":2,"cutH":3,"corner":"BR"},"html":"This L-shape can be split into 2 rectangles. What is its area?"});
+add({"id":"A3-56","topic":"A3","level":3,"kind":"L","d":{"W":5,"H":16,"cutW":3,"cutH":2,"corner":"BL"},"html":"What is the area of this L-shape?"});
+add({"id":"A3-57","topic":"A3","level":3,"kind":"L","d":{"W":12,"H":7,"cutW":4,"cutH":2,"corner":"TR"},"html":"Split this L-shape into 2 rectangles. What is the area?"});
+add({"id":"A3-58","topic":"A3","level":3,"kind":"L","d":{"W":11,"H":9,"cutW":10,"cutH":2,"corner":"TL"},"html":"This L-shape can be split into 2 rectangles. What is its area?"});
+add({"id":"A4-11","topic":"A4","level":1,"kind":"missing","d":{"W":4,"H":4,"cutW":1,"cutH":1,"corner":"TL"},"html":"A 4-by-4 square is missing a 1-by-1 corner. What is the area of the shape that is left?"});
+add({"id":"A4-12","topic":"A4","level":1,"kind":"missing","d":{"W":4,"H":5,"cutW":1,"cutH":3,"corner":"BR"},"html":"A 4-by-5 rectangle is missing a 1-by-3 corner. What is the area of the shape that is left?"});
+add({"id":"A4-13","topic":"A4","level":1,"kind":"missing","d":{"W":4,"H":6,"cutW":1,"cutH":2,"corner":"BL"},"html":"A 4-by-6 rectangle is missing a 1-by-2 corner. What is the area of the shape that is left?"});
+add({"id":"A4-14","topic":"A4","level":1,"kind":"missing","d":{"W":4,"H":6,"cutW":3,"cutH":2,"corner":"TR"},"html":"A 4-by-6 rectangle is missing a 3-by-2 corner. What is the area of the shape that is left?"});
+add({"id":"A4-15","topic":"A4","level":1,"kind":"missing","d":{"W":4,"H":7,"cutW":2,"cutH":2,"corner":"TL"},"html":"A 4-by-7 rectangle is missing a 2-by-2 corner. What is the area of the shape that is left?"});
+add({"id":"A4-16","topic":"A4","level":1,"kind":"missing","d":{"W":4,"H":7,"cutW":3,"cutH":6,"corner":"BR"},"html":"A 4-by-7 rectangle is missing a 3-by-6 corner. What is the area of the shape that is left?"});
+add({"id":"A4-17","topic":"A4","level":1,"kind":"missing","d":{"W":4,"H":8,"cutW":2,"cutH":4,"corner":"BL"},"html":"A 4-by-8 rectangle is missing a 2-by-4 corner. What is the area of the shape that is left?"});
+add({"id":"A4-18","topic":"A4","level":1,"kind":"missing","d":{"W":4,"H":8,"cutW":3,"cutH":7,"corner":"TR"},"html":"A 4-by-8 rectangle is missing a 3-by-7 corner. What is the area of the shape that is left?"});
+add({"id":"A4-19","topic":"A4","level":1,"kind":"missing","d":{"W":5,"H":4,"cutW":4,"cutH":2,"corner":"TL"},"html":"A 5-by-4 rectangle is missing a 4-by-2 corner. What is the area of the shape that is left?"});
+add({"id":"A4-20","topic":"A4","level":1,"kind":"missing","d":{"W":5,"H":5,"cutW":3,"cutH":1,"corner":"BR"},"html":"A 5-by-5 square is missing a 3-by-1 corner. What is the area of the shape that is left?"});
+add({"id":"A4-21","topic":"A4","level":1,"kind":"missing","d":{"W":5,"H":6,"cutW":1,"cutH":4,"corner":"BL"},"html":"A 5-by-6 rectangle is missing a 1-by-4 corner. What is the area of the shape that is left?"});
+add({"id":"A4-22","topic":"A4","level":1,"kind":"missing","d":{"W":5,"H":6,"cutW":3,"cutH":4,"corner":"TR"},"html":"A 5-by-6 rectangle is missing a 3-by-4 corner. What is the area of the shape that is left?"});
+add({"id":"A4-23","topic":"A4","level":1,"kind":"missing","d":{"W":5,"H":7,"cutW":1,"cutH":5,"corner":"TL"},"html":"A 5-by-7 rectangle is missing a 1-by-5 corner. What is the area of the shape that is left?"});
+add({"id":"A4-24","topic":"A4","level":1,"kind":"missing","d":{"W":5,"H":7,"cutW":3,"cutH":3,"corner":"BR"},"html":"A 5-by-7 rectangle is missing a 3-by-3 corner. What is the area of the shape that is left?"});
+add({"id":"A4-25","topic":"A4","level":2,"kind":"missing","d":{"W":4,"H":7,"cutW":1,"cutH":1,"corner":"BR"},"html":"A 4-foot by 7-foot patio is missing a 1-foot by 1-foot corner. What is the area of the patio that is left?","unitKey":"ft"});
+add({"id":"A4-26","topic":"A4","level":2,"kind":"missing","d":{"W":4,"H":10,"cutW":1,"cutH":3,"corner":"BL"},"html":"A 4-by-10 rectangle is missing a 1-by-3 corner. What is the area of the shape that is left?"});
+add({"id":"A4-27","topic":"A4","level":2,"kind":"missing","d":{"W":4,"H":12,"cutW":1,"cutH":6,"corner":"TR"},"html":"A 4-by-12 rectangle is missing a 1-by-6 corner. What is the area of the shape that is left?"});
+add({"id":"A4-28","topic":"A4","level":2,"kind":"missing","d":{"W":5,"H":8,"cutW":2,"cutH":2,"corner":"TL"},"html":"A 5-by-8 rectangle is missing a 2-by-2 corner. What is the area of the shape that is left?"});
+add({"id":"A4-29","topic":"A4","level":2,"kind":"missing","d":{"W":5,"H":10,"cutW":2,"cutH":1,"corner":"BR"},"html":"A 5-by-10 rectangle is missing a 2-by-1 corner. What is the area of the shape that is left?"});
+add({"id":"A4-30","topic":"A4","level":2,"kind":"missing","d":{"W":5,"H":11,"cutW":4,"cutH":1,"corner":"BL"},"html":"A 5-foot by 11-foot patio is missing a 4-foot by 1-foot corner. What is the area of the patio that is left?","unitKey":"ft"});
+add({"id":"A4-31","topic":"A4","level":2,"kind":"missing","d":{"W":6,"H":7,"cutW":1,"cutH":5,"corner":"TR"},"html":"A 6-by-7 rectangle is missing a 1-by-5 corner. What is the area of the shape that is left?"});
+add({"id":"A4-32","topic":"A4","level":2,"kind":"missing","d":{"W":6,"H":8,"cutW":5,"cutH":5,"corner":"TL"},"html":"A 6-by-8 rectangle is missing a 5-by-5 corner. What is the area of the shape that is left?"});
+add({"id":"A4-33","topic":"A4","level":2,"kind":"missing","d":{"W":6,"H":10,"cutW":2,"cutH":8,"corner":"BR"},"html":"A 6-by-10 rectangle is missing a 2-by-8 corner. What is the area of the shape that is left?"});
+add({"id":"A4-34","topic":"A4","level":2,"kind":"missing","d":{"W":6,"H":11,"cutW":3,"cutH":9,"corner":"BL"},"html":"A 6-by-11 rectangle is missing a 3-by-9 corner. What is the area of the shape that is left?"});
+add({"id":"A4-35","topic":"A4","level":2,"kind":"missing","d":{"W":6,"H":12,"cutW":4,"cutH":3,"corner":"TR"},"html":"A 6-foot by 12-foot patio is missing a 4-foot by 3-foot corner. What is the area of the patio that is left?","unitKey":"ft"});
+add({"id":"A4-36","topic":"A4","level":2,"kind":"missing","d":{"W":7,"H":6,"cutW":1,"cutH":3,"corner":"TL"},"html":"A 7-by-6 rectangle is missing a 1-by-3 corner. What is the area of the shape that is left?"});
+add({"id":"A4-37","topic":"A4","level":2,"kind":"missing","d":{"W":7,"H":7,"cutW":6,"cutH":2,"corner":"BR"},"html":"A 7-by-7 square is missing a 6-by-2 corner. What is the area of the shape that is left?"});
+add({"id":"A4-38","topic":"A4","level":2,"kind":"missing","d":{"W":7,"H":9,"cutW":2,"cutH":4,"corner":"BL"},"html":"A 7-by-9 rectangle is missing a 2-by-4 corner. What is the area of the shape that is left?"});
+add({"id":"A4-39","topic":"A4","level":3,"kind":"missing","d":{"W":4,"H":10,"cutW":1,"cutH":1,"corner":"BL"},"html":"A 4-by-10 centimeter rectangle is missing a 1-by-1 centimeter corner. What is the area of the shape that is left?","unitKey":"cm"});
+add({"id":"A4-40","topic":"A4","level":3,"kind":"missing","d":{"W":5,"H":11,"cutW":2,"cutH":7,"corner":"TR"},"html":"A 5-by-11 rectangle is missing a 2-by-7 corner. What is the area of the shape that is left?"});
+add({"id":"A4-41","topic":"A4","level":3,"kind":"missing","d":{"W":5,"H":16,"cutW":2,"cutH":10,"corner":"TL"},"html":"A 5-by-16 rectangle is missing a 2-by-10 corner. What is the area of the shape that is left?"});
+add({"id":"A4-42","topic":"A4","level":3,"kind":"missing","d":{"W":6,"H":13,"cutW":5,"cutH":3,"corner":"BR"},"html":"A 6-by-13 rectangle is missing a 5-by-3 corner. What is the area of the shape that is left?"});
+add({"id":"A4-43","topic":"A4","level":3,"kind":"missing","d":{"W":7,"H":10,"cutW":1,"cutH":6,"corner":"BL"},"html":"A 7-by-10 rectangle is missing a 1-by-6 corner. What is the area of the shape that is left?"});
+add({"id":"A4-44","topic":"A4","level":3,"kind":"missing","d":{"W":7,"H":13,"cutW":5,"cutH":4,"corner":"TR"},"html":"A 7-foot by 13-foot patio is missing a 5-foot by 4-foot corner. What is the area of the patio that is left?","unitKey":"ft"});
+add({"id":"A4-45","topic":"A4","level":3,"kind":"missing","d":{"W":7,"H":16,"cutW":3,"cutH":8,"corner":"TL"},"html":"A 7-by-16 rectangle is missing a 3-by-8 corner. What is the area of the shape that is left?"});
+add({"id":"A4-46","topic":"A4","level":3,"kind":"missing","d":{"W":8,"H":12,"cutW":4,"cutH":4,"corner":"BR"},"html":"A 8-by-12 centimeter rectangle is missing a 4-by-4 centimeter corner. What is the area of the shape that is left?","unitKey":"cm"});
+add({"id":"A4-47","topic":"A4","level":3,"kind":"missing","d":{"W":8,"H":15,"cutW":1,"cutH":4,"corner":"BL"},"html":"A 8-by-15 rectangle is missing a 1-by-4 corner. What is the area of the shape that is left?"});
+add({"id":"A4-48","topic":"A4","level":3,"kind":"missing","d":{"W":9,"H":10,"cutW":2,"cutH":4,"corner":"TR"},"html":"A 9-by-10 rectangle is missing a 2-by-4 corner. What is the area of the shape that is left?"});
+add({"id":"A4-49","topic":"A4","level":3,"kind":"missing","d":{"W":9,"H":12,"cutW":8,"cutH":1,"corner":"TL"},"html":"A 9-foot by 12-foot patio is missing a 8-foot by 1-foot corner. What is the area of the patio that is left?","unitKey":"ft"});
+add({"id":"A4-50","topic":"A4","level":3,"kind":"missing","d":{"W":9,"H":15,"cutW":1,"cutH":6,"corner":"BR"},"html":"A 9-by-15 rectangle is missing a 1-by-6 corner. What is the area of the shape that is left?"});
+add({"id":"A4-51","topic":"A4","level":3,"kind":"missing","d":{"W":9,"H":16,"cutW":7,"cutH":13,"corner":"BL"},"html":"A 9-by-16 rectangle is missing a 7-by-13 corner. What is the area of the shape that is left?"});
+add({"id":"A4-52","topic":"A4","level":3,"kind":"missing","d":{"W":10,"H":9,"cutW":3,"cutH":8,"corner":"TR"},"html":"A 10-by-9 rectangle is missing a 3-by-8 corner. What is the area of the shape that is left?"});
+add({"id":"A5-13","topic":"A5","level":1,"kind":"T","d":{"barW":4,"barH":1,"stemW":1,"stemH":4,"align":"center"},"html":"This T-shape can be split into 2 rectangles. What is its area?"});
+add({"id":"A5-14","topic":"A5","level":1,"kind":"T","d":{"barW":6,"barH":1,"stemW":2,"stemH":3,"align":"left"},"html":"What is the area of this T-shape?"});
+add({"id":"A5-15","topic":"A5","level":1,"kind":"T","d":{"barW":4,"barH":2,"stemW":1,"stemH":7,"align":"right"},"html":"This T-shape can be split into 2 rectangles. What is its area?"});
+add({"id":"A5-16","topic":"A5","level":1,"kind":"T","d":{"barW":5,"barH":1,"stemW":2,"stemH":6,"align":"center"},"html":"What is the area of this T-shape?"});
+add({"id":"A5-17","topic":"A5","level":1,"kind":"T","d":{"barW":5,"barH":3,"stemW":2,"stemH":2,"align":"center"},"html":"This T-shape can be split into 2 rectangles. What is its area?"});
+add({"id":"A5-18","topic":"A5","level":1,"kind":"T","d":{"barW":4,"barH":3,"stemW":1,"stemH":9,"align":"left"},"html":"What is the area of this T-shape?"});
+add({"id":"A5-19","topic":"A5","level":1,"kind":"T","d":{"barW":7,"barH":2,"stemW":2,"stemH":4,"align":"right"},"html":"This T-shape can be split into 2 rectangles. What is its area?"});
+add({"id":"A5-20","topic":"A5","level":1,"kind":"T","d":{"barW":5,"barH":3,"stemW":3,"stemH":3,"align":"center"},"html":"What is the area of this T-shape?"});
+add({"id":"A5-21","topic":"A5","level":2,"kind":"T","d":{"barW":4,"barH":3,"stemW":1,"stemH":4,"align":"center"},"html":"This T-shape can be split into 2 rectangles. What is its area?"});
+add({"id":"A5-22","topic":"A5","level":2,"kind":"T","d":{"barW":5,"barH":3,"stemW":2,"stemH":2,"align":"left"},"html":"What is the area of this T-shape?"});
+add({"id":"A5-23","topic":"A5","level":2,"kind":"T","d":{"barW":5,"barH":3,"stemW":1,"stemH":7,"align":"right"},"html":"This T-shape can be split into 2 rectangles. What is its area?"});
+add({"id":"A5-24","topic":"A5","level":2,"kind":"T","d":{"barW":9,"barH":1,"stemW":3,"stemH":5,"align":"center"},"html":"What is the area of this T-shape?"});
+add({"id":"A5-25","topic":"A5","level":2,"kind":"T","d":{"barW":5,"barH":3,"stemW":3,"stemH":4,"align":"center"},"html":"This T-shape can be split into 2 rectangles. What is its area?"});
+add({"id":"A5-26","topic":"A5","level":2,"kind":"T","d":{"barW":8,"barH":1,"stemW":7,"stemH":3,"align":"left"},"html":"What is the area of this T-shape?"});
+add({"id":"A5-27","topic":"A5","level":2,"kind":"T","d":{"barW":11,"barH":1,"stemW":10,"stemH":2,"align":"right"},"html":"This T-shape can be split into 2 rectangles. What is its area?"});
+add({"id":"A5-28","topic":"A5","level":2,"kind":"T","d":{"barW":6,"barH":4,"stemW":2,"stemH":5,"align":"center"},"html":"What is the area of this T-shape?"});
+add({"id":"A5-29","topic":"A5","level":3,"kind":"T","d":{"barW":4,"barH":4,"stemW":2,"stemH":6,"align":"center"},"html":"This T-shape can be split into 2 rectangles. What is its area?"});
+add({"id":"A5-30","topic":"A5","level":3,"kind":"T","d":{"barW":11,"barH":2,"stemW":1,"stemH":8,"align":"left"},"html":"What is the area of this T-shape?"});
+add({"id":"A5-31","topic":"A5","level":3,"kind":"T","d":{"barW":7,"barH":3,"stemW":3,"stemH":4,"align":"right"},"html":"This T-shape can be split into 2 rectangles. What is its area?"});
+add({"id":"A5-32","topic":"A5","level":3,"kind":"T","d":{"barW":5,"barH":4,"stemW":4,"stemH":4,"align":"center"},"html":"What is the area of this T-shape?"});
+add({"id":"A5-33","topic":"A5","level":3,"kind":"T","d":{"barW":10,"barH":3,"stemW":4,"stemH":2,"align":"center"},"html":"This T-shape can be split into 2 rectangles. What is its area?"});
+add({"id":"A5-34","topic":"A5","level":3,"kind":"T","d":{"barW":14,"barH":1,"stemW":13,"stemH":2,"align":"left"},"html":"What is the area of this T-shape?"});
+add({"id":"A5-35","topic":"A5","level":3,"kind":"T","d":{"barW":12,"barH":3,"stemW":1,"stemH":7,"align":"right"},"html":"This T-shape can be split into 2 rectangles. What is its area?"});
+add({"id":"A5-36","topic":"A5","level":3,"kind":"T","d":{"barW":9,"barH":2,"stemW":4,"stemH":7,"align":"center"},"html":"What is the area of this T-shape?"});
+add({"id":"A5-37","topic":"A5","level":1,"kind":"U","d":{"W":5,"H":4,"cutX":1,"cutW":3,"cutH":3},"html":"This U-shape can be split into 3 rectangles. What is its area?"});
+add({"id":"A5-38","topic":"A5","level":1,"kind":"U","d":{"W":6,"H":4,"cutX":4,"cutW":1,"cutH":1},"html":"What is the area of this U-shape?"});
+add({"id":"A5-39","topic":"A5","level":1,"kind":"U","d":{"W":7,"H":4,"cutX":4,"cutW":1,"cutH":1},"html":"This U-shape can be split into 3 rectangles. What is its area?"});
+add({"id":"A5-40","topic":"A5","level":1,"kind":"U","d":{"W":8,"H":4,"cutX":2,"cutW":2,"cutH":1},"html":"What is the area of this U-shape?"});
+add({"id":"A5-41","topic":"A5","level":1,"kind":"U","d":{"W":7,"H":6,"cutX":3,"cutW":3,"cutH":3},"html":"This U-shape can be split into 3 rectangles. What is its area?"});
+add({"id":"A5-42","topic":"A5","level":1,"kind":"U","d":{"W":8,"H":5,"cutX":5,"cutW":2,"cutH":2},"html":"What is the area of this U-shape?"});
+add({"id":"A5-43","topic":"A5","level":1,"kind":"U","d":{"W":8,"H":11,"cutX":2,"cutW":5,"cutH":10},"html":"This U-shape can be split into 3 rectangles. What is its area?"});
+add({"id":"A5-44","topic":"A5","level":2,"kind":"U","d":{"W":9,"H":4,"cutX":1,"cutW":3,"cutH":2},"html":"This U-shape can be split into 3 rectangles. What is its area?"});
+add({"id":"A5-45","topic":"A5","level":2,"kind":"U","d":{"W":10,"H":4,"cutX":3,"cutW":4,"cutH":1},"html":"What is the area of this U-shape?"});
+add({"id":"A5-46","topic":"A5","level":2,"kind":"U","d":{"W":7,"H":8,"cutX":1,"cutW":3,"cutH":5},"html":"This U-shape can be split into 3 rectangles. What is its area?"});
+add({"id":"A5-47","topic":"A5","level":2,"kind":"U","d":{"W":7,"H":9,"cutX":3,"cutW":3,"cutH":6},"html":"What is the area of this U-shape?"});
+add({"id":"A5-48","topic":"A5","level":2,"kind":"U","d":{"W":12,"H":6,"cutX":1,"cutW":6,"cutH":4},"html":"This U-shape can be split into 3 rectangles. What is its area?"});
+add({"id":"A5-49","topic":"A5","level":2,"kind":"U","d":{"W":10,"H":10,"cutX":3,"cutW":6,"cutH":8},"html":"What is the area of this U-shape?"});
+add({"id":"A5-50","topic":"A5","level":2,"kind":"U","d":{"W":8,"H":9,"cutX":2,"cutW":2,"cutH":8},"html":"This U-shape can be split into 3 rectangles. What is its area?"});
+add({"id":"A5-51","topic":"A5","level":3,"kind":"U","d":{"W":5,"H":9,"cutX":1,"cutW":3,"cutH":3},"html":"This U-shape can be split into 3 rectangles. What is its area?"});
+add({"id":"A5-52","topic":"A5","level":3,"kind":"U","d":{"W":9,"H":7,"cutX":1,"cutW":5,"cutH":4},"html":"What is the area of this U-shape?"});
+add({"id":"A5-53","topic":"A5","level":3,"kind":"U","d":{"W":6,"H":9,"cutX":4,"cutW":1,"cutH":5},"html":"This U-shape can be split into 3 rectangles. What is its area?"});
+add({"id":"A5-54","topic":"A5","level":3,"kind":"U","d":{"W":8,"H":8,"cutX":1,"cutW":5,"cutH":2},"html":"What is the area of this U-shape?"});
+add({"id":"A5-55","topic":"A5","level":3,"kind":"U","d":{"W":13,"H":6,"cutX":7,"cutW":5,"cutH":4},"html":"This U-shape can be split into 3 rectangles. What is its area?"});
+add({"id":"A5-56","topic":"A5","level":3,"kind":"U","d":{"W":11,"H":6,"cutX":5,"cutW":1,"cutH":3},"html":"What is the area of this U-shape?"});
+add({"id":"A5-57","topic":"A5","level":3,"kind":"U","d":{"W":14,"H":5,"cutX":3,"cutW":1,"cutH":3},"html":"This U-shape can be split into 3 rectangles. What is its area?"});
+add({"id":"A5-58","topic":"A5","level":1,"kind":"three","d":{"rects":[{"x":0,"y":0,"w":2,"h":2},{"x":0,"y":2,"w":4,"h":2},{"x":0,"y":4,"w":6,"h":2}]},"html":"This staircase is made of 3 rectangles. What is its area?"});
+add({"id":"A5-59","topic":"A5","level":1,"kind":"three","d":{"rects":[{"x":0,"y":0,"w":2,"h":3},{"x":0,"y":3,"w":4,"h":3},{"x":0,"y":6,"w":6,"h":3}]},"html":"This staircase is made of 3 rectangles. What is its area?"});
+add({"id":"A5-60","topic":"A5","level":2,"kind":"three","d":{"rects":[{"x":0,"y":0,"w":2,"h":2},{"x":0,"y":2,"w":4,"h":2},{"x":0,"y":4,"w":6,"h":2},{"x":0,"y":6,"w":8,"h":2}]},"html":"This staircase is made of 4 rectangles. What is its area?"});
+add({"id":"A5-61","topic":"A5","level":2,"kind":"three","d":{"rects":[{"x":0,"y":0,"w":4,"h":2},{"x":0,"y":2,"w":8,"h":2},{"x":0,"y":4,"w":12,"h":2}]},"html":"This staircase is made of 3 rectangles. What is its area?"});
+add({"id":"A5-62","topic":"A5","level":2,"kind":"three","d":{"rects":[{"x":0,"y":0,"w":3,"h":2},{"x":0,"y":2,"w":6,"h":2},{"x":0,"y":4,"w":9,"h":2},{"x":0,"y":6,"w":12,"h":2}]},"html":"This staircase is made of 4 rectangles. What is its area?"});
+add({"id":"A5-63","topic":"A5","level":3,"kind":"three","d":{"rects":[{"x":0,"y":0,"w":5,"h":3},{"x":0,"y":3,"w":10,"h":3},{"x":0,"y":6,"w":15,"h":3}]},"html":"This staircase is made of 3 rectangles. What is its area?"});
+add({"id":"A5-64","topic":"A5","level":3,"kind":"three","d":{"rects":[{"x":0,"y":0,"w":2,"h":3},{"x":0,"y":3,"w":4,"h":3},{"x":0,"y":6,"w":6,"h":3},{"x":0,"y":9,"w":8,"h":3}]},"html":"This staircase is made of 4 rectangles. What is its area?"});
+add({"id":"A5-65","topic":"A5","level":3,"kind":"three","d":{"rects":[{"x":0,"y":0,"w":2,"h":2},{"x":0,"y":2,"w":4,"h":2},{"x":0,"y":4,"w":6,"h":2},{"x":0,"y":6,"w":8,"h":2},{"x":0,"y":8,"w":10,"h":2}]},"html":"This staircase is made of 5 rectangles. What is its area?"});
+add({"id":"A5-66","topic":"A5","level":2,"kind":"three","d":{"rects":[{"x":0,"y":0,"w":4,"h":3},{"x":0,"y":3,"w":8,"h":3},{"x":0,"y":6,"w":12,"h":3}]},"html":"This staircase is made of 3 rectangles. What is its area?"});
+add({"id":"A5-67","topic":"A5","level":3,"kind":"three","d":{"rects":[{"x":0,"y":0,"w":4,"h":2},{"x":0,"y":2,"w":8,"h":2},{"x":0,"y":4,"w":12,"h":2},{"x":0,"y":6,"w":16,"h":2}]},"html":"This staircase is made of 4 rectangles. What is its area?"});
+add({"id":"A5-68","topic":"A5","level":1,"kind":"three","d":{"rects":[{"x":2,"y":0,"w":1,"h":5},{"x":0,"y":2,"w":2,"h":1},{"x":3,"y":2,"w":2,"h":1}]},"html":"This plus-sign shape is made of 3 rectangles. What is its area?"});
+add({"id":"A5-69","topic":"A5","level":1,"kind":"three","d":{"rects":[{"x":2,"y":0,"w":2,"h":6},{"x":0,"y":2,"w":2,"h":2},{"x":4,"y":2,"w":2,"h":2}]},"html":"This plus-sign shape is made of 3 rectangles. What is its area?"});
+add({"id":"A5-70","topic":"A5","level":2,"kind":"three","d":{"rects":[{"x":3,"y":0,"w":2,"h":7},{"x":0,"y":2,"w":3,"h":2},{"x":5,"y":2,"w":3,"h":2}]},"html":"This plus-sign shape is made of 3 rectangles. What is its area?"});
+add({"id":"A5-71","topic":"A5","level":2,"kind":"three","d":{"rects":[{"x":2,"y":0,"w":2,"h":8},{"x":0,"y":3,"w":2,"h":2},{"x":4,"y":3,"w":2,"h":2}]},"html":"This plus-sign shape is made of 3 rectangles. What is its area?"});
+add({"id":"A5-72","topic":"A5","level":3,"kind":"three","d":{"rects":[{"x":3,"y":0,"w":3,"h":9},{"x":0,"y":3,"w":3,"h":3},{"x":6,"y":3,"w":3,"h":3}]},"html":"This plus-sign shape is made of 3 rectangles. What is its area?"});
+add({"id":"A5-73","topic":"A5","level":3,"kind":"three","d":{"rects":[{"x":4,"y":0,"w":2,"h":10},{"x":0,"y":4,"w":4,"h":2},{"x":6,"y":4,"w":4,"h":2}]},"html":"This plus-sign shape is made of 3 rectangles. What is its area?"});
+add({"id":"A5-74","topic":"A5","level":2,"kind":"three","d":{"rects":[{"x":3,"y":0,"w":1,"h":7},{"x":0,"y":3,"w":3,"h":1},{"x":4,"y":3,"w":3,"h":1}]},"html":"This plus-sign shape is made of 3 rectangles. What is its area?"});
+add({"id":"A5-75","topic":"A5","level":1,"kind":"three","d":{"rects":[{"x":0,"y":0,"w":5,"h":2},{"x":0,"y":2,"w":2,"h":4},{"x":2,"y":4,"w":4,"h":2}]},"html":"This shape is made of 3 rectangles. What is its area?"});
+add({"id":"A5-76","topic":"A5","level":1,"kind":"three","d":{"rects":[{"x":0,"y":0,"w":4,"h":2},{"x":0,"y":2,"w":2,"h":3},{"x":2,"y":3,"w":3,"h":2}]},"html":"This shape is made of 3 rectangles. What is its area?"});
+add({"id":"A5-77","topic":"A5","level":2,"kind":"three","d":{"rects":[{"x":0,"y":0,"w":8,"h":2},{"x":0,"y":2,"w":3,"h":4},{"x":3,"y":4,"w":5,"h":2}]},"html":"This shape is made of 3 rectangles. What is its area?"});
+add({"id":"A5-78","topic":"A5","level":2,"kind":"three","d":{"rects":[{"x":0,"y":0,"w":7,"h":3},{"x":0,"y":3,"w":2,"h":5},{"x":2,"y":5,"w":4,"h":3}]},"html":"This shape is made of 3 rectangles. What is its area?"});
+add({"id":"A5-79","topic":"A5","level":3,"kind":"three","d":{"rects":[{"x":0,"y":0,"w":10,"h":3},{"x":0,"y":3,"w":4,"h":6},{"x":4,"y":6,"w":5,"h":3}]},"html":"This shape is made of 3 rectangles. What is its area?"});
+add({"id":"A5-80","topic":"A5","level":3,"kind":"three","d":{"rects":[{"x":0,"y":0,"w":6,"h":3},{"x":0,"y":3,"w":3,"h":6},{"x":3,"y":5,"w":6,"h":4}]},"html":"This shape is made of 3 rectangles. What is its area?"});
+add({"id":"A5-81","topic":"A5","level":2,"kind":"three","d":{"rects":[{"x":0,"y":0,"w":9,"h":2},{"x":2,"y":2,"w":3,"h":5},{"x":5,"y":4,"w":4,"h":3}]},"html":"This shape is made of 3 rectangles. What is its area?"});
+add({"id":"A5-82","topic":"A5","level":1,"kind":"three","d":{"rects":[{"x":0,"y":0,"w":3,"h":3},{"x":3,"y":1,"w":3,"h":3},{"x":6,"y":2,"w":3,"h":3}]},"html":"This shape is made of 3 rectangles. What is its area?"});
+add({"id":"A5-83","topic":"A5","level":3,"kind":"three","d":{"rects":[{"x":0,"y":0,"w":4,"h":4},{"x":4,"y":2,"w":4,"h":4},{"x":8,"y":4,"w":4,"h":4}]},"html":"This shape is made of 3 rectangles. What is its area?"});
+add({"id":"A5-84","topic":"A5","level":1,"kind":"three","d":{"rects":[{"x":0,"y":0,"w":6,"h":2},{"x":0,"y":2,"w":2,"h":3},{"x":4,"y":2,"w":2,"h":3}]},"html":"This shape is made of 3 rectangles. What is its area?"});
+add({"id":"A5-85","topic":"A5","level":2,"kind":"three","d":{"rects":[{"x":0,"y":0,"w":10,"h":2},{"x":0,"y":2,"w":3,"h":4},{"x":7,"y":2,"w":3,"h":4}]},"html":"This shape is made of 3 rectangles. What is its area?"});
+add({"id":"A5-86","topic":"A5","level":3,"kind":"three","d":{"rects":[{"x":0,"y":0,"w":12,"h":3},{"x":0,"y":3,"w":3,"h":5},{"x":9,"y":3,"w":3,"h":5}]},"html":"This shape is made of 3 rectangles. What is its area?"});
+add({"id":"A6-13","topic":"A6","level":1,"kind":"rect","d":{"w":6,"h":4},"html":"A picnic blanket is 6 feet long and 4 feet wide. What is the area of the blanket?","unitKey":"ft"});
+add({"id":"A6-14","topic":"A6","level":1,"kind":"rect","d":{"w":7,"h":5},"html":"A tabletop is 7 feet long and 5 feet wide. What is the area of the tabletop?","unitKey":"ft"});
+add({"id":"A6-15","topic":"A6","level":1,"kind":"rect","d":{"w":10,"h":3},"html":"A bookmark is 10 inches long and 3 inches wide. What is its area?","unitKey":"in"});
+add({"id":"A6-16","topic":"A6","level":1,"kind":"rect","d":{"w":4,"h":4},"html":"A square coaster is 4 inches on each side. What is its area?","unitKey":"in"});
+add({"id":"A6-17","topic":"A6","level":1,"kind":"rect","d":{"w":8,"h":2},"html":"A hallway rug runner is 8 feet long and 2 feet wide. What is its area?","unitKey":"ft"});
+add({"id":"A6-18","topic":"A6","level":2,"kind":"rect","d":{"w":12,"h":6},"html":"The school stage is 12 feet long and 6 feet wide. What is the area of the stage?","unitKey":"ft"});
+add({"id":"A6-19","topic":"A6","level":2,"kind":"rect","d":{"w":9,"h":7},"html":"A new whiteboard is 9 feet long and 7 feet wide. What is its area?","unitKey":"ft"});
+add({"id":"A6-20","topic":"A6","level":2,"kind":"rect","d":{"w":11,"h":5},"html":"A rectangular garden bed is 11 feet long and 5 feet wide. What is its area?","unitKey":"ft"});
+add({"id":"A6-21","topic":"A6","level":2,"kind":"rect","d":{"w":15,"h":4},"html":"A strip of paper is 15 centimeters long and 4 centimeters wide. What is its area?","unitKey":"cm"});
+add({"id":"A6-22","topic":"A6","level":3,"kind":"rect","d":{"w":16,"h":9},"html":"The cafeteria floor section is 16 feet long and 9 feet wide. What is its area?","unitKey":"ft"});
+add({"id":"A6-23","topic":"A6","level":3,"kind":"rect","d":{"w":18,"h":6},"html":"A sidewalk is 18 feet long and 6 feet wide. What is the area of the sidewalk?","unitKey":"ft"});
+add({"id":"A6-24","topic":"A6","level":3,"kind":"rect","d":{"w":14,"h":8},"html":"A playground court is 14 meters long and 8 meters wide. What is its area?","unitKey":"m"});
+add({"id":"A6-25","topic":"A6","level":3,"kind":"rect","d":{"w":20,"h":5},"html":"A batting-practice lane is 20 feet long and 5 feet wide. What is its area?","unitKey":"ft"});
+add({"id":"A6-26","topic":"A6","level":2,"kind":"rect","d":{"w":10,"h":10},"html":"A square trampoline mat is 10 feet on each side. What is its area?","unitKey":"ft"});
+add({"id":"A6-27","topic":"A6","level":1,"kind":"L","d":{"W":7,"H":6,"cutW":4,"cutH":4,"corner":"TR"},"html":"Ian's vegetable garden is an L. One part is 6 feet by 3 feet. The other part is 4 feet by 2 feet. They make an L and do not overlap. What is the area of the garden?","unitKey":"ft"});
+add({"id":"A6-28","topic":"A6","level":1,"kind":"L","d":{"W":7,"H":7,"cutW":5,"cutH":5,"corner":"TR"},"html":"A desk is an L. The long side is 7 feet by 2 feet. The short side is 5 feet by 2 feet. They do not overlap. What is the area of the desk?","unitKey":"ft"});
+add({"id":"A6-29","topic":"A6","level":1,"kind":"L","d":{"W":6,"H":5,"cutW":3,"cutH":3,"corner":"TR"},"html":"A sandbox border is an L. One arm is 5 feet by 3 feet. The other arm is 3 feet by 2 feet. They do not overlap. What is the area?","unitKey":"ft"});
+add({"id":"A6-30","topic":"A6","level":2,"kind":"L","d":{"W":10,"H":10,"cutW":6,"cutH":7,"corner":"TR"},"html":"The art-room counter is an L. One stretch is 10 feet by 4 feet. The other stretch is 6 feet by 3 feet. They meet at a corner and do not overlap. What is the area of the counter?","unitKey":"ft"});
+add({"id":"A6-31","topic":"A6","level":2,"kind":"L","d":{"W":10,"H":9,"cutW":7,"cutH":5,"corner":"TR"},"html":"A library desk is L-shaped. One part is 9 feet by 3 feet. The other part is 7 feet by 4 feet. They do not overlap. What is the area?","unitKey":"ft"});
+add({"id":"A6-32","topic":"A6","level":2,"kind":"L","d":{"W":11,"H":8,"cutW":6,"cutH":5,"corner":"TR"},"html":"The bullpen walkway is an L. The long walk is 8 feet by 5 feet. The short walk is 6 feet by 3 feet. They do not overlap. What is the area?","unitKey":"ft"});
+add({"id":"A6-33","topic":"A6","level":3,"kind":"L","d":{"W":12,"H":16,"cutW":8,"cutH":11,"corner":"TR"},"html":"A driveway is an L. The long part is 16 feet by 4 feet. The short part is 8 feet by 5 feet. They do not overlap. What is the area of the driveway?","unitKey":"ft"});
+add({"id":"A6-34","topic":"A6","level":3,"kind":"L","d":{"W":15,"H":14,"cutW":9,"cutH":10,"corner":"TR"},"html":"The locker-room floor is an L. One section is 14 feet by 6 feet. The other section is 9 feet by 4 feet. They do not overlap. What is the floor area?","unitKey":"ft"});
+add({"id":"A6-35","topic":"A6","level":3,"kind":"L","d":{"W":15,"H":15,"cutW":10,"cutH":9,"corner":"TR"},"html":"A baseball clubhouse hallway is an L. The long hall is 15 feet by 5 feet, and a 10-foot by 6-foot wing is attached at the end (they do not overlap). What is the floor area?","unitKey":"ft"});
+add({"id":"A6-36","topic":"A6","level":1,"kind":"L","d":{"W":6,"H":6,"cutW":4,"cutH":3,"corner":"TR"},"html":"A nameplate is L-shaped. One part is 6 centimeters by 2 centimeters. The other part is 4 centimeters by 3 centimeters. They do not overlap. What is its area?","unitKey":"cm"});
+add({"id":"A6-37","topic":"A6","level":2,"kind":"L","d":{"W":9,"H":8,"cutW":5,"cutH":6,"corner":"TR"},"html":"A photo mat is an L. One piece is 8 inches by 4 inches. The other piece is 5 inches by 2 inches. They do not overlap. What is the area?","unitKey":"in"});
+add({"id":"A6-38","topic":"A6","level":1,"kind":"missing","d":{"W":8,"H":6,"cutW":2,"cutH":2,"corner":"TR"},"html":"A rectangular play mat is 8 feet by 6 feet. A 2-foot by 2-foot square is cut out of one corner. What is the area of the mat that is left?","unitKey":"ft"});
+add({"id":"A6-39","topic":"A6","level":1,"kind":"missing","d":{"W":7,"H":5,"cutW":2,"cutH":1,"corner":"TL"},"html":"A garden plot is 7 feet by 5 feet. A 2-foot by 1-foot stepping stone sits in one corner (that part is not planted). What is the planted area?","unitKey":"ft"});
+add({"id":"A6-40","topic":"A6","level":2,"kind":"missing","d":{"W":13,"H":9,"cutW":4,"cutH":3,"corner":"BR"},"html":"A rectangular garage floor is 13 feet by 9 feet. A 4-foot by 3-foot workbench is built into one corner. What is the open floor area?","unitKey":"ft"});
+add({"id":"A6-41","topic":"A6","level":2,"kind":"missing","d":{"W":10,"H":8,"cutW":3,"cutH":2,"corner":"BL"},"html":"A patio is 10 feet by 8 feet. A 3-foot by 2-foot grill pad is cut out of one corner. What is the area of the patio that is left?","unitKey":"ft"});
+add({"id":"A6-42","topic":"A6","level":3,"kind":"missing","d":{"W":16,"H":12,"cutW":5,"cutH":4,"corner":"TR"},"html":"A classroom floor is 16 feet by 12 feet. A 5-foot by 4-foot closet is cut out of one corner. What is the area of the classroom floor?","unitKey":"ft"});
+add({"id":"A6-43","topic":"A6","level":3,"kind":"missing","d":{"W":15,"H":10,"cutW":6,"cutH":3,"corner":"TL"},"html":"A barn floor is 15 feet by 10 feet. A 6-foot by 3-foot stall corner is walled off. What is the remaining floor area?","unitKey":"ft"});
+add({"id":"A6-44","topic":"A6","level":2,"kind":"missing","d":{"W":12,"H":7,"cutW":3,"cutH":3,"corner":"BR"},"html":"A rectangular patio is 12 feet long and 7 feet wide. A 3-foot by 3-foot square fire pit is cut out of one corner. What is the walking area?","unitKey":"ft"});
+add({"id":"A6-45","topic":"A6","level":1,"kind":"missing","d":{"W":9,"H":6,"cutW":3,"cutH":2,"corner":"TR"},"html":"A card is 9 centimeters by 6 centimeters. A 3-by-2-centimeter corner is cut off. What is the area of the card that is left?","unitKey":"cm"});
+add({"id":"A6-46","topic":"A6","level":3,"kind":"missing","d":{"W":18,"H":11,"cutW":5,"cutH":5,"corner":"BL"},"html":"A gym floor section is 18 feet by 11 feet. A 5-foot by 5-foot storage closet sits in one corner. What is the open floor area?","unitKey":"ft"});
+add({"id":"A6-47","topic":"A6","level":1,"kind":"T","d":{"barW":8,"barH":2,"stemW":3,"stemH":4,"align":"center"},"html":"A T-shaped flower bed has a top that is 8 feet by 2 feet and a stem that is 3 feet by 4 feet. What is the area of the flower bed?","unitKey":"ft"});
+add({"id":"A6-48","topic":"A6","level":2,"kind":"T","d":{"barW":12,"barH":3,"stemW":4,"stemH":5,"align":"center"},"html":"A T-shaped dock has a top that is 12 feet by 3 feet and a walkway stem that is 4 feet by 5 feet. What is the area of the dock?","unitKey":"ft"});
+add({"id":"A6-49","topic":"A6","level":3,"kind":"T","d":{"barW":14,"barH":4,"stemW":6,"stemH":8,"align":"left"},"html":"A T-shaped playground pad has a top that is 14 feet by 4 feet and a stem that is 6 feet by 8 feet. What is its area?","unitKey":"ft"});
+add({"id":"A6-50","topic":"A6","level":2,"kind":"T","d":{"barW":9,"barH":2,"stemW":3,"stemH":7,"align":"right"},"html":"A T-shaped sidewalk has a top that is 9 feet by 2 feet and a stem that is 3 feet by 7 feet. What is its area?","unitKey":"ft"});
+add({"id":"A6-51","topic":"A6","level":1,"kind":"T","d":{"barW":7,"barH":2,"stemW":2,"stemH":3,"align":"center"},"html":"A T-shaped garden path has a top 7 feet by 2 feet and a stem 2 feet by 3 feet. What is the area?","unitKey":"ft"});
+add({"id":"A6-52","topic":"A6","level":1,"kind":"U","d":{"W":8,"H":5,"cutX":2,"cutW":4,"cutH":3},"html":"A U-shaped flower bed would be 8 feet by 5 feet if it were a full rectangle, but a 4-foot by 3-foot rectangle is open in the middle of one side. What is the area of the flower bed?","unitKey":"ft"});
+add({"id":"A6-53","topic":"A6","level":2,"kind":"U","d":{"W":12,"H":8,"cutX":3,"cutW":6,"cutH":5},"html":"A U-shaped deck would be 12 feet by 8 feet as a full rectangle, but a 6-foot by 5-foot space is cut out of one side for a fire pit. What is the area of the deck?","unitKey":"ft"});
+add({"id":"A6-54","topic":"A6","level":3,"kind":"U","d":{"W":16,"H":11,"cutX":4,"cutW":8,"cutH":7},"html":"A U-shaped pool deck would be 16 feet by 11 feet as a full rectangle, but the pool cuts an 8-foot by 7-foot rectangle out of one side. What is the area of the deck?","unitKey":"ft"});
+add({"id":"A6-55","topic":"A6","level":2,"kind":"U","d":{"W":10,"H":7,"cutX":2,"cutW":6,"cutH":4},"html":"A U-shaped lunch counter would be 10 feet by 7 feet as a full rectangle, but a 6-foot by 4-foot opening is cut from one side so kids can walk in. What is the area of the counter?","unitKey":"ft"});
+add({"id":"A6-56","topic":"A6","level":1,"kind":"U","d":{"W":7,"H":6,"cutX":2,"cutW":3,"cutH":4},"html":"A U-shaped cardboard frame would be 7 inches by 6 inches as a full rectangle, but a 3-inch by 4-inch rectangle is cut from one side. What is the area of the frame?","unitKey":"in"});
+add({"id":"A6-57","topic":"A6","level":2,"kind":"three","d":{"rects":[{"x":0,"y":0,"w":4,"h":2},{"x":0,"y":2,"w":6,"h":2},{"x":0,"y":4,"w":8,"h":2}]},"html":"Three garden terraces are stacked like stairs: 4 feet by 2 feet, 6 feet by 2 feet, and 8 feet by 2 feet. What is the total planted area?","unitKey":"ft"});
+add({"id":"A6-58","topic":"A6","level":3,"kind":"three","d":{"rects":[{"x":0,"y":0,"w":5,"h":3},{"x":0,"y":3,"w":8,"h":3},{"x":0,"y":6,"w":11,"h":3}]},"html":"A stepped stage has three levels: 5 by 3 feet, 8 by 3 feet, and 11 by 3 feet. What is the total stage area?","unitKey":"ft"});
+add({"id":"A6-59","topic":"A6","level":1,"kind":"three","d":{"rects":[{"x":2,"y":0,"w":2,"h":6},{"x":0,"y":2,"w":2,"h":2},{"x":4,"y":2,"w":2,"h":2}]},"html":"A plus-shaped garden path is made of 3 rectangles: a 2-by-6 walk, and two 2-by-2 side pads. What is the total area?","unitKey":"ft"});
+add({"id":"A6-60","topic":"A6","level":2,"kind":"three","d":{"rects":[{"x":0,"y":0,"w":8,"h":2},{"x":0,"y":2,"w":2,"h":4},{"x":6,"y":2,"w":2,"h":4}]},"html":"A U-shaped bench pad has an 8-foot by 2-foot back and two side pads that are each 2 feet by 4 feet. What is the total area?","unitKey":"ft"});
+add({"id":"A6-61","topic":"A6","level":3,"kind":"three","d":{"rects":[{"x":0,"y":0,"w":10,"h":3},{"x":0,"y":3,"w":3,"h":5},{"x":7,"y":3,"w":3,"h":5}]},"html":"A U-shaped batting-cage pad has a 10-foot by 3-foot back and two side pads that are each 3 feet by 5 feet. What is the total area?","unitKey":"ft"});
+
+/* ---- no-repeat for one game; fall back to generators only when the lesson bank is used up ---- */
+var used={};
+function resetUsed(){ used={}; }
+function fpOf(item){ return item.kind+"|"+JSON.stringify(item.d)+"|"+(item.unitKey||""); }
+function markUsed(item){ used[fpOf(item)]=1; if(item.id) used["id:"+item.id]=1; }
+function isUsed(item){ return !!used[fpOf(item)] || !!(item.id && used["id:"+item.id]); }
 
 function poolFor(topic,level){
-  var exact=[], near=[];
+  var exact=[], near=[], other=[];
   for(var i=0;i<BANK.length;i++){
     var it=BANK[i]; if(it.topic!==topic) continue;
-    if(it.level===level) exact.push(it); else if(Math.abs(it.level-level)===1) near.push(it);
+    if(isUsed(it)) continue;
+    if(it.level===level) exact.push(it);
+    else if(Math.abs(it.level-level)===1) near.push(it);
+    else other.push(it);
   }
-  var raw=exact.length?exact:exact.concat(near);
-  var fresh=raw.filter(function(it){return recent.indexOf(it.id)<0;});
-  return fresh.length?fresh:raw;
+  if(exact.length) return exact;
+  if(near.length) return near;
+  return other;
 }
 
-/* random generators keep replay fresh; same formulas as the bank */
+/* random generators — same formulas as the bank, enough variety that a game never runs dry */
 function randLdims(L){
   var max=L===1?8:L===2?12:18, min=L===1?4:5;
-  var W=ri(min,max), H=ri(min,max);
-  var cutW=ri(1,W-1), cutH=ri(1,H-1);
-  // keep both remaining rectangles reasonably chunky
-  if((W-cutW)<1||(H-cutH)<1) return randLdims(L);
-  var area=W*H-cutW*cutH;
-  if(area<6||area>220) return randLdims(L);
-  return {W:W,H:H,cutW:cutW,cutH:cutH,corner:pick(["TR","TL","BR","BL"])};
+  for(var t=0;t<40;t++){
+    var W=ri(min,max), H=ri(min,max), cutW=ri(1,W-1), cutH=ri(1,H-1);
+    var area=W*H-cutW*cutH;
+    if(area<6||area>220) continue;
+    return {W:W,H:H,cutW:cutW,cutH:cutH,corner:pick(["TR","TL","BR","BL"])};
+  }
+  return {W:6,H:6,cutW:2,cutH:3,corner:"TR"};
 }
 function randTdims(L){
   var max=L===1?8:L===2?12:16;
-  var barW=ri(5,max), barH=ri(1,Math.max(1,Math.min(4,L+1)));
-  var stemW=ri(1,barW-1), stemH=ri(2,Math.max(3,max-2));
-  if(barW*barH+stemW*stemH<8) stemH++;
-  return {barW:barW,barH:barH,stemW:stemW,stemH:stemH,align:pick(["center","center","left","right"])};
+  for(var t=0;t<40;t++){
+    var barW=ri(5,max), barH=ri(1,Math.max(1,Math.min(4,L+1)));
+    var stemW=ri(1,barW-1), stemH=ri(2,Math.max(3,max-2));
+    if(barW*barH+stemW*stemH<8) continue;
+    return {barW:barW,barH:barH,stemW:stemW,stemH:stemH,align:pick(["center","center","left","right"])};
+  }
+  return {barW:6,barH:2,stemW:2,stemH:4,align:"center"};
 }
 function randUdims(L){
   var max=L===1?8:L===2?12:16;
-  var W=ri(6,max), H=ri(4,max);
-  var cutW=ri(2,W-2), cutH=ri(1,H-1);
-  var cutX=ri(1,W-cutW-1);
-  if(cutX<1||W-(cutX+cutW)<1) return randUdims(L);
-  return {W:W,H:H,cutX:cutX,cutW:cutW,cutH:cutH};
+  for(var t=0;t<40;t++){
+    var W=ri(6,max), H=ri(4,max), cutW=ri(2,W-2), cutH=ri(1,H-1), cutX=ri(1,W-cutW-1);
+    if(cutX<1||W-(cutX+cutW)<1) continue;
+    if(W*H-cutW*cutH<6) continue;
+    return {W:W,H:H,cutX:cutX,cutW:cutW,cutH:cutH};
+  }
+  return {W:7,H:5,cutX:2,cutW:3,cutH:3};
 }
 function randRect(L){
-  var max=L===1?8:L===2?12:15;
+  var max=L===1?8:L===2?12:20;
   return {w:ri(2,max),h:ri(2,max)};
 }
 function randGrid(L){
-  // build a random L, T, or rectangle on a small grid
-  var kind=pick(["rect","L","T"]);
-  var cells, r,c,R,C;
+  var kind=pick(["rect","L","L","T","U","stairs","plus","C"]);
+  var cells, r,c,R,C,row;
   if(kind==="rect"){
     R=ri(2,L===3?6:5); C=ri(2,L===3?7:6);
-    cells=[]; for(r=0;r<R;r++){ var row=""; for(c=0;c<C;c++) row+="#"; cells.push(row); }
+    cells=[]; for(r=0;r<R;r++){ row=""; for(c=0;c<C;c++) row+="#"; cells.push(row); }
   } else if(kind==="L"){
     R=ri(3,L===3?7:6); C=ri(3,L===3?8:6);
-    var armR=ri(1,R-1), armC=ri(1,C-1);
-    var corner=pick(["TR","TL","BR","BL"]);
+    var armR=ri(1,R-1), armC=ri(1,C-1), corner=pick(["TR","TL","BR","BL"]);
     cells=[];
     for(r=0;r<R;r++){ row=""; for(c=0;c<C;c++){
       var on=true;
@@ -825,47 +1198,159 @@ function randGrid(L){
       if(corner==="BL"&&r>=R-armR&&c<C-armC) on=false;
       row+=on?"#":".";
     } cells.push(row); }
-  } else {
+  } else if(kind==="T"){
     C=ri(5,L===3?9:7); if(C%2===0)C++;
     var bar=ri(1,2), stem=ri(2,L===3?5:4), mid=Math.floor(C/2);
     cells=[];
     for(r=0;r<bar;r++){ row=""; for(c=0;c<C;c++) row+="#"; cells.push(row); }
     for(r=0;r<stem;r++){ row=""; for(c=0;c<C;c++) row+=(c===mid?"#":"."); cells.push(row); }
+  } else if(kind==="U"){
+    R=ri(3,L===3?6:5); C=ri(5,L===3?9:7);
+    var gw=ri(1,C-2), gh=ri(1,R-1), gx=ri(1,C-gw-1);
+    cells=[];
+    for(r=0;r<R;r++){ row=""; for(c=0;c<C;c++) row+=(r<gh&&c>=gx&&c<gx+gw)?".":"#"; cells.push(row); }
+  } else if(kind==="stairs"){
+    var steps=ri(3,L===3?6:5), run=ri(1,L===3?2:1), rise=1, width=steps*run;
+    cells=[];
+    for(r=0;r<steps;r++) for(var z=0;z<rise;z++){ row=""; for(c=0;c<width;c++) row+=(c<(r+1)*run)?"#":"."; cells.push(row); }
+  } else if(kind==="plus"){
+    var arm=ri(1,L===3?3:2), thick=ri(1,2), W=2*arm+thick;
+    cells=[];
+    for(r=0;r<W;r++){ row=""; for(c=0;c<W;c++) row+=(c>=arm&&c<arm+thick)||(r>=arm&&r<arm+thick)?"#":"."; cells.push(row); }
+  } else {
+    R=ri(4,L===3?6:5); C=ri(4,L===3?7:6);
+    var hr=ri(1,R-2), hc=ri(1,C-2), gy=Math.floor((R-hr)/2);
+    cells=[];
+    for(r=0;r<R;r++){ row=""; for(c=0;c<C;c++) row+=(c>=C-hc&&r>=gy&&r<gy+hr)?".":"#"; cells.push(row); }
   }
   if(gridArea(cells)<4) return randGrid(L);
   return {cells:cells};
 }
+function randThree(L){
+  var k=pick(["stairs","plus","offset","benches"]);
+  if(k==="stairs"){
+    var steps=L===1?3:ri(3,4), run=L===1?ri(2,3):ri(2,5), rise=ri(2,L===3?4:3);
+    var rects=[], y=0;
+    for(var i=0;i<steps;i++){ rects.push({x:0,y:y,w:(i+1)*run,h:rise}); y+=rise; }
+    return {rects:rects};
+  }
+  if(k==="plus"){
+    var thick=L===1?ri(1,2):ri(2,3), arm=ri(2,L===3?5:4), H=ri(thick+2*2, L===3?12:9);
+    var mid=Math.max(0,Math.floor((H-thick)/2));
+    return {rects:[{x:arm,y:0,w:thick,h:H},{x:0,y:mid,w:arm,h:thick},{x:arm+thick,y:mid,w:arm,h:thick}]};
+  }
+  if(k==="benches"){
+    var backW=L===1?ri(6,8):ri(8,14), backH=ri(2,3), sideW=ri(2,4), sideH=L===1?ri(3,4):ri(4,7);
+    return {rects:[{x:0,y:0,w:backW,h:backH},{x:0,y:backH,w:sideW,h:sideH},{x:backW-sideW,y:backH,w:sideW,h:sideH}]};
+  }
+  var a=L===1?ri(4,6):ri(5,10), b=ri(2,3), c=ri(2,5), e=ri(3,6), f=ri(3,6), g=ri(2,5);
+  return {rects:[{x:0,y:0,w:a,h:b},{x:0,y:b,w:c,h:e},{x:c,y:b+Math.max(0,e-g),w:f,h:g}]};
+}
+
+function a2Prompt(rd,uk){
+  var w=rd.w,h=rd.h, sq=w===h;
+  if(uk==="ft") return sq?("A square patio is "+w+" feet on each side. What is its area?"):("A rectangle is "+w+" feet long and "+h+" feet wide. What is its area?");
+  if(uk==="cm") return sq?("A square tile is "+w+" centimeters on each side. What is its area?"):("A rectangle is "+w+" centimeters long and "+h+" centimeters wide. What is its area?");
+  if(uk==="in") return sq?("A square sticker is "+w+" inches on each side. What is its area?"):("A rectangle is "+w+" inches long and "+h+" inches wide. What is its area?");
+  if(uk==="m") return "A rectangle is "+w+" meters long and "+h+" meters wide. What is its area?";
+  if(sq) return pick(["What is the area of this square?","This square is "+w+" units on each side. What is its area?"]);
+  return pick(["What is the area of this rectangle?","This rectangle is "+w+" units long and "+h+" units wide. What is its area?","Find the area of a "+w+"-by-"+h+" rectangle."]);
+}
+
+function makeStory(L){
+  var t=pick(["rug","poster","lane","gardenL","deskL","dugoutL","drivewayL","closet","planter","garage","sandboxT","dockT","bedU","deckU","terraces","benches"]);
+  var uk="ft";
+  if(t==="rug"){ var rd=randRect(L); if(L===1) uk=pick(["ft","ft","in"]); return {kind:"rect",d:rd,unitKey:uk,html:(uk==="in"?("A poster is "+rd.w+" inches long and "+rd.h+" inches wide. What is its area?"):("A rug is "+rd.w+" feet long and "+rd.h+" feet wide. What is the area of the rug?"))}; }
+  if(t==="poster"){ var rd2={w:ri(4,L===3?16:12),h:ri(3,L===3?10:8)}; uk=pick(["ft","in","cm"]); return {kind:"rect",d:rd2,unitKey:uk,html:a2Prompt(rd2,uk).replace("patio","poster").replace("tile","sticker").replace("A rectangle","A rectangular poster")}; }
+  if(t==="lane"){ var rd3={w:ri(8,L===3?20:14),h:ri(2,5)}; return {kind:"rect",d:rd3,unitKey:"ft",html:"A batting-practice lane is "+rd3.w+" feet long and "+rd3.h+" feet wide. What is its area?"}; }
+  if(t==="gardenL"||t==="deskL"||t==="dugoutL"||t==="drivewayL"){
+    var stemW=L===1?ri(2,4):ri(3,6), H=L===1?ri(5,8):ri(7,16), footW=L===1?ri(3,6):ri(4,10), footH=L===1?ri(2,4):ri(2,6);
+    if(footH>=H) footH=H-1;
+    var d= {W:stemW+footW,H:H,cutW:footW,cutH:H-footH,corner:pick(["TR","TL"])};
+    var who=t==="gardenL"?"Ian's garden is an L. One part is "+H+" feet by "+stemW+" feet. The other part is "+footW+" feet by "+footH+" feet."
+      :t==="deskL"?"A desk is an L. The long side is "+H+" feet by "+stemW+" feet. The short side is "+footW+" feet by "+footH+" feet."
+      :t==="dugoutL"?"The dugout floor is an L. The walkway is "+H+" feet by "+stemW+" feet. The bench area is "+footW+" feet by "+footH+" feet and is attached at one end."
+      :"A driveway is an L. The long part is "+H+" feet by "+stemW+" feet. The short part is "+footW+" feet by "+footH+" feet.";
+    return {kind:"L",d:d,unitKey:"ft",html:who+" They make an L and do not overlap. What is the area?"};
+  }
+  if(t==="closet"||t==="planter"||t==="garage"){
+    var d2=randLdims(L); if(L>=2&&d2.cutW===1&&d2.cutH===1) d2.cutW=2;
+    var noun=t==="closet"?"closet":t==="planter"?"planter":"workbench";
+    var room=t==="closet"?"bedroom floor":t==="planter"?"patio":"garage floor";
+    return {kind:"missing",d:d2,unitKey:"ft",html:"A rectangular "+room+" is "+d2.W+" feet by "+d2.H+" feet. A "+d2.cutW+"-foot by "+d2.cutH+"-foot "+noun+" is cut out of one corner. What is the area that is left?"};
+  }
+  if(t==="sandboxT"||t==="dockT"){
+    var td=randTdims(L);
+    var what=t==="sandboxT"?"T-shaped sandbox":"T-shaped dock";
+    return {kind:"T",d:td,unitKey:"ft",html:"A "+what+" has a top that is "+td.barW+" feet by "+td.barH+" feet and a stem that is "+td.stemW+" feet by "+td.stemH+" feet. What is its area?"};
+  }
+  if(t==="bedU"||t==="deckU"){
+    var ud=randUdims(L);
+    var what=t==="bedU"?"U-shaped flower bed":"U-shaped pool deck";
+    return {kind:"U",d:ud,unitKey:"ft",html:"A "+what+" would be "+ud.W+" feet by "+ud.H+" feet as a full rectangle, but a "+ud.cutW+"-foot by "+ud.cutH+"-foot rectangle is cut out of one side. What is the area of the "+ (t==="bedU"?"flower bed":"deck") +"?"};
+  }
+  if(t==="terraces"){
+    var th=randThree(L);
+    var bits=th.rects.map(function(r){return r.w+" feet by "+r.h+" feet";}).join(", ");
+    return {kind:"three",d:th,unitKey:"ft",html:"A stepped garden is made of "+th.rects.length+" rectangles: "+bits+". What is the total planted area?"};
+  }
+  var th2=randThree(L);
+  var bits2=th2.rects.map(function(r){return r.w+" by "+r.h+" feet";}).join(", ");
+  return {kind:"three",d:th2,unitKey:"ft",html:"A bench pad is made of "+th2.rects.length+" rectangles ("+bits2+"). What is the total area?"};
+}
 
 function makeRandom(topic,level){
-  var item, uk="";
-  if(topic==="A1") item={id:"rnd-A1",topic:"A1",level:level,kind:"grid",d:randGrid(level),html:"Each square is 1 square unit. What is the area of the shaded shape?"};
-  else if(topic==="A2"){
+  var item=null, uk="";
+  if(topic==="A1"){
+    item={kind:"grid",d:randGrid(level),html:pick([
+      "Each square is 1 square unit. What is the area of the shaded shape?",
+      "Each square is 1 square unit. Count the shaded squares. What is the area?",
+      "Each square is 1 square unit. How many square units is the shaded shape?"
+    ])};
+  } else if(topic==="A2"){
     var rd=randRect(level);
-    if(level>=2&&chance(0.3)) uk=pick(["ft","cm",""]);
-    item={id:"rnd-A2",topic:"A2",level:level,kind:"rect",d:rd,unitKey:uk,html:"What is the area of this rectangle?"};
+    if(level>=2&&chance(0.45)) uk=pick(["ft","cm","in",""]);
+    else if(level===1&&chance(0.2)) uk=pick(["ft","in",""]);
+    item={kind:"rect",d:rd,unitKey:uk,html:a2Prompt(rd,uk)};
   } else if(topic==="A3"){
-    item={id:"rnd-A3",topic:"A3",level:level,kind:"L",d:randLdims(level),html:"This L-shape can be split into 2 rectangles. What is its area?"};
+    item={kind:"L",d:randLdims(level),html:pick([
+      "This L-shape can be split into 2 rectangles. What is its area?",
+      "Split this L-shape into 2 rectangles. What is the area?",
+      "What is the area of this L-shape?"
+    ])};
   } else if(topic==="A4"){
-    item={id:"rnd-A4",topic:"A4",level:level,kind:"missing",d:randLdims(level),html:"This rectangle is missing a corner. What is the area of the shape that is left?"};
+    var ld=randLdims(level);
+    var shape=ld.W===ld.H?("A "+ld.W+"-by-"+ld.H+" square"):("A "+ld.W+"-by-"+ld.H+" rectangle");
+    item={kind:"missing",d:ld,html:shape+" is missing a "+ld.cutW+"-by-"+ld.cutH+" corner. What is the area of the shape that is left?"};
   } else if(topic==="A5"){
-    if(chance(0.5)) item={id:"rnd-A5",topic:"A5",level:level,kind:"T",d:randTdims(level),html:"What is the area of this T-shape?"};
-    else item={id:"rnd-A5",topic:"A5",level:level,kind:"U",d:randUdims(level),html:"What is the area of this U-shape?"};
+    var roll=Math.random();
+    if(roll<0.34) item={kind:"T",d:randTdims(level),html:pick(["This T-shape can be split into 2 rectangles. What is its area?","What is the area of this T-shape?"])};
+    else if(roll<0.68) item={kind:"U",d:randUdims(level),html:pick(["This U-shape can be split into 3 rectangles. What is its area?","What is the area of this U-shape?"])};
+    else item={kind:"three",d:randThree(level),html:"This shape is made of 3 rectangles. What is its area?"};
   } else {
-    // A6: pick a bank story instead of inventing new wording
-    return null;
+    item=makeStory(level);
   }
-  item.id=item.id+"-"+ri(1000,9999);
+  if(!item) return null;
+  item.topic=topic; item.level=level; item.unitKey=item.unitKey||"";
+  item.id="rnd-"+topic+"-"+ri(10000,99999);
   return item;
+}
+
+function freshRandom(topic,L){
+  for(var tries=0;tries<40;tries++){
+    var item=makeRandom(topic,L);
+    if(item && !isUsed(item)) return item;
+  }
+  return makeRandom(topic,L);
 }
 
 var G={};
 function genTopic(topic){
   return function(L){
-    var item=null;
-    // mostly curated cards; sometimes a fresh random one (except stories)
-    if(topic!=="A6" && chance(0.28)) item=makeRandom(topic,L);
-    if(!item){ var pool=poolFor(topic,L); item=pick(pool); }
-    remember(item.id);
+    var pool=poolFor(topic,L);
+    var item=pool.length?pick(pool):freshRandom(topic,L);
+    if(!item) item=freshRandom(topic,L);
+    markUsed(item);
     return fromBank(item);
   };
 }
@@ -875,6 +1360,7 @@ G["A3"]=genTopic("A3");
 G["A4"]=genTopic("A4");
 G["A5"]=genTopic("A5");
 G["A6"]=genTopic("A6");
+
 
 var TOPICS=[
   {id:"A1",name:"Square Counter",desc:"Count unit squares on a grid",group:"Warm-up",color:"#0ea5e9"},
@@ -889,7 +1375,7 @@ function generate(topicId,level){ return G[topicId](Math.max(1,Math.min(3,level)
 
 return {Q:Q,add:add,sub:sub,mul:mul,div:div,neg:neg,eqQ:eqQ,dec:dec,frac:frac,show:show,parseAnswer:parseAnswer,checkAnswer:checkAnswer,
   generate:generate,TOPICS:TOPICS,fmtVal:fmtVal,MINUS:MINUS,ri:ri,pick:pick,chance:chance,shuffle:shuffle,decPlaces:decPlaces,
-  BANK:BANK,fromBank:fromBank,areaFromDims:areaFromDims,exprFor:exprFor,renderShape:renderShape,makeRandom:makeRandom,
+  BANK:BANK,fromBank:fromBank,areaFromDims:areaFromDims,exprFor:exprFor,renderShape:renderShape,makeRandom:makeRandom,resetUsed:resetUsed,fpOf:fpOf,isUsed:isUsed,
   splitRectsFor:splitRectsFor,polyFor:polyFor,lArea:lArea,tArea:tArea,uArea:uArea,gridArea:gridArea,rectsArea:rectsArea};
 })();
 if(typeof module!=="undefined") module.exports=MB;
@@ -1000,6 +1486,7 @@ function popText(txt,color){ var p=$("pop"); p.textContent=txt; p.style.color=co
 /* ---------------- game state ---------------- */
 var G=null, timerRAF=0;
 function newGame(){
+  if(MB.resetUsed) MB.resetUsed();
   G={inning:1,half:"top",home:0,away:0,outs:0,balls:0,strikes:0,bases:[0,0,0],halfRuns:0,line:{home:[],away:[]},
      stats:{},log:[],hits:{single:0,double:0,triple:0,hr:0},ks:0,walks:0,outsMade:0,errors:0,over:false,started:new Date().toISOString()};
   T.forEach(function(t){G.stats[t.id]={tries:0,right:0,time:0};});
