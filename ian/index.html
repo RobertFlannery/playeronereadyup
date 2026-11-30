@@ -265,6 +265,9 @@ function finish(p,distractors){
 /* ========== SHAPE MATH ================================================== */
 function gridArea(cells){ var n=0; for(var r=0;r<cells.length;r++) for(var c=0;c<cells[r].length;c++) if(cells[r].charAt(c)==="#") n++; return n; }
 function lArea(d){ return d.W*d.H - d.cutW*d.cutH; }
+function isHoleMissing(d){ return !!(d && d.holes && d.holes.length); }
+function holeArea(d){ var n=0; if(!d||!d.holes) return 0; for(var i=0;i<d.holes.length;i++) n+=d.holes[i].w*d.holes[i].h; return n; }
+function missingArea(d){ return d.W*d.H - (isHoleMissing(d)?holeArea(d):(d.cutW*d.cutH)); }
 function tArea(d){ return d.barW*d.barH + d.stemW*d.stemH; }
 function uArea(d){ return d.W*d.H - d.cutW*d.cutH; }
 function rectsArea(rects){ var n=0; for(var i=0;i<rects.length;i++) n+=rects[i].w*rects[i].h; return n; }
@@ -272,7 +275,8 @@ function rectsArea(rects){ var n=0; for(var i=0;i<rects.length;i++) n+=rects[i].
 function areaFromDims(kind,d){
   if(kind==="grid") return gridArea(d.cells);
   if(kind==="rect") return d.w*d.h;
-  if(kind==="L"||kind==="missing") return lArea(d);
+  if(kind==="L") return lArea(d);
+  if(kind==="missing") return missingArea(d);
   if(kind==="T") return tArea(d);
   if(kind==="U") return uArea(d);
   if(kind==="three") return rectsArea(d.rects);
@@ -407,10 +411,49 @@ function edgeLabels(pts){
   return labs;
 }
 
+
+var HATCH_N=0;
+function renderHoleShape(shape, opts){
+  opts=opts||{};
+  var split=!!opts.split, d=shape.d, unit=shape.unitShort||"", holes=d.holes;
+  var pad=42, availW=360, availH=260;
+  var sc=Math.min(availW/d.W, availH/d.H);
+  function X(u){return pad+u*sc;}
+  function Y(v){return pad+v*sc;}
+  var vbW=d.W*sc+pad*2, vbH=d.H*sc+pad*2;
+  var hid="missHatchH"+(++HATCH_N);
+  var s='<div class="shape-wrap"><svg class="shape-svg" viewBox="0 0 '+vbW.toFixed(1)+' '+vbH.toFixed(1)+'" role="img" aria-label="'+esc(shape.aria||"rectangle with a hole")+'" xmlns="http://www.w3.org/2000/svg">';
+  s+='<defs><pattern id="'+hid+'" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0,8 L8,0" stroke="#f87171" stroke-width="1.6"/></pattern></defs>';
+  s+='<rect x="'+X(0)+'" y="'+Y(0)+'" width="'+(d.W*sc)+'" height="'+(d.H*sc)+'" fill="#38bdf8" stroke="#0f172a" stroke-width="3"/>';
+  for(var i=0;i<holes.length;i++){
+    var h=holes[i];
+    s+='<rect x="'+X(h.x)+'" y="'+Y(h.y)+'" width="'+(h.w*sc)+'" height="'+(h.h*sc)+'" fill="#fff" stroke="#b91c1c" stroke-width="2.5"/>';
+    s+='<rect x="'+X(h.x)+'" y="'+Y(h.y)+'" width="'+(h.w*sc)+'" height="'+(h.h*sc)+'" fill="url(#'+hid+')" stroke="#b91c1c" stroke-width="2.5"/>';
+    if(split){
+      var lab=MINUS+" "+h.w+" \u00d7 "+h.h+" = "+(h.w*h.h);
+      var fs=Math.max(10,Math.min(15,Math.min(h.w,h.h)*sc/3.2));
+      s+='<text x="'+X(h.x+h.w/2)+'" y="'+Y(h.y+h.h/2)+'" text-anchor="middle" dominant-baseline="middle" font-size="'+fs+'" font-weight="800" fill="#7f1d1d">'+lab+'</text>';
+    } else {
+      var wy=(h.y>=2)?(Y(h.y)-11):(Y(h.y)+h.h*sc+12);
+      var hxlab=((d.W-(h.x+h.w))>=2)?(X(h.x+h.w)+13):(X(h.x)-13);
+      s+='<text x="'+X(h.x+h.w/2)+'" y="'+wy+'" text-anchor="middle" font-size="13" font-weight="800" fill="#b91c1c">'+h.w+(unit?" "+unit:"")+'</text>';
+      s+='<text x="'+hxlab+'" y="'+Y(h.y+h.h/2)+'" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="800" fill="#b91c1c">'+h.h+(unit?" "+unit:"")+'</text>';
+    }
+  }
+  if(split){
+    s+='<text x="'+X(d.W/2)+'" y="'+(Y(0)+16)+'" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">'+d.W+" \u00d7 "+d.H+" = "+(d.W*d.H)+'</text>';
+  } else {
+    s+='<text x="'+X(d.W/2)+'" y="'+(Y(0)-14)+'" text-anchor="middle" font-size="15" font-weight="800" fill="#0f172a">'+d.W+(unit?" "+unit:"")+'</text>';
+    s+='<text x="'+(X(0)-16)+'" y="'+Y(d.H/2)+'" text-anchor="middle" dominant-baseline="middle" font-size="15" font-weight="800" fill="#0f172a">'+d.H+(unit?" "+unit:"")+'</text>';
+  }
+  s+="</svg></div>";
+  return s;
+}
 function renderShape(shape, opts){
   opts=opts||{};
   var split=!!opts.split, kind=shape.kind, d=shape.d, unit=shape.unitShort||"";
   if(kind==="grid") return renderGrid(d.cells, {split:split, area:shape.area});
+  if(kind==="missing"&&isHoleMissing(d)) return renderHoleShape(shape,opts);
   var pts=polyFor(kind,d);
   if(!pts||pts.length<3) return "";
   var xs=pts.map(function(p){return p[0];}), ys=pts.map(function(p){return p[1];});
@@ -645,6 +688,15 @@ function stepsFor(item, area, U){
     return "Split the L into 2 rectangles.<br>Rectangle 1: "+times(s.a.w,s.a.h)+".<br>Rectangle 2: "+times(s.b.w,s.b.h)+".<br>Add them: "+plus(s.add1,s.add2)+". The area is <b>"+area+" "+U.unit+"</b>.";
   }
   if(kind==="missing"){
+    if(isHoleMissing(d)){
+      var parts=["Big rectangle: "+times(d.W,d.H)+"."];
+      for(var hi=0;hi<d.holes.length;hi++){
+        parts.push((d.holes.length>1?("Hole "+(hi+1)+": "):"Hole: ")+times(d.holes[hi].w,d.holes[hi].h)+".");
+      }
+      if(d.holes.length===1) parts.push("Subtract: "+minus(d.W*d.H,holeArea(d))+".");
+      else parts.push("Subtract both holes: "+(d.W*d.H)+" "+MINUS+" "+d.holes.map(function(h){return h.w*h.h;}).join(" "+MINUS+" ")+" = "+area+".");
+      return parts.join("<br>")+" The area is <b>"+area+" "+U.unit+"</b>.";
+    }
     var s2=lSplits(d);
     return "Think of the full rectangle, then subtract the missing corner.<br>Big rectangle: "+times(d.W,d.H)+".<br>Missing piece: "+times(d.cutW,d.cutH)+".<br>Subtract: "+minus(s2.big,s2.hole)+". The area is <b>"+area+" "+U.unit+"</b>.";
   }
@@ -671,7 +723,7 @@ function tipFor(kind){
   if(kind==="grid") return "Count every shaded square. Each one is 1 square unit.";
   if(kind==="rect") return "Area of a rectangle = length \u00d7 width.";
   if(kind==="L") return "Split the L into 2 rectangles. Find the area of each one, then add.";
-  if(kind==="missing") return "Find the big rectangle's area, then subtract the missing piece.";
+  if(kind==="missing") return "Find the big rectangle's area, then subtract the missing piece (a corner or a hole in the middle).";
   if(kind==="T") return "Split the T into 2 rectangles (the top bar and the stem). Add the two areas.";
   if(kind==="U") return "You can split the U into 3 rectangles and add, or subtract the missing middle from the big rectangle.";
   if(kind==="three") return "Split the shape into rectangles. Find each area, then add them all up.";
@@ -681,7 +733,8 @@ function tipFor(kind){
 function exprFor(kind,d){
   if(kind==="grid") return String(gridArea(d.cells));
   if(kind==="rect") return d.w+"*"+d.h;
-  if(kind==="L"||kind==="missing") return d.W+"*"+d.H+" - "+d.cutW+"*"+d.cutH;
+  if(kind==="L") return d.W+"*"+d.H+" - "+d.cutW+"*"+d.cutH;
+  if(kind==="missing") return isHoleMissing(d)?(d.W+"*"+d.H+" - "+d.holes.map(function(h){return h.w+"*"+h.h;}).join(" - ")):(d.W+"*"+d.H+" - "+d.cutW+"*"+d.cutH);
   if(kind==="T") return d.barW+"*"+d.barH+" + "+d.stemW+"*"+d.stemH;
   if(kind==="U") return d.W+"*"+d.H+" - "+d.cutW+"*"+d.cutH;
   if(kind==="three") return d.rects.map(function(r){return r.w+"*"+r.h;}).join(" + ");
@@ -691,6 +744,7 @@ function exprFor(kind,d){
 function ariaFor(item,area,U){
   if(item.kind==="grid") return "A grid shape with "+area+" shaded square units";
   if(item.kind==="rect") return "A rectangle "+item.d.w+" by "+item.d.h+" "+U.word;
+  if(item.kind==="missing"&&isHoleMissing(item.d)) return "A "+item.d.W+" by "+item.d.H+" rectangle with "+(item.d.holes.length===1?"a hole":"holes")+" in the middle, area "+area+" "+U.sq;
   return "A "+item.kind+"-shape with area "+area+" "+U.sq;
 }
 
@@ -706,6 +760,11 @@ function distractorsFor(item,area){
     push(2*(d.w+d.h)); // perimeter
     push(d.w+d.h);
     push(d.w*d.h+d.w); push(d.w*(d.h-1)); push(d.w*d.h*2);
+  } else if(kind==="missing"&&isHoleMissing(d)){
+    var big=d.W*d.H, hole=holeArea(d);
+    push(big); push(hole); push(big+hole); push(2*(d.W+d.H));
+    push(d.W*d.H-(d.holes[0].w+d.holes[0].h));
+    if(d.holes.length>=2){ push(big-d.holes[0].w*d.holes[0].h); push(d.holes[0].w*d.holes[0].h); push(d.holes[1].w*d.holes[1].h); }
   } else if(kind==="L"||kind==="missing"){
     var s=lSplits(d);
     push(s.big); // forgot to subtract
@@ -744,13 +803,13 @@ function fromBank(item){
   if(item.kind==="grid"){ var n=area; timeMul=n>=16?1.4:n>=10?1.2:1.1; }
   else if(item.kind==="rect") timeMul=item.topic==="A6"?1.4:1;
   else if(item.kind==="L") timeMul=1.25;
-  else if(item.kind==="missing") timeMul=1.25;
+  else if(item.kind==="missing") timeMul=isHoleMissing(item.d)?(item.d.holes.length>1?1.5:1.3):1.25;
   else if(item.kind==="T") timeMul=1.3;
   else if(item.kind==="U"||item.kind==="three") timeMul=1.45;
   if(item.topic==="A6") timeMul=Math.max(timeMul,1.5);
   var p= {
     topic:item.topic, level:item.level, html:html, ans:Q(area), style:"dec", unit:U.unit,
-    tip:item.tip||tipFor(item.kind), steps:item.steps||stepsFor(item,area,U),
+    tip:item.tip||(isHoleMissing(item.d)?("Find the big rectangle's area, then subtract the hole"+(item.d.holes.length>1?"s":"")+" in the middle."):tipFor(item.kind)), steps:item.steps||stepsFor(item,area,U),
     expr:exprFor(item.kind,item.d), timeMul:timeMul, word:true, noNeg:true,
     svg:renderShape(shape,{split:false}), svgHint:renderShape(shape,{split:true}),
     caption: item.kind==="grid"?"":(U.short?"":""),
@@ -1124,6 +1183,79 @@ add({"id":"A6-59","topic":"A6","level":1,"kind":"three","d":{"rects":[{"x":2,"y"
 add({"id":"A6-60","topic":"A6","level":2,"kind":"three","d":{"rects":[{"x":0,"y":0,"w":8,"h":2},{"x":0,"y":2,"w":2,"h":4},{"x":6,"y":2,"w":2,"h":4}]},"html":"A U-shaped bench pad has an 8-foot by 2-foot back and two side pads that are each 2 feet by 4 feet. What is the total area?","unitKey":"ft"});
 add({"id":"A6-61","topic":"A6","level":3,"kind":"three","d":{"rects":[{"x":0,"y":0,"w":10,"h":3},{"x":0,"y":3,"w":3,"h":5},{"x":7,"y":3,"w":3,"h":5}]},"html":"A U-shaped batting-cage pad has a 10-foot by 3-foot back and two side pads that are each 3 feet by 5 feet. What is the total area?","unitKey":"ft"});
 
+/* ---- A4 middle-hole problems (cut-out does not touch the edges) ---- */
+add({"id":"A4-53","topic":"A4","level":1,"kind":"missing","d":{"W":8,"H":6,"holes":[{"x":3,"y":2,"w":2,"h":2}]},"html":"Ian's backyard is 8 feet by 6 feet. A 2-foot by 2-foot square pool is cut out of the middle of the yard. What is the area of the yard that is left around the pool?","unitKey":"ft"});
+add({"id":"A4-54","topic":"A4","level":1,"kind":"missing","d":{"W":8,"H":8,"holes":[{"x":3,"y":3,"w":2,"h":2}]},"html":"A square floor is 8 feet on each side. A 2-foot by 2-foot rug sits in the middle. What is the area of the floor that is not covered by the rug?","unitKey":"ft"});
+add({"id":"A4-55","topic":"A4","level":1,"kind":"missing","d":{"W":8,"H":6,"holes":[{"x":2,"y":2,"w":4,"h":2}]},"html":"A picture frame is 8 inches by 6 inches. The picture in the middle is 4 inches by 2 inches. What is the area of the frame around the picture?","unitKey":"in"});
+add({"id":"A4-56","topic":"A4","level":1,"kind":"missing","d":{"W":9,"H":7,"holes":[{"x":3,"y":2,"w":3,"h":3}]},"html":"A lawn is 9 feet by 7 feet. A 3-foot by 3-foot square garden bed sits in the middle of the lawn. What is the area of the lawn around the garden bed?","unitKey":"ft"});
+add({"id":"A4-57","topic":"A4","level":1,"kind":"missing","d":{"W":9,"H":9,"holes":[{"x":3,"y":3,"w":3,"h":3}]},"html":"A baseball dirt area is 9 feet by 9 feet. A 3-foot by 3-foot square pitcher's mound is in the middle. What is the area of the dirt around the mound?","unitKey":"ft"});
+add({"id":"A4-58","topic":"A4","level":1,"kind":"missing","d":{"W":7,"H":7,"holes":[{"x":2,"y":2,"w":3,"h":3}]},"html":"A 7-by-7 square has a 3-by-3 square hole in the middle. What is the area of the shape that is left?"});
+add({"id":"A4-59","topic":"A4","level":1,"kind":"missing","d":{"W":8,"H":6,"holes":[{"x":3,"y":1,"w":2,"h":3}]},"html":"A 8-by-6 rectangle has a 2-by-3 hole in the middle. What is the area of the shape that is left?"});
+add({"id":"A4-60","topic":"A4","level":1,"kind":"missing","d":{"W":10,"H":6,"holes":[{"x":4,"y":2,"w":2,"h":2}]},"html":"A 10-by-6 rectangle has a 2-by-2 square hole in the middle. What is the area of the shape that is left?"});
+add({"id":"A4-61","topic":"A4","level":1,"kind":"missing","d":{"W":9,"H":6,"holes":[{"x":3,"y":2,"w":3,"h":2}]},"html":"A 9-by-6 rectangle has a 3-by-2 hole in the middle. What is the area of the shape that is left?"});
+add({"id":"A4-62","topic":"A4","level":1,"kind":"missing","d":{"W":7,"H":6,"holes":[{"x":2,"y":2,"w":3,"h":2}]},"html":"A 7-by-6 rectangle has a 3-by-2 hole in the middle. What is the area of the shape that is left?"});
+add({"id":"A4-63","topic":"A4","level":1,"kind":"missing","d":{"W":10,"H":8,"holes":[{"x":3,"y":3,"w":4,"h":2}]},"html":"A 10-by-8 rectangle has a 4-by-2 hole in the middle. What is the area of the shape that is left?"});
+add({"id":"A4-64","topic":"A4","level":1,"kind":"missing","d":{"W":6,"H":6,"holes":[{"x":2,"y":2,"w":2,"h":2}]},"html":"A 6-by-6 square has a 2-by-2 square hole in the middle. What is the area of the shape that is left?"});
+add({"id":"A4-65","topic":"A4","level":1,"kind":"missing","d":{"W":9,"H":8,"holes":[{"x":3,"y":3,"w":3,"h":2}]},"html":"A 9-by-8 rectangle has a 3-by-2 hole in the middle. What is the area of the shape that is left?"});
+add({"id":"A4-66","topic":"A4","level":1,"kind":"missing","d":{"W":10,"H":7,"holes":[{"x":4,"y":2,"w":2,"h":3}]},"html":"A patio is 10 feet by 7 feet. A 2-foot by 3-foot rectangular fire pit is in the middle. What is the area of the patio around the fire pit?","unitKey":"ft"});
+add({"id":"A4-67","topic":"A4","level":1,"kind":"missing","d":{"W":9,"H":7,"holes":[{"x":3,"y":2,"w":3,"h":2}]},"html":"A tablecloth is 9 feet by 7 feet. A 3-foot by 2-foot place mat sits in the middle. What is the area of the tablecloth that is not covered?","unitKey":"ft"});
+add({"id":"A4-68","topic":"A4","level":1,"kind":"missing","d":{"W":8,"H":5,"holes":[{"x":3,"y":2,"w":2,"h":1}]},"html":"A 8-by-5 rectangle has a 2-by-1 hole in the middle. What is the area of the shape that is left?"});
+add({"id":"A4-69","topic":"A4","level":1,"kind":"missing","d":{"W":7,"H":5,"holes":[{"x":2,"y":2,"w":3,"h":1}]},"html":"A 7-by-5 rectangle has a 3-by-1 hole in the middle. What is the area of the shape that is left?"});
+add({"id":"A4-70","topic":"A4","level":1,"kind":"missing","d":{"W":8,"H":7,"holes":[{"x":2,"y":2,"w":3,"h":3}]},"html":"A card is 8 centimeters by 7 centimeters. A 3-centimeter by 3-centimeter square hole is cut from the middle. What is the area of the card that is left?","unitKey":"cm"});
+add({"id":"A4-71","topic":"A4","level":1,"kind":"missing","d":{"W":10,"H":7,"holes":[{"x":3,"y":2,"w":4,"h":3}]},"html":"A 10-by-7 rectangle has a 4-by-3 hole in the middle. What is the area of the shape that is left?"});
+add({"id":"A4-72","topic":"A4","level":1,"kind":"missing","d":{"W":8,"H":7,"holes":[{"x":3,"y":2,"w":2,"h":3}]},"html":"A 8-by-7 rectangle has a 2-by-3 hole in the middle. What is the area of the shape that is left?"});
+add({"id":"A4-73","topic":"A4","level":1,"kind":"missing","d":{"W":8,"H":6,"holes":[{"x":3,"y":2,"w":2,"h":1}]},"html":"A sandbox is 8 feet by 6 feet. A 2-foot by 1-foot toy box sits in the middle. What is the area of the sand around the toy box?","unitKey":"ft"});
+add({"id":"A4-74","topic":"A4","level":1,"kind":"missing","d":{"W":9,"H":5,"holes":[{"x":3,"y":2,"w":3,"h":1}]},"html":"A 9-by-5 rectangle has a 3-by-1 hole in the middle. What is the area of the shape that is left?"});
+add({"id":"A4-75","topic":"A4","level":1,"kind":"missing","d":{"W":10,"H":5,"holes":[{"x":3,"y":2,"w":4,"h":1}]},"html":"A 10-by-5 rectangle has a 4-by-1 hole in the middle. What is the area of the shape that is left?"});
+add({"id":"A4-76","topic":"A4","level":1,"kind":"missing","d":{"W":6,"H":5,"holes":[{"x":2,"y":2,"w":2,"h":1}]},"html":"A 6-by-5 rectangle has a 2-by-1 hole in the middle. What is the area of the shape that is left?"});
+add({"id":"A4-77","topic":"A4","level":2,"kind":"missing","d":{"W":12,"H":10,"holes":[{"x":4,"y":3,"w":4,"h":3}]},"html":"A yard is 12 feet by 10 feet. A 4-foot by 3-foot rectangular pool is cut out of the middle. What is the area of the yard around the pool?","unitKey":"ft"});
+add({"id":"A4-78","topic":"A4","level":2,"kind":"missing","d":{"W":12,"H":12,"holes":[{"x":4,"y":4,"w":4,"h":4}]},"html":"A square floor is 12 feet on each side. A 4-foot by 4-foot square rug sits in the middle. What is the area of the floor that is not covered by the rug?","unitKey":"ft"});
+add({"id":"A4-79","topic":"A4","level":2,"kind":"missing","d":{"W":14,"H":10,"holes":[{"x":3,"y":2,"w":8,"h":6}]},"html":"A picture frame is 14 inches by 10 inches. The picture in the middle is 8 inches by 6 inches. What is the area of the frame around the picture?","unitKey":"in"});
+add({"id":"A4-80","topic":"A4","level":2,"kind":"missing","d":{"W":14,"H":10,"holes":[{"x":5,"y":3,"w":4,"h":4}]},"html":"A lawn is 14 feet by 10 feet. A 4-foot by 4-foot square garden bed is in the middle. What is the area of the lawn around the garden?","unitKey":"ft"});
+add({"id":"A4-81","topic":"A4","level":2,"kind":"missing","d":{"W":14,"H":12,"holes":[{"x":5,"y":4,"w":4,"h":4}]},"html":"A baseball infield dirt area is 14 feet by 12 feet. A 4-foot by 4-foot square pitcher's mound sits in the middle. What is the area of the dirt around the mound?","unitKey":"ft"});
+add({"id":"A4-82","topic":"A4","level":2,"kind":"missing","d":{"W":12,"H":8,"holes":[{"x":4,"y":3,"w":4,"h":2}]},"html":"A 12-by-8 rectangle has a 4-by-2 hole in the middle. What is the area of the shape that is left?"});
+add({"id":"A4-83","topic":"A4","level":2,"kind":"missing","d":{"W":11,"H":9,"holes":[{"x":4,"y":3,"w":3,"h":3}]},"html":"A 11-by-9 rectangle has a 3-by-3 square hole in the middle. What is the area of the shape that is left?"});
+add({"id":"A4-84","topic":"A4","level":2,"kind":"missing","d":{"W":13,"H":8,"holes":[{"x":4,"y":3,"w":5,"h":2}]},"html":"A 13-by-8 rectangle has a 5-by-2 hole in the middle. What is the area of the shape that is left?"});
+add({"id":"A4-85","topic":"A4","level":2,"kind":"missing","d":{"W":10,"H":10,"holes":[{"x":3,"y":3,"w":4,"h":4}]},"html":"A 10-by-10 square has a 4-by-4 square hole in the middle. What is the area of the shape that is left?"});
+add({"id":"A4-86","topic":"A4","level":2,"kind":"missing","d":{"W":11,"H":8,"holes":[{"x":4,"y":2,"w":3,"h":3}]},"html":"A garden patio is 11 feet by 8 feet. A 3-foot by 3-foot square planter is in the middle. What is the area of the patio around the planter?","unitKey":"ft"});
+add({"id":"A4-87","topic":"A4","level":2,"kind":"missing","d":{"W":12,"H":9,"holes":[{"x":4,"y":3,"w":4,"h":3}]},"html":"A bulletin board is 12 inches by 9 inches. A 4-inch by 3-inch photo is pinned in the middle. What is the area of the board around the photo?","unitKey":"in"});
+add({"id":"A4-88","topic":"A4","level":2,"kind":"missing","d":{"W":13,"H":10,"holes":[{"x":5,"y":3,"w":3,"h":4}]},"html":"A 13-by-10 rectangle has a 3-by-4 hole in the middle. What is the area of the shape that is left?"});
+add({"id":"A4-89","topic":"A4","level":2,"kind":"missing","d":{"W":12,"H":9,"holes":[{"x":3,"y":3,"w":6,"h":3}]},"html":"A 12-by-9 rectangle has a 6-by-3 hole in the middle. What is the area of the shape that is left?"});
+add({"id":"A4-90","topic":"A4","level":2,"kind":"missing","d":{"W":13,"H":9,"holes":[{"x":5,"y":3,"w":3,"h":3}]},"html":"A park lawn is 13 meters by 9 meters. A 3-meter by 3-meter square fountain is in the middle. What is the area of the lawn around the fountain?","unitKey":"m"});
+add({"id":"A4-91","topic":"A4","level":2,"kind":"missing","d":{"W":14,"H":8,"holes":[{"x":5,"y":3,"w":4,"h":2}]},"html":"A 14-by-8 rectangle has a 4-by-2 hole in the middle. What is the area of the shape that is left?"});
+add({"id":"A4-92","topic":"A4","level":2,"kind":"missing","d":{"W":11,"H":10,"holes":[{"x":4,"y":3,"w":3,"h":4}]},"html":"A 11-by-10 rectangle has a 3-by-4 hole in the middle. What is the area of the shape that is left?"});
+add({"id":"A4-93","topic":"A4","level":2,"kind":"missing","d":{"W":12,"H":10,"holes":[{"x":4,"y":3,"w":4,"h":4}]},"html":"A kitchen floor is 12 feet by 10 feet. A 4-foot by 4-foot square rug sits in the middle. What is the area of the floor that is not covered?","unitKey":"ft"});
+add({"id":"A4-94","topic":"A4","level":2,"kind":"missing","d":{"W":14,"H":11,"holes":[{"x":5,"y":4,"w":4,"h":3}]},"html":"A 14-by-11 rectangle has a 4-by-3 hole in the middle. What is the area of the shape that is left?"});
+add({"id":"A4-95","topic":"A4","level":2,"kind":"missing","d":{"W":13,"H":9,"holes":[{"x":4,"y":3,"w":5,"h":3}]},"html":"A 13-by-9 rectangle has a 5-by-3 hole in the middle. What is the area of the shape that is left?"});
+add({"id":"A4-96","topic":"A4","level":2,"kind":"missing","d":{"W":11,"H":8,"holes":[{"x":4,"y":3,"w":3,"h":2}]},"html":"A poster is 11 centimeters by 8 centimeters. A 3-centimeter by 2-centimeter rectangle is cut from the middle. What is the area of the poster that is left?","unitKey":"cm"});
+add({"id":"A4-97","topic":"A4","level":2,"kind":"missing","d":{"W":12,"H":7,"holes":[{"x":4,"y":2,"w":4,"h":3}]},"html":"A 12-by-7 rectangle has a 4-by-3 hole in the middle. What is the area of the shape that is left?"});
+add({"id":"A4-98","topic":"A4","level":2,"kind":"missing","d":{"W":10,"H":9,"holes":[{"x":4,"y":2,"w":2,"h":5}]},"html":"A 10-by-9 rectangle has a 2-by-5 hole in the middle. What is the area of the shape that is left?"});
+add({"id":"A4-99","topic":"A4","level":2,"kind":"missing","d":{"W":13,"H":11,"holes":[{"x":4,"y":3,"w":5,"h":5}]},"html":"A 13-by-11 rectangle has a 5-by-5 square hole in the middle. What is the area of the shape that is left?"});
+add({"id":"A4-100","topic":"A4","level":3,"kind":"missing","d":{"W":16,"H":12,"holes":[{"x":5,"y":4,"w":6,"h":4}]},"html":"A yard is 16 feet by 12 feet. A 6-foot by 4-foot rectangular pool is cut out of the middle. What is the area of the yard around the pool?","unitKey":"ft"});
+add({"id":"A4-101","topic":"A4","level":3,"kind":"missing","d":{"W":16,"H":14,"holes":[{"x":5,"y":4,"w":6,"h":6}]},"html":"A floor is 16 feet by 14 feet. A 6-foot by 6-foot square rug sits in the middle. What is the area of the floor that is not covered?","unitKey":"ft"});
+add({"id":"A4-102","topic":"A4","level":3,"kind":"missing","d":{"W":18,"H":12,"holes":[{"x":4,"y":3,"w":10,"h":6}]},"html":"A picture frame is 18 inches by 12 inches. The picture in the middle is 10 inches by 6 inches. What is the area of the frame around the picture?","unitKey":"in"});
+add({"id":"A4-103","topic":"A4","level":3,"kind":"missing","d":{"W":16,"H":12,"holes":[{"x":5,"y":3,"w":5,"h":5}]},"html":"A lawn is 16 feet by 12 feet. A 5-foot by 5-foot square garden bed is in the middle. What is the area of the lawn around the garden?","unitKey":"ft"});
+add({"id":"A4-104","topic":"A4","level":3,"kind":"missing","d":{"W":15,"H":15,"holes":[{"x":5,"y":5,"w":5,"h":5}]},"html":"A baseball dirt area is 15 feet by 15 feet. A 5-foot by 5-foot square pitcher's mound is in the middle. What is the area of the dirt around the mound?","unitKey":"ft"});
+add({"id":"A4-105","topic":"A4","level":3,"kind":"missing","d":{"W":16,"H":10,"holes":[{"x":5,"y":3,"w":6,"h":4}]},"html":"A 16-by-10 rectangle has a 6-by-4 hole in the middle. What is the area of the shape that is left?"});
+add({"id":"A4-106","topic":"A4","level":3,"kind":"missing","d":{"W":15,"H":11,"holes":[{"x":5,"y":4,"w":5,"h":3}]},"html":"A 15-by-11 rectangle has a 5-by-3 hole in the middle. What is the area of the shape that is left?"});
+add({"id":"A4-107","topic":"A4","level":3,"kind":"missing","d":{"W":16,"H":12,"holes":[{"x":2,"y":2,"w":4,"h":3},{"x":10,"y":6,"w":3,"h":3}]},"html":"A yard is 16 feet by 12 feet. A 4-foot by 3-foot pool and a 3-foot by 3-foot square garden bed are both cut out of the middle of the yard. They do not touch each other or the edges. What is the area of the yard that is left?","unitKey":"ft"});
+add({"id":"A4-108","topic":"A4","level":3,"kind":"missing","d":{"W":16,"H":14,"holes":[{"x":2,"y":2,"w":4,"h":3},{"x":10,"y":8,"w":3,"h":3}]},"html":"A floor is 16 feet by 14 feet. Two rugs sit in the middle: a 4-foot by 3-foot rug and a 3-foot by 3-foot square rug. They do not touch each other or the edges. What is the area of the floor that is not covered?","unitKey":"ft"});
+add({"id":"A4-109","topic":"A4","level":3,"kind":"missing","d":{"W":18,"H":12,"holes":[{"x":2,"y":2,"w":4,"h":4},{"x":12,"y":7,"w":3,"h":2}]},"html":"A park lawn is 18 feet by 12 feet. A 4-foot by 4-foot square fountain and a 3-foot by 2-foot flower bed are both in the middle. They do not touch each other or the edges. What is the area of the lawn that is left?","unitKey":"ft"});
+add({"id":"A4-110","topic":"A4","level":3,"kind":"missing","d":{"W":16,"H":14,"holes":[{"x":2,"y":2,"w":3,"h":3},{"x":10,"y":9,"w":4,"h":2}]},"html":"A baseball practice yard is 16 feet by 14 feet. A 3-foot by 3-foot square pitcher's mound and a 4-foot by 2-foot rectangular equipment box sit in the middle. They do not touch each other or the edges. What is the area of the yard that is left?","unitKey":"ft"});
+add({"id":"A4-111","topic":"A4","level":3,"kind":"missing","d":{"W":18,"H":10,"holes":[{"x":2,"y":3,"w":3,"h":3},{"x":11,"y":4,"w":4,"h":2}]},"html":"A 18-by-10 rectangle has two holes in the middle: a 3-by-3 square and a 4-by-2 rectangle. They do not touch each other or the edges. What is the area of the shape that is left?"});
+add({"id":"A4-112","topic":"A4","level":3,"kind":"missing","d":{"W":15,"H":12,"holes":[{"x":2,"y":2,"w":4,"h":2},{"x":9,"y":6,"w":3,"h":3}]},"html":"A 15-by-12 rectangle has two holes in the middle: a 4-by-2 and a 3-by-3 square. They do not touch each other or the edges. What is the area of the shape that is left?"});
+add({"id":"A4-113","topic":"A4","level":3,"kind":"missing","d":{"W":14,"H":14,"holes":[{"x":2,"y":2,"w":3,"h":3},{"x":9,"y":9,"w":3,"h":3}]},"html":"A 14-by-14 square has two 3-by-3 square holes in the middle. They do not touch each other or the edges. What is the area of the shape that is left?"});
+add({"id":"A4-114","topic":"A4","level":3,"kind":"missing","d":{"W":20,"H":12,"holes":[{"x":2,"y":2,"w":5,"h":3},{"x":13,"y":6,"w":4,"h":4}]},"html":"A 20-by-12 rectangle has two holes in the middle: a 5-by-3 and a 4-by-4 square. They do not touch each other or the edges. What is the area of the shape that is left?"});
+add({"id":"A4-115","topic":"A4","level":3,"kind":"missing","d":{"W":20,"H":14,"holes":[{"x":2,"y":2,"w":6,"h":4},{"x":13,"y":8,"w":3,"h":3}]},"html":"A backyard is 20 feet by 14 feet. A 6-foot by 4-foot pool and a 3-foot by 3-foot square fire pit are both in the middle. They do not touch each other or the edges. What is the area of the yard that is left?","unitKey":"ft"});
+add({"id":"A4-116","topic":"A4","level":3,"kind":"missing","d":{"W":16,"H":16,"holes":[{"x":2,"y":2,"w":4,"h":4},{"x":10,"y":10,"w":3,"h":3}]},"html":"A 16-by-16 square has two holes in the middle: a 4-by-4 square and a 3-by-3 square. They do not touch each other or the edges. What is the area of the shape that is left?"});
+add({"id":"A4-117","topic":"A4","level":3,"kind":"missing","d":{"W":18,"H":14,"holes":[{"x":2,"y":3,"w":5,"h":3},{"x":12,"y":7,"w":3,"h":4}]},"html":"A 18-by-14 rectangle has two holes in the middle: a 5-by-3 and a 3-by-4. They do not touch each other or the edges. What is the area of the shape that is left?"});
+add({"id":"A4-118","topic":"A4","level":3,"kind":"missing","d":{"W":18,"H":16,"holes":[{"x":2,"y":2,"w":5,"h":4},{"x":11,"y":10,"w":4,"h":3}]},"html":"A warehouse floor is 18 feet by 16 feet. A 5-foot by 4-foot crate and a 4-foot by 3-foot crate sit in the middle. They do not touch each other or the edges. What is the area of the floor around the crates?","unitKey":"ft"});
+add({"id":"A4-119","topic":"A4","level":3,"kind":"missing","d":{"W":17,"H":13,"holes":[{"x":2,"y":2,"w":4,"h":3},{"x":11,"y":7,"w":3,"h":3}]},"html":"A 17-by-13 rectangle has two holes in the middle: a 4-by-3 and a 3-by-3 square. They do not touch each other or the edges. What is the area of the shape that is left?"});
+add({"id":"A4-120","topic":"A4","level":3,"kind":"missing","d":{"W":19,"H":12,"holes":[{"x":2,"y":2,"w":3,"h":3},{"x":11,"y":7,"w":5,"h":2}]},"html":"A 19-by-12 rectangle has two holes in the middle: a 3-by-3 square and a 5-by-2. They do not touch each other or the edges. What is the area of the shape that is left?"});
+add({"id":"A4-121","topic":"A4","level":3,"kind":"missing","d":{"W":15,"H":14,"holes":[{"x":2,"y":3,"w":2,"h":4},{"x":8,"y":9,"w":4,"h":2}]},"html":"A 15-by-14 rectangle has two holes in the middle: a 2-by-4 and a 4-by-2. They do not touch each other or the edges. What is the area of the shape that is left?"});
+add({"id":"A4-122","topic":"A4","level":3,"kind":"missing","d":{"W":16,"H":12,"holes":[{"x":2,"y":2,"w":4,"h":4},{"x":11,"y":8,"w":3,"h":2}]},"html":"A school yard is 16 meters by 12 meters. A 4-meter by 4-meter square playground and a 3-meter by 2-meter sandbox are both in the middle. They do not touch each other or the edges. What is the area of the yard that is left?","unitKey":"m"});
+add({"id":"A4-123","topic":"A4","level":3,"kind":"missing","d":{"W":20,"H":15,"holes":[{"x":2,"y":2,"w":6,"h":3},{"x":13,"y":8,"w":4,"h":4}]},"html":"A 20-by-15 rectangle has two holes in the middle: a 6-by-3 and a 4-by-4 square. They do not touch each other or the edges. What is the area of the shape that is left?"});
+
 /* ---- no-repeat for one game; fall back to generators only when the lesson bank is used up ---- */
 var used={};
 function resetUsed(){ used={}; }
@@ -1299,7 +1431,55 @@ function makeStory(L){
   return {kind:"three",d:th2,unitKey:"ft",html:"A bench pad is made of "+th2.rects.length+" rectangles ("+bits2+"). What is the total area?"};
 }
 
+
+function rectsTouchOrOverlap(a,b,gap){
+  return a.x < b.x+b.w+gap && a.x+a.w+gap > b.x && a.y < b.y+b.h+gap && a.y+a.h+gap > b.y;
+}
+function randHoles(L){
+  var max=L===1?10:L===2?14:18, min=L===1?6:8;
+  for(var t=0;t<50;t++){
+    var W=ri(min,max), H=ri(min,max);
+    var two=L>=3 && chance(0.5);
+    var maxW=Math.min(L===1?4:6, W-2), maxH=Math.min(L===1?4:6, H-2);
+    if(maxW<1||maxH<1) continue;
+    var hw=ri(1,maxW), hh=ri(1,maxH);
+    if(L>=2&&chance(0.35)) hh=hw; // square hole
+    if(hw>W-2||hh>H-2) continue;
+    var hx=ri(1,W-hw-1), hy=ri(1,H-hh-1);
+    if(hx<1||hy<1||hx+hw>=W||hy+hh>=H) continue;
+    var holes=[{x:hx,y:hy,w:hw,h:hh}];
+    if(two){
+      var hw2=ri(1,Math.min(5,W-2)), hh2=ri(1,Math.min(5,H-2));
+      if(hw2>W-2||hh2>H-2) continue;
+      var hx2=ri(1,W-hw2-1), hy2=ri(1,H-hh2-1);
+      var h2={x:hx2,y:hy2,w:hw2,h:hh2};
+      if(hx2<1||hy2<1||hx2+hw2>=W||hy2+hh2>=H) continue;
+      if(rectsTouchOrOverlap(holes[0],h2,1)) continue;
+      holes.push(h2);
+    }
+    var left=W*H-holes.reduce(function(n,h){return n+h.w*h.h;},0);
+    if(left<8) continue;
+    return {W:W,H:H,holes:holes};
+  }
+  return {W:8,H:6,holes:[{x:2,y:2,w:2,h:2}]};
+}
+function holePrompt(hd){
+  var shape=hd.W===hd.H?("A "+hd.W+"-by-"+hd.H+" square"):("A "+hd.W+"-by-"+hd.H+" rectangle");
+  if(hd.holes.length===2){
+    var a=hd.holes[0], b=hd.holes[1];
+    return pick([
+      shape+" has two holes in the middle: a "+a.w+"-by-"+a.h+" and a "+b.w+"-by-"+b.h+". They do not touch the edges. What is the area of the shape that is left?",
+      "A "+hd.W+"-by-"+hd.H+" rectangle has a "+a.w+"-by-"+a.h+" hole and a "+b.w+"-by-"+b.h+" hole in the middle. What is the area that is left?"
+    ]);
+  }
+  var h=hd.holes[0], sq=h.w===h.h?" square":"";
+  return pick([
+    shape+" has a "+h.w+"-by-"+h.h+sq+" hole in the middle. What is the area of the shape that is left?",
+    "A "+hd.W+"-by-"+hd.H+(hd.W===hd.H?" square":" rectangle")+" has a "+h.w+"-by-"+h.h+sq+" hole that does not touch the edges. What is the area of the shape that is left?"
+  ]);
+}
 function makeRandom(topic,level){
+
   var item=null, uk="";
   if(topic==="A1"){
     item={kind:"grid",d:randGrid(level),html:pick([
@@ -1319,9 +1499,14 @@ function makeRandom(topic,level){
       "What is the area of this L-shape?"
     ])};
   } else if(topic==="A4"){
-    var ld=randLdims(level);
-    var shape=ld.W===ld.H?("A "+ld.W+"-by-"+ld.H+" square"):("A "+ld.W+"-by-"+ld.H+" rectangle");
-    item={kind:"missing",d:ld,html:shape+" is missing a "+ld.cutW+"-by-"+ld.cutH+" corner. What is the area of the shape that is left?"};
+    if(chance(level===1?0.65:0.72)){
+      var hd=randHoles(level);
+      item={kind:"missing",d:hd,html:holePrompt(hd)};
+    } else {
+      var ld=randLdims(level);
+      var shape=ld.W===ld.H?("A "+ld.W+"-by-"+ld.H+" square"):("A "+ld.W+"-by-"+ld.H+" rectangle");
+      item={kind:"missing",d:ld,html:shape+" is missing a "+ld.cutW+"-by-"+ld.cutH+" corner. What is the area of the shape that is left?"};
+    }
   } else if(topic==="A5"){
     var roll=Math.random();
     if(roll<0.34) item={kind:"T",d:randTdims(level),html:pick(["This T-shape can be split into 2 rectangles. What is its area?","What is the area of this T-shape?"])};
@@ -1366,7 +1551,7 @@ var TOPICS=[
   {id:"A1",name:"Square Counter",desc:"Count unit squares on a grid",group:"Warm-up",color:"#0ea5e9"},
   {id:"A2",name:"Rectangle Rally",desc:"Area = length \u00d7 width",group:"Warm-up",color:"#8b5cf6"},
   {id:"A3",name:"L-Shape Split",desc:"Split into 2 rectangles and add",group:"Split it up",color:"#f97316"},
-  {id:"A4",name:"Missing Piece",desc:"Subtract the missing corner",group:"Split it up",color:"#ef4444"},
+  {id:"A4",name:"Missing Piece",desc:"Subtract a missing corner or a hole in the middle",group:"Split it up",color:"#ef4444"},
   {id:"A5",name:"Tricky Shapes",desc:"T-shapes, U-shapes, and 3 rectangles",group:"Split it up",color:"#10b981"},
   {id:"A6",name:"Story Problems",desc:"Gardens, rooms, the dugout, and more",group:"Stories",color:"#ec4899"}
 ];
@@ -1391,9 +1576,9 @@ function topicById(id){for(var i=0;i<T.length;i++)if(T[i].id===id)return T[i];}
 function strip(h){return String(h).replace(/<span class="fr"><span>(\d+)<\/span><span>(\d+)<\/span><\/span>/g," $1/$2").replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();}
 
 /* ---------------- settings ---------------- */
-var S={topics:T.map(function(t){return t.id;}),diff:2,mode:"mc",innings:3,sound:true};
-try{var saved=JSON.parse(localStorage.getItem("ianAreaSlugger.settings")||"null");if(saved){for(var k in saved)S[k]=saved[k];}}catch(e){}
+var S={topics:["A4"],diff:2,mode:"mc",innings:3,sound:true,v:2};
 function saveSettings(){try{localStorage.setItem("ianAreaSlugger.settings",JSON.stringify(S));}catch(e){}}
+try{var saved=JSON.parse(localStorage.getItem("ianAreaSlugger.settings")||"null");if(saved){for(var k in saved)S[k]=saved[k];if(!saved.v||saved.v<2){S.topics=["A4"];S.v=2;saveSettings();}}}catch(e){}
 function buildTitle(){
   var mods=$("mods"); mods.innerHTML="";
   var groups=[]; T.forEach(function(t){ if(groups.indexOf(t.group)<0) groups.push(t.group); });
@@ -1744,7 +1929,7 @@ $("lastBtn").onclick=function(){ var hist=[]; try{hist=JSON.parse(localStorage.g
   if(!hist.length) return message('<h2>No games yet</h2><p>Play a game and the report shows up here.</p>',"OK");
   message('<h2>Last games</h2>'+hist.slice(0,5).map(function(g,i){return '<details'+(i===0?' open':'')+'><summary><b>'+new Date(g.date).toLocaleDateString()+'</b> · Ian '+g.home+'–'+g.away+' · '+g.right+'/'+g.tot+' right</summary><pre style="white-space:pre-wrap;font-size:12px">'+g.report.replace(/</g,"&lt;")+'</pre></details>';}).join(""),"Close"); };
 buildTitle();
-window.__MS={redraw:function(){drawPlayers();updateBoard();},get G(){return G;},get cur(){return cur;},S:S,startGame:startGame,gameOver:gameOver,choosePitch:choosePitch,defense:defense,battingPitch:battingPitch};
+window.__MS={redraw:function(){drawPlayers();updateBoard();},get G(){return G;},get cur(){return cur;},S:S,startGame:startGame,gameOver:gameOver,choosePitch:choosePitch,defense:defense,battingPitch:battingPitch,ask:ask,explain:explain};
 })();
 </script>
 </body>
