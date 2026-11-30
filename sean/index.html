@@ -95,6 +95,13 @@ button{font-family:inherit;cursor:pointer;border:0}
 .pitches .fb{background:linear-gradient(#f97316,#c2410c)}.pitches .cb{background:linear-gradient(#8b5cf6,#6d28d9)}.pitches .kb{background:linear-gradient(#ef4444,#991b1b)}
 .pitches em{font-style:normal;font-size:26px;display:block}
 .nl{width:100%;height:auto;margin:2px 0}
+
+#slowMo{position:absolute;inset:0;pointer-events:none;opacity:0;border-radius:18px;z-index:3;overflow:hidden;transition:opacity .2s}
+#slowMo.on{opacity:1}
+#slowMo .tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,58,138,.32),rgba(15,23,42,.2));border:4px solid #fde047;border-radius:18px;box-shadow:inset 0 0 50px rgba(253,224,71,.4)}
+#slowMo .tag{position:absolute;top:8px;right:8px;background:#fde047;color:#7c2d12;font-weight:900;letter-spacing:1.5px;padding:5px 11px;border-radius:999px;font-size:13px;box-shadow:0 3px 0 #b45309;animation:smoPulse 1s ease-in-out infinite}
+@keyframes smoPulse{50%{transform:scale(1.08)}}
+#pop{z-index:5}#role{z-index:4}
 /* overlays */
 .ov{position:fixed;inset:0;background:rgba(15,23,42,.55);display:grid;place-items:center;z-index:20;padding:14px}
 .ovc{background:#fff;border-radius:22px;max-width:520px;width:100%;padding:18px;box-shadow:0 10px 0 rgba(0,0,0,.25);max-height:92vh;overflow:auto}
@@ -121,7 +128,7 @@ th:first-child,td:first-child{text-align:left}
 <body>
 <!-- ================= TITLE ================= -->
 <div id="title" class="screen">
-  <div class="tag"><a href="../" style="color:#fff">◀ Player One · Ready Up</a></div>
+  <div class="tag">Player One · Ready Up</div>
   <div class="logo">MATH <span>SLUGGER</span> ⚾</div>
   <div class="sub">Solve problems to <b>hit</b>, <b>pitch</b> and <b>make plays</b>. Beat the Robo Rascals!</div>
   <div class="panel">
@@ -155,6 +162,7 @@ th:first-child,td:first-child{text-align:left}
       <svg id="field" viewBox="0 0 400 326" aria-label="baseball field"></svg>
       <div id="role"></div>
       <div id="pop"></div>
+      <div id="slowMo" aria-hidden="true"><div class="tint"></div><div class="tag">SLOW-MO</div></div>
     </div>
   </div>
   <div class="card" id="card"></div>
@@ -663,7 +671,7 @@ function endHalf(){
   if(G.half==="top"){ if(G.inning>=S.innings&&G.home>G.away){ G.line.home[G.inning-1]="X"; return gameOver(); } G.half="bottom"; }
   else { if(G.inning>=S.innings&&G.home!==G.away) return gameOver(); if(G.inning>=S.innings+2) return gameOver(); G.inning++; G.half="top"; }
   startHalf(); }
-function startHalf(){ G.outs=0;G.balls=0;G.strikes=0;G.bases=[0,0,0];G.halfRuns=0; drawPlayers(); updateBoard(); setBall(0,0,false); layer.target.setAttribute("opacity",0);
+function startHalf(){ setSlowMo(false); G.outs=0;G.balls=0;G.strikes=0;G.bases=[0,0,0];G.halfRuns=0; drawPlayers(); updateBoard(); setBall(0,0,false); layer.target.setAttribute("opacity",0);
   var top=G.half==="top", extra=G.inning>S.innings?" (extra innings!)":"";
   SFX.organ();
   message('<h2>'+(top?"▲ Top":"▼ Bottom")+' of inning '+G.inning+extra+'</h2><p style="font-size:18px">'+(top?
@@ -710,7 +718,7 @@ function throwPitch(k){
         if(r.ok){
           if(Math.random()<pt.strike||G.strikes===0&&Math.random()<0.3){ G.strikes++; SFX.glove(); var K=G.strikes>=3; if(K){G.outs++;G.ks++;G.outsMade++;}
             popText(K?"STRIKEOUT! 🔥":"STRIKE "+G.strikes+"!",K?"#fde047":"#fff"); updateBoard(); setTimeout(function(){ if(K)afterPlay(); else choosePitch(); },1100); }
-          else { swing(); SFX.crack(); popText("IT'S HIT!","#fff"); setTimeout(defense,900); }
+          else { swing(); SFX.crack(); popText("IT'S HIT!","#fff"); setTimeout(defense,280); }
         } else {
           if(k==="fb"){ swing(); SFX.crack(); var dr=advance(2); G.robotHits=(G.robotHits||0)+1; score(dr);
             flyBall([190,270],pick([[60,80],[340,80],[200,60]]),70,800,function(){ setBall(0,0,false); popText("ROBOT DOUBLE!"+(dr?" +"+dr:""),"#fca5a5"); });
@@ -721,23 +729,60 @@ function throwPitch(k){
         } }); } }); }
 
 /* ---------------- DEFENSE ---------------- */
+function setSlowMo(on){ var el=$("slowMo"); if(!el)return; el.classList.toggle("on",!!on); el.setAttribute("aria-hidden",on?"false":"true"); }
+function ballPos(){ return [parseFloat(layer.ball.getAttribute("cx"))||0, parseFloat(layer.ball.getAttribute("cy"))||0]; }
+function ballOnPath(from,target,fr,kind){
+  var x=from[0]+(target[0]-from[0])*fr, y=from[1]+(target[1]-from[1])*fr;
+  var h=kind==="fly ball"?Math.sin(Math.PI*fr)*70:kind==="line drive"?Math.sin(Math.PI*fr)*18:0;
+  setBall(x,y-h,true,y+4);
+}
 function defense(){
-  var pos=pick(["1B","2B","SS","3B","LF","CF","RF","SS","2B","CF"]), kind=pos.length===2&&"LCR".indexOf(pos[0])>=0&&pos[1]==="F"?"fly ball":pick(["ground ball","line drive"]);
-  var target=POS[pos]; layer.target.setAttribute("cx",target[0]); layer.target.setAttribute("cy",target[1]); layer.target.setAttribute("opacity",1);
-  var p=MB.generate(pickTopic(),S.diff), from=[190,270];
-  ask({p:p,mission:"🧤 A "+kind+" to your "+POSNAME[pos]+"! Solve it FAST to make the out:",go:"THROW",limit:limitFor(p,0.9),zoneL:"⚡ OUT!",zoneR:"⏰ base hit",
-    onTick:function(fr){ var x=from[0]+(target[0]-from[0])*fr, y=from[1]+(target[1]-from[1])*fr; setBall(x,y-(kind==="fly ball"?Math.sin(Math.PI*fr)*60:0),true,y+4); },
-    onDone:function(r){ layer.target.setAttribute("opacity",0);
-      if(r.ok&&r.frac<=0.75){ SFX.glove(); G.outs++; G.outsMade++;
-        var msg=kind==="fly ball"?"CAUGHT! OUT!":"THROWN OUT!";
-        if(kind!=="fly ball"){ flyBall(target,F.b1,10,450,function(){setBall(0,0,false);}); }
-        popText(msg,"#fde047"); SFX.cheer(); updateBoard(); setTimeout(afterPlay,1300); }
-      else if(r.ok){ var runs=advance(1); score(runs); popText("Safe! Just a little slow"+(runs?" (+"+runs+")":""),"#fff"); setBall(0,0,false); setTimeout(afterPlay,1400); }
-      else { G.errors++; var runs2=advance(2); score(runs2); SFX.wrong(); popText((r.timeout?"It got by!":"ERROR!")+" Runner to 2nd"+(runs2?" (+"+runs2+")":""),"#fca5a5"); setBall(0,0,false);
-        setTimeout(function(){ explain(r.p,r.timeout?"⏰ The ball got past you!":"Error! Here's how to make that play:",afterPlay); },900); } } }); }
+  var pos=pick(["1B","2B","SS","3B","LF","CF","RF","SS","2B","CF"]);
+  var kind=pos.length===2&&"LCR".indexOf(pos[0])>=0&&pos[1]==="F"?"fly ball":pick(["ground ball","line drive"]);
+  var target=POS[pos], from=[190,270], burst=0.22;
+  layer.target.setAttribute("cx",target[0]); layer.target.setAttribute("cy",target[1]); layer.target.setAttribute("opacity",1);
+  animate(380,function(t){ ballOnPath(from,target,burst*t,kind); },function(){
+    if(!G||G.over||$("gameScreen").classList.contains("hidden")) return;
+    setSlowMo(true); popText("SLOW-MO!","#fde047");
+    var p=MB.generate(pickTopic(),S.diff);
+    ask({p:p,mission:"🐢 SLOW-MO! A "+kind+" to your "+POSNAME[pos]+"! Solve it to make the out:",go:"PLAY",limit:limitFor(p,1),zoneL:"⚡ OUT!",zoneR:"⏰ it gets through",
+      onTick:function(fr){ ballOnPath(from,target,burst+(1-burst)*fr,kind); },
+      onDone:function(r){
+        setSlowMo(false); layer.target.setAttribute("opacity",0);
+        var here=ballPos(), startFr=burst+(1-burst)*Math.min(1,r.frac||0);
+        if(r.ok){
+          animate(300,function(t){ ballOnPath(from,target,startFr+(1-startFr)*t,kind); },function(){
+            if(kind==="fly ball"){
+              SFX.glove(); popText("CAUGHT! OUT!","#fde047"); SFX.cheer();
+              G.outs++; G.outsMade++; updateBoard(); setBall(target[0],target[1],true,target[1]+4);
+              setTimeout(function(){ setBall(0,0,false); afterPlay(); },1100);
+            } else {
+              SFX.glove(); popText("FIELDER!","#fff");
+              flyBall([target[0],target[1]],F.b1,12,550,function(){
+                SFX.glove(); popText("THROWN OUT AT FIRST!","#fde047"); SFX.cheer();
+                G.outs++; G.outsMade++; updateBoard(); setBall(0,0,false);
+                setTimeout(afterPlay,1100);
+              });
+            }
+          });
+        } else {
+          var dest=kind==="fly ball"?pick([[70,50],[330,50],[200,36],[90,70],[310,70]]):pick([[60,80],[340,80],[200,50],[80,70]]);
+          var nb=kind==="fly ball"?(Math.random()<0.45?3:2):1;
+          var label={1:"SINGLE",2:"DOUBLE",3:"TRIPLE"}[nb];
+          flyBall(here,dest,kind==="fly ball"?80:30,700,function(){
+            var runs=advance(nb); score(runs); G.robotHits=(G.robotHits||0)+1;
+            popText("IT GETS THROUGH! "+label+"!"+(runs?" +"+runs:""),"#fca5a5");
+            SFX.wrong(); setBall(0,0,false); updateBoard();
+            setTimeout(function(){ explain(r.p,r.timeout?"⏰ Time ran out — the ball got through!":"It got through! Here's how:",afterPlay); },900);
+          });
+        }
+      }
+    });
+  });
+}
 
 /* ---------------- END / REPORT ---------------- */
-function gameOver(){ G.over=true; cur=null; cancelAnimationFrame(timerRAF);
+function gameOver(){ setSlowMo(false); G.over=true; cur=null; cancelAnimationFrame(timerRAF);
   var won=G.home>G.away, tie=G.home===G.away;
   if(won)SFX.cheer(); else SFX.organ();
   var rows=T.filter(function(t){return G.stats[t.id].tries>0;}).map(function(t){ var s=G.stats[t.id], pct=Math.round(100*s.right/s.tries);
@@ -771,7 +816,7 @@ function copy(txt,btn){ function done(){btn.textContent="Copied! ✔";} if(navig
   function fallback(){ var t=document.createElement("textarea"); t.value=txt; document.body.appendChild(t); t.select(); try{document.execCommand("copy");done();}catch(e){} t.remove(); } }
 
 /* ---------------- navigation ---------------- */
-function toMenu(){ cur=null; cancelAnimationFrame(timerRAF); $("ov").classList.add("hidden"); $("end").classList.add("hidden"); $("gameScreen").classList.add("hidden"); $("title").classList.remove("hidden"); buildTitle(); }
+function toMenu(){ setSlowMo(false); cur=null; cancelAnimationFrame(timerRAF); $("ov").classList.add("hidden"); $("end").classList.add("hidden"); $("gameScreen").classList.add("hidden"); $("title").classList.remove("hidden"); buildTitle(); }
 function startGame(){
   if(!S.topics.length){ message('<h2>Pick at least one lesson!</h2><p>Tap a lesson card so it turns colored.</p>',"OK"); return; }
   ac(); newGame(); $("title").classList.add("hidden"); $("end").classList.add("hidden"); $("gameScreen").classList.remove("hidden"); window.scrollTo(0,0);
@@ -780,7 +825,7 @@ $("playBtn").onclick=startGame;
 $("quitBtn").onclick=function(){ var keep=cur; message('<h2>Leave the game?</h2><p>Your score will be lost.</p><button class="ok" id="quitYes" style="background:linear-gradient(#f87171,#dc2626);box-shadow:0 5px 0 #7f1d1d">Yes, quit</button>',"No, keep playing",function(){});
   $("quitYes").onclick=function(){ toMenu(); }; };
 $("muteBtn").onclick=function(){ S.sound=!S.sound; saveSettings(); this.textContent=S.sound?"🔊":"🔇"; };
-$("howBtn").onclick=function(){ message('<h2>How to play ⚾</h2><p>🏏 <b>Batting:</b> a pitch is coming — solve the problem before the ball gets to you. Faster = farther: home run ⚡, triple, double, single. Wrong answer = strike. 3 strikes = out.</p><p>🔥 <b>Pitching:</b> pick Fastball, Curveball or Knuckleball. Harder pitches give harder problems but are tougher to hit. Right = strike! Wrong on a Curveball or Knuckleball = ball (4 balls = walk). Wrong on a Fastball = the robot smacks a double!</p><p>🧤 <b>Defense:</b> when the robot hits it, solve fast to catch it or throw him out. Wrong = error!</p><p>Every inning ends after 3 outs or 5 runs. Most runs wins! After the game you\'ll see what you aced and what to practice.</p>',"Got it!"); };
+$("howBtn").onclick=function(){ message('<h2>How to play ⚾</h2><p>🏏 <b>Batting:</b> a pitch is coming — solve the problem before the ball gets to you. Faster = farther: home run ⚡, triple, double, single. Wrong answer = strike. 3 strikes = out.</p><p>🔥 <b>Pitching:</b> pick Fastball, Curveball or Knuckleball. Harder pitches give harder problems but are tougher to hit. Right = strike! Wrong on a Curveball or Knuckleball = ball (4 balls = walk). Wrong on a Fastball = the robot smacks a double!</p><p>🧤 <b>Defense:</b> when the robot gets a hit, the play goes into <b>slow motion</b>. Solve the problem: a fly ball is caught for an out, or a grounder is thrown to first. Miss it and the hit gets through!</p><p>Every inning ends after 3 outs or 5 runs. Most runs wins! After the game you\'ll see what you aced and what to practice.</p>',"Got it!"); };
 $("lastBtn").onclick=function(){ var hist=[]; try{hist=JSON.parse(localStorage.getItem("mathSlugger.history")||"[]");}catch(e){}
   if(!hist.length) return message('<h2>No games yet</h2><p>Play a game and the report shows up here.</p>',"OK");
   message('<h2>Last games</h2>'+hist.slice(0,5).map(function(g,i){return '<details'+(i===0?' open':'')+'><summary><b>'+new Date(g.date).toLocaleDateString()+'</b> · Sean '+g.home+'–'+g.away+' · '+g.right+'/'+g.tot+' right</summary><pre style="white-space:pre-wrap;font-size:12px">'+g.report.replace(/</g,"&lt;")+'</pre></details>';}).join(""),"Close"); };

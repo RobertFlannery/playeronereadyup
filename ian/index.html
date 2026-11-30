@@ -1,5 +1,1264 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Ian's Game · Coming soon</title>
-<style>html{background:radial-gradient(circle at 50% -10%,#a78bfa 0,#6d28d9 45%,#1e1b4b 100%) fixed #1e1b4b;min-height:100%}body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:"Trebuchet MS",system-ui,sans-serif;color:#fff;text-align:center;padding:20px}
-h1{font-size:clamp(36px,8vw,64px);color:#fde047;text-shadow:0 4px 0 #b45309;margin:10px 0}.r{font-size:90px;animation:up 2s ease-in-out infinite}@keyframes up{50%{transform:translateY(-16px)}}
-a{display:inline-block;margin-top:18px;font-weight:900;font-size:20px;padding:10px 26px;border-radius:999px;background:linear-gradient(#fde047,#f59e0b);color:#7c2d12;text-decoration:none;box-shadow:0 5px 0 #b45309}</style></head>
-<body><div><div class="r">🚀</div><h1>Ian's Game</h1><p style="font-size:20px">Coming soon! Player 2, get ready…</p><a href="../">◀ Back to the arcade</a></div></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Ian's Area Slugger ⚾</title>
+<style>
+:root{--sky:#1e3a8a;--ink:#0f172a;--home:#2563eb;--away:#dc2626;--gold:#fbbf24;--card:#ffffff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+html{background:radial-gradient(circle at 50% -10%,#34d399 0,#0f766e 45%,#042f2e 100%) fixed #042f2e}
+body{font-family:"Trebuchet MS","Arial Rounded MT Bold",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);
+ min-height:100%;overscroll-behavior:none}
+button{font-family:inherit;cursor:pointer;border:0}
+.hidden{display:none!important}
+.screen{max-width:1100px;margin:0 auto;padding:10px 10px 24px}
+/* ---------- title ---------- */
+#title{color:#fff;text-align:center}
+.logo{font-size:clamp(40px,9vw,78px);font-weight:900;letter-spacing:1px;margin:8px 0 0;line-height:1;
+ text-shadow:0 4px 0 #b45309,0 8px 0 rgba(0,0,0,.25);color:var(--gold);transform:rotate(-2deg)}
+.logo span{color:#fff}
+.tag{font-size:13px;letter-spacing:3px;text-transform:uppercase;opacity:.85;margin-top:4px}
+.sub{font-size:18px;margin:10px 0 14px}
+.panel{background:rgba(255,255,255,.96);color:var(--ink);border-radius:20px;padding:14px;text-align:left;margin:10px auto;max-width:760px;box-shadow:0 8px 0 rgba(0,0,0,.2)}
+.panel h3{margin:0 0 8px;font-size:18px}
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
+.mod h4{margin:4px 0;font-size:14px;color:#475569;text-transform:uppercase;letter-spacing:1px}
+.tp{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;border:3px solid #e2e8f0;margin:5px 0;cursor:pointer;user-select:none;font-size:15px;background:#fff}
+.tp.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,white)}
+.tp .dot{width:26px;height:26px;border-radius:8px;background:#e2e8f0;flex:none;display:grid;place-items:center;color:#fff;font-weight:900}
+.tp.on .dot{background:var(--c)}
+.tp small{display:block;color:#64748b;font-size:12px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1;min-width:90px;padding:10px 8px;border-radius:12px;background:#e2e8f0;font-size:15px;font-weight:700;color:#334155}
+.seg button.on{background:#0f766e;color:#fff;box-shadow:0 3px 0 #115e59}
+.seg button small{display:block;font-weight:400;font-size:11px;opacity:.85}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+.big{font-size:26px;font-weight:900;padding:14px 40px;border-radius:999px;background:linear-gradient(#fde047,#f59e0b);color:#7c2d12;box-shadow:0 6px 0 #b45309;margin:14px 0 4px}
+.big:active{transform:translateY(4px);box-shadow:0 2px 0 #b45309}
+.link{background:none;color:#fff;text-decoration:underline;font-size:14px;opacity:.85}
+.mini{font-size:13px;color:#64748b}
+/* ---------- game ---------- */
+#game{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:10px;align-items:start}
+@media(max-width:820px){#game{grid-template-columns:1fr}#field{max-height:28vh;width:auto;margin:0 auto}#fieldWrap{background:#15803d;border-radius:18px}.shape-svg{max-height:22vh}.q.word{font-size:16px}
+ .pad button{min-height:44px;font-size:20px}.choices button{min-height:54px}.teams{font-size:13px}.long{display:none}.board{padding:4px 8px}}
+@media(min-width:821px){.short{display:none}}
+.board{background:#0b1220;color:#fff;border-radius:14px;padding:6px 10px;display:flex;align-items:center;gap:10px;justify-content:space-between;border:3px solid #334155;font-variant-numeric:tabular-nums}
+.teams{display:grid;grid-template-columns:auto auto;gap:0 10px;font-weight:800;font-size:15px}
+.teams .r{color:var(--gold);text-align:right;font-size:18px}
+.inn{text-align:center;font-weight:900;font-size:15px;line-height:1.1}
+.inn small{display:block;font-size:11px;color:#94a3b8;font-weight:400}
+.count{display:grid;grid-template-columns:auto auto;gap:2px 6px;font-size:12px;align-items:center}
+.lights{white-space:nowrap}.lights i{display:inline-block;width:11px;height:11px;border-radius:50%;background:#334155;margin-right:3px}
+.lights.b i.on{background:#22c55e}.lights.s i.on{background:#f59e0b}.lights.o i.on{background:#ef4444}
+.btns{display:flex;gap:6px}
+.icon{background:#1e293b;color:#fff;border-radius:10px;width:36px;height:36px;font-size:18px}
+#fieldWrap{position:relative;margin-top:8px}
+#field{width:100%;height:auto;display:block;border-radius:18px;background:#15803d;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+#pop{position:absolute;left:0;right:0;top:34%;text-align:center;font-size:clamp(34px,7vw,60px);font-weight:900;color:#fff;
+ text-shadow:0 4px 0 rgba(0,0,0,.45),0 0 18px rgba(0,0,0,.4);pointer-events:none;opacity:0;transform:scale(.4)}
+#pop.show{animation:pop 1.4s ease-out forwards}
+@keyframes pop{0%{opacity:0;transform:scale(.4)}15%{opacity:1;transform:scale(1.15)}30%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:scale(1)}}
+#role{position:absolute;left:10px;top:10px;background:rgba(15,23,42,.8);color:#fff;font-weight:800;padding:4px 10px;border-radius:999px;font-size:13px}
+.card{background:var(--card);border-radius:20px;padding:12px 14px 14px;box-shadow:0 6px 0 rgba(0,0,0,.25);min-height:200px}
+.chip{display:inline-block;color:#fff;font-weight:800;font-size:12px;padding:3px 10px;border-radius:999px;background:var(--c,#334155)}
+.mission{font-size:15px;font-weight:800;color:#334155;margin:6px 0 2px}
+.q{font-size:clamp(22px,4.2vw,30px);font-weight:800;margin:6px 0 8px;line-height:1.35}
+.q.word{font-size:clamp(17px,3.2vw,21px);font-weight:700}
+.hint{font-size:14px;color:#64748b;font-weight:400}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.78em;line-height:1.05;margin:0 2px}
+.fr span:first-child{border-bottom:2px solid currentColor;padding:0 2px}
+.nw{white-space:nowrap}
+.timer{height:16px;border-radius:999px;background:#e2e8f0;overflow:hidden;position:relative;margin:6px 0 2px}
+.timer .fill{position:absolute;left:0;top:0;bottom:0;width:100%;background:linear-gradient(90deg,#22c55e,#eab308 60%,#ef4444);transform-origin:left}
+.zones{display:flex;font-size:10px;font-weight:800;color:#475569;justify-content:space-between;margin-bottom:4px}
+.zones span{flex:none}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.choices button{min-height:60px;font-size:22px;font-weight:800;border-radius:14px;background:#eff6ff;border:3px solid #bfdbfe;color:#1e3a8a;padding:6px}
+.choices button:active{transform:scale(.97)}
+.choices button.right{background:#dcfce7;border-color:#22c55e;color:#14532d}
+.choices button.wrong{background:#fee2e2;border-color:#ef4444;color:#7f1d1d}
+.entry{font-size:28px;font-weight:800;min-height:56px;border-radius:14px;border:3px solid #93c5fd;padding:8px 12px;background:#f8fafc;display:flex;align-items:center;gap:4px;margin-top:8px}
+.entry .cur{width:3px;height:30px;background:#2563eb;animation:blink 1s steps(1) infinite}
+.entry .ph{color:#94a3b8;font-size:16px;font-weight:400}
+@keyframes blink{50%{opacity:0}}
+.pad{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
+.pad button{min-height:50px;font-size:22px;font-weight:800;border-radius:12px;background:#e2e8f0;color:#0f172a}
+.pad button.go{grid-column:span 2;background:linear-gradient(#4ade80,#16a34a);color:#fff;box-shadow:0 4px 0 #166534}
+.pad button.del{background:#fecaca}
+.pitches{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.pitches button{border-radius:16px;padding:12px 6px;color:#fff;font-weight:900;font-size:17px;box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.pitches button small{display:block;font-weight:400;font-size:12px;opacity:.95;margin-top:3px}
+.pitches .fb{background:linear-gradient(#f97316,#c2410c)}.pitches .cb{background:linear-gradient(#8b5cf6,#6d28d9)}.pitches .kb{background:linear-gradient(#ef4444,#991b1b)}
+.pitches em{font-style:normal;font-size:26px;display:block}
+.nl{width:100%;height:auto;margin:2px 0}
+.shape-wrap{margin:6px auto 2px;max-width:100%;text-align:center}
+.shape-svg{width:100%;max-width:420px;height:auto;display:block;margin:0 auto;background:#f8fafc;border-radius:12px;border:2px solid #e2e8f0}
+.shapecap{font-size:12px;color:#64748b;margin:0 0 4px;font-weight:700}
+.back{display:inline-block;margin:12px 0 0;color:#fff;text-decoration:none;font-weight:800;opacity:.9;font-size:15px}
+.back:hover{opacity:1;text-decoration:underline}
+#title .logo{color:#fde047}
+
+#slowMo{position:absolute;inset:0;pointer-events:none;opacity:0;border-radius:18px;z-index:3;overflow:hidden;transition:opacity .2s}
+#slowMo.on{opacity:1}
+#slowMo .tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,58,138,.32),rgba(15,23,42,.2));border:4px solid #fde047;border-radius:18px;box-shadow:inset 0 0 50px rgba(253,224,71,.4)}
+#slowMo .tag{position:absolute;top:8px;right:8px;background:#fde047;color:#7c2d12;font-weight:900;letter-spacing:1.5px;padding:5px 11px;border-radius:999px;font-size:13px;box-shadow:0 3px 0 #b45309;animation:smoPulse 1s ease-in-out infinite}
+@keyframes smoPulse{50%{transform:scale(1.08)}}
+#pop{z-index:5}#role{z-index:4}
+/* overlays */
+.ov{position:fixed;inset:0;background:rgba(15,23,42,.55);display:grid;place-items:center;z-index:20;padding:14px}
+.ovc{background:#fff;border-radius:22px;max-width:520px;width:100%;padding:18px;box-shadow:0 10px 0 rgba(0,0,0,.25);max-height:92vh;overflow:auto}
+.ovc h2{margin:0 0 6px;font-size:26px}
+.tipbox{background:#fef9c3;border:3px dashed #f59e0b;border-radius:14px;padding:10px 12px;margin:10px 0;font-size:17px}
+.steps{background:#eff6ff;border-radius:14px;padding:10px 12px;font-size:18px;font-weight:700;line-height:1.5}
+.ok{width:100%;margin-top:12px;font-size:22px;font-weight:900;padding:14px;border-radius:14px;background:linear-gradient(#60a5fa,#2563eb);color:#fff;box-shadow:0 5px 0 #1e3a8a}
+/* end */
+#end{color:#fff}
+#end .panel{max-width:900px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:6px 6px;border-bottom:1px solid #e2e8f0;text-align:center}
+th:first-child,td:first-child{text-align:left}
+.bar{height:10px;border-radius:99px;background:#e2e8f0;overflow:hidden;min-width:60px}
+.bar i{display:block;height:100%}
+.miss{font-size:14px;border-left:5px solid #ef4444;padding:6px 10px;margin:6px 0;background:#fff7f7;border-radius:8px}
+.endbig{font-size:clamp(34px,7vw,56px);font-weight:900;color:var(--gold);text-shadow:0 4px 0 #b45309;text-align:center;margin:6px 0 0}
+.final{text-align:center;font-size:22px;font-weight:800}
+.linescore td,.linescore th{font-variant-numeric:tabular-nums}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+</style>
+</head>
+<body>
+<!-- ================= TITLE ================= -->
+<div id="title" class="screen">
+  <div class="tag">Player One · Ready Up · Ian · Player 2</div>
+  <div class="logo">AREA <span>SLUGGER</span> ⚾</div>
+  <div class="sub">Find the area to <b>hit</b>, <b>pitch</b> and <b>make plays</b>. Beat the Robo Rascals!</div>
+  <div class="panel">
+    <h3>1. Pick your lessons <button id="allBtn" class="seg" style="display:inline;background:#e0e7ff;border-radius:8px;padding:3px 10px;font-size:13px;font-weight:700;margin-left:6px">All on / off</button></h3>
+    <div class="mods" id="mods"></div>
+  </div>
+  <div class="panel row">
+    <div><h3>2. Difficulty</h3><div class="seg" id="diff">
+      <button data-v="1">Rookie<small>more time</small></button><button data-v="2" class="on">All-Star<small>just right</small></button><button data-v="3">MVP<small>hard + fast</small></button></div></div>
+    <div><h3>3. How to answer</h3><div class="seg" id="mode">
+      <button data-v="mc" class="on">Tap it<small>4 choices</small></button><button data-v="type">Type it<small>number pad</small></button></div></div>
+    <div><h3>4. Innings</h3><div class="seg" id="inns">
+      <button data-v="2">2</button><button data-v="3" class="on">3</button><button data-v="5">5</button></div></div>
+    <div><h3>5. Sound</h3><div class="seg" id="snd"><button data-v="1" class="on">On 🔊</button><button data-v="0">Off 🔇</button></div></div>
+  </div>
+  <button class="big" id="playBtn">PLAY BALL!</button>
+  <div><button class="link" id="howBtn">How to play</button> · <button class="link" id="lastBtn">Last game report</button></div>
+  <a class="back" href="../">◀ Back to the arcade</a>
+</div>
+
+<!-- ================= GAME ================= -->
+<div id="gameScreen" class="screen hidden">
+ <div id="game">
+  <div>
+    <div class="board">
+      <div class="teams"><span>🧢 IAN<span class="long">'S SLUGGERS</span></span><span class="r" id="sH">0</span><span>🤖 ROBO<span class="long"> RASCALS</span><span class="short">TS</span></span><span class="r" id="sA">0</span></div>
+      <div class="inn"><span id="innTxt">▲ 1</span><small id="innSub">inning</small></div>
+      <div class="count"><span>B</span><span class="lights b" id="lb"><i></i><i></i><i></i></span><span>S</span><span class="lights s" id="ls"><i></i><i></i></span><span>O</span><span class="lights o" id="lo"><i></i><i></i></span></div>
+      <div class="btns"><button class="icon" id="muteBtn" title="Sound">🔊</button><button class="icon" id="quitBtn" title="Quit">✖</button></div>
+    </div>
+    <div id="fieldWrap">
+      <svg id="field" viewBox="0 0 400 326" aria-label="baseball field"></svg>
+      <div id="role"></div>
+      <div id="pop"></div>
+      <div id="slowMo" aria-hidden="true"><div class="tint"></div><div class="tag">SLOW-MO</div></div>
+    </div>
+  </div>
+  <div class="card" id="card"></div>
+ </div>
+</div>
+
+<!-- ================= END ================= -->
+<div id="end" class="screen hidden"></div>
+
+<div id="ov" class="ov hidden"><div class="ovc" id="ovc"></div></div>
+
+<script>
+/* ===== Ian's Area Slugger engine: area of rectangles & irregular shapes ===== */
+var MB = (function(){
+"use strict";
+var MINUS = "\u2212";
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t;}return a||1;}
+function Q(n,d){ if(d===undefined)d=1; if(d===0)throw new Error("div0"); if(d<0){n=-n;d=-d;} var g=gcd(n,d); return {n:n/g,d:d/g}; }
+function add(a,b){return Q(a.n*b.d+b.n*a.d,a.d*b.d);}
+function sub(a,b){return Q(a.n*b.d-b.n*a.d,a.d*b.d);}
+function mul(a,b){return Q(a.n*b.n,a.d*b.d);}
+function div(a,b){return Q(a.n*b.d,a.d*b.n);}
+function neg(a){return Q(-a.n,a.d);}
+function abs(a){return Q(Math.abs(a.n),a.d);}
+function eqQ(a,b){return a.n===b.n&&a.d===b.d;}
+function isInt(a){return a.d===1;}
+function decPlaces(a){ for(var k=0;k<=8;k++){ var p=Math.pow(10,k); if((a.n*p)%a.d===0) return k; } return -1; }
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)];}
+function chance(p){return Math.random()<p;}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function commas(s){return String(s).replace(/\B(?=(\d{3})+(?!\d))/g,",");}
+function dec(a,opts){opts=opts||{}; var k=decPlaces(a); if(k<0) return null;
+  var p=Math.pow(10,k); var m=Math.round(Math.abs(a.n)*p/a.d); var s=String(m);
+  if(k>0){ while(s.length<=k) s="0"+s; s=s.slice(0,s.length-k)+"."+s.slice(s.length-k); }
+  var mn=opts.min||0; if(k<mn){ s+= (k===0?".":"")+ "0".repeat(mn-k); }
+  var ip=s.split(".")[0], fp=s.split(".")[1];
+  if(!opts.ascii && ip.length>=4) ip=commas(ip);
+  s=ip+(fp!==undefined?"."+fp:"");
+  if(a.n<0) s=(opts.ascii?"-":MINUS)+s; return s; }
+function fracH(p,q){return '<span class="fr"><span>'+p+'</span><span>'+q+'</span></span>';}
+function frac(a,opts){opts=opts||{}; var ng=a.n<0, N=Math.abs(a.n), w=Math.floor(N/a.d), r=N%a.d;
+  var sg=ng?(opts.ascii?"-":MINUS):"";
+  if(r===0) return sg+(opts.ascii?w:commas(String(w)));
+  if(opts.text||opts.ascii) return sg+(w?w+" ":"")+r+"/"+a.d;
+  return '<span class="nw">'+sg+(w?w:"")+fracH(r,a.d)+'</span>'; }
+function show(a,style,paren){ var s;
+  if(style==="frac") s=frac(a); else if(style==="money") s=(a.n<0?MINUS:"")+"$"+dec(abs(a),{min:2}); else s=dec(a)||frac(a);
+  if(paren&&a.n<0) s="("+s+")"; return s; }
+function D(s){
+  var ng=s.charAt(0)==="-"; if(ng)s=s.slice(1); var parts=s.split("."); var fp=parts[1]||""; var p=Math.pow(10,fp.length);
+  var n=parseInt(parts[0]||"0",10)*p+(fp?parseInt(fp,10):0); return Q(ng?-n:n,p); }
+
+/* ---------- answer parsing ---------- */
+function parseAnswer(str){
+  if(str===null||str===undefined) return null;
+  var s=String(str).toLowerCase().replace(/[\u2212\u2013\u2014~]/g,"-").replace(/[$,]/g,"").replace(/[()]/g,"").trim();
+  var m=s.match(/^(-?\d+)\s*r\s*(\d+)\b/); if(m) return {rem:[parseInt(m[1],10),parseInt(m[2],10)]};
+  s=s.replace(/\b(r)\b/g,"").replace(/[a-z\u00b0%]+/g," ").replace(/\s+/g," ").trim();
+  s=s.replace(/^([+-])\s+/,"$1");
+  if((m=s.match(/^([+-]?)(\d+) (\d+)\s*\/\s*(\d+)$/))){ var d=+m[4]; if(!d)return null; var v=Q(+m[2]*d+ +m[3],d); return m[1]==="-"?neg(v):v; }
+  if((m=s.match(/^([+-]?)(\d+)\s*\/\s*(\d+)$/))){ if(!+m[3])return null; var v2=Q(+m[2],+m[3]); return m[1]==="-"?neg(v2):v2; }
+  if((m=s.match(/^([+-]?)(\d+\.?\d*|\.\d+)$/))){ var t=m[2]; if(t.charAt(t.length-1)===".")t=t.slice(0,-1); var v3=D(t.charAt(0)==="."?"0"+t:t); return m[1]==="-"?neg(v3):v3; }
+  return null; }
+function checkAnswer(p,str){ var v=parseAnswer(str); if(!v) return false;
+  if(p.ans.rem){ if(v.rem) return v.rem[0]===p.ans.rem[0]&&v.rem[1]===p.ans.rem[1]; return false; }
+  if(v.rem) return v.rem[1]===0 && eqQ(Q(v.rem[0]),p.ans);
+  return eqQ(v,p.ans); }
+
+/* ---------- problem builder helpers ---------- */
+function valKey(v){return v.rem?("r"+v.rem[0]+"_"+v.rem[1]):(v.n+"/"+v.d);}
+function fmtVal(v,style,unit){ if(v.rem) return commas(String(v.rem[0]))+" R "+v.rem[1];
+  var s=show(v,style); return unit?s+" "+unit:s; }
+function finish(p,distractors){
+  var seen={}; var vals=[p.ans]; seen[valKey(p.ans)]=1;
+  var pool=(distractors||[]).slice();
+  var a=p.ans;
+  if(!a.rem){
+    pool.push(add(a,Q(1)),sub(a,Q(1)),add(a,Q(2)),sub(a,Q(2)),add(a,Q(4)),mul(a,Q(2)),Q(Math.abs(a.n-1)),Q(Math.max(1,a.n+3)));
+  }
+  for(var i=0;i<pool.length&&vals.length<4;i++){ var v=pool[i]; if(!v)continue; if(!v.rem&&(!isFinite(v.n)||!isFinite(v.d)||v.d===0))continue;
+    if(v.n<=0&&!v.rem)continue;
+    var k=valKey(v); if(seen[k])continue; if(!v.rem&&decPlaces(v)<0)continue; seen[k]=1; vals.push(v); }
+  var n=1;
+  while(vals.length<4){ var extra=Q(Math.max(1,a.n+n)); n++; if(seen[valKey(extra)])continue; seen[valKey(extra)]=1; vals.push(extra); if(n>80)break; }
+  var order=shuffle([0,1,2,3].slice(0,vals.length));
+  p.choices=order.map(function(i){return vals[i];});
+  p.correctIndex=order.indexOf(0);
+  p.ansHtml=fmtVal(p.ans,p.style,p.unit);
+  p.choiceHtml=p.choices.map(function(v){return fmtVal(v,p.style,p.unit);});
+  return p; }
+
+/* ========== SHAPE MATH ================================================== */
+function gridArea(cells){ var n=0; for(var r=0;r<cells.length;r++) for(var c=0;c<cells[r].length;c++) if(cells[r].charAt(c)==="#") n++; return n; }
+function lArea(d){ return d.W*d.H - d.cutW*d.cutH; }
+function tArea(d){ return d.barW*d.barH + d.stemW*d.stemH; }
+function uArea(d){ return d.W*d.H - d.cutW*d.cutH; }
+function rectsArea(rects){ var n=0; for(var i=0;i<rects.length;i++) n+=rects[i].w*rects[i].h; return n; }
+
+function areaFromDims(kind,d){
+  if(kind==="grid") return gridArea(d.cells);
+  if(kind==="rect") return d.w*d.h;
+  if(kind==="L"||kind==="missing") return lArea(d);
+  if(kind==="T") return tArea(d);
+  if(kind==="U") return uArea(d);
+  if(kind==="three") return rectsArea(d.rects);
+  throw new Error("unknown kind "+kind);
+}
+
+/* polygons in y-down unit coordinates */
+function polyL(d){
+  var W=d.W,H=d.H,cw=d.cutW,ch=d.cutH, c=d.corner||"TR";
+  if(c==="TR") return [[0,0],[W-cw,0],[W-cw,ch],[W,ch],[W,H],[0,H]];
+  if(c==="TL") return [[cw,0],[W,0],[W,H],[0,H],[0,ch],[cw,ch]];
+  if(c==="BR") return [[0,0],[W,0],[W,H-ch],[W-cw,H-ch],[W-cw,H],[0,H]];
+  if(c==="BL") return [[0,0],[W,0],[W,H],[cw,H],[cw,H-ch],[0,H-ch]];
+  throw new Error("corner");
+}
+function splitRectsL(d){
+  var W=d.W,H=d.H,cw=d.cutW,ch=d.cutH, c=d.corner||"TR";
+  // two non-overlapping rectangles that make the L
+  if(c==="TR") return [{x:0,y:0,w:W-cw,h:H},{x:W-cw,y:ch,w:cw,h:H-ch}];
+  if(c==="TL") return [{x:cw,y:0,w:W-cw,h:H},{x:0,y:ch,w:cw,h:H-ch}];
+  if(c==="BR") return [{x:0,y:0,w:W,h:H-ch},{x:0,y:H-ch,w:W-cw,h:ch}];
+  if(c==="BL") return [{x:0,y:0,w:W,h:H-ch},{x:cw,y:H-ch,w:W-cw,h:ch}];
+}
+function polyT(d){
+  var bw=d.barW,bh=d.barH,sw=d.stemW,sh=d.stemH, al=d.align||"center";
+  var sx=al==="left"?0:al==="right"?bw-sw:Math.round((bw-sw)/2);
+  // bar on top, stem below
+  return [[0,0],[bw,0],[bw,bh],[sx+sw,bh],[sx+sw,bh+sh],[sx,bh+sh],[sx,bh],[0,bh]];
+}
+function splitRectsT(d){
+  var bw=d.barW,bh=d.barH,sw=d.stemW,sh=d.stemH, al=d.align||"center";
+  var sx=al==="left"?0:al==="right"?bw-sw:Math.round((bw-sw)/2);
+  return [{x:0,y:0,w:bw,h:bh},{x:sx,y:bh,w:sw,h:sh}];
+}
+function polyU(d){
+  var W=d.W,H=d.H,cx=d.cutX,cw=d.cutW,ch=d.cutH;
+  // gap cut from the top
+  return [[0,0],[cx,0],[cx,ch],[cx+cw,ch],[cx+cw,0],[W,0],[W,H],[0,H]];
+}
+function splitRectsU(d){
+  var W=d.W,H=d.H,cx=d.cutX,cw=d.cutW,ch=d.cutH;
+  // left arm, right arm, bottom bar (non-overlapping)
+  return [
+    {x:0,y:0,w:cx,h:ch},
+    {x:cx+cw,y:0,w:W-(cx+cw),h:ch},
+    {x:0,y:ch,w:W,h:H-ch}
+  ];
+}
+
+function cellsFromRects(rects){
+  var set={};
+  for(var i=0;i<rects.length;i++){
+    var r=rects[i];
+    for(var x=r.x;x<r.x+r.w;x++) for(var y=r.y;y<r.y+r.h;y++) set[x+","+y]=1;
+  }
+  return set;
+}
+function outlineFromCells(set){
+  var edges=[]; // {a:[x,y], b:[x,y]} unit edges, filled on the left when walking a->b? we'll just collect undirected then chain
+  function filled(x,y){return !!set[x+","+y];}
+  var keys=Object.keys(set);
+  for(var i=0;i<keys.length;i++){
+    var p=keys[i].split(","), x=+p[0], y=+p[1];
+    if(!filled(x,y-1)) edges.push([[x,y],[x+1,y]]);
+    if(!filled(x+1,y)) edges.push([[x+1,y],[x+1,y+1]]);
+    if(!filled(x,y+1)) edges.push([[x+1,y+1],[x,y+1]]);
+    if(!filled(x-1,y)) edges.push([[x,y+1],[x,y]]);
+  }
+  function vk(pt){return pt[0]+","+pt[1];}
+  var used={}, start=0, best=Infinity;
+  for(i=0;i<edges.length;i++){
+    var s=edges[i][0], key=s[1]*10000+s[0];
+    if(key<best){best=key;start=i;}
+  }
+  var path=[edges[start][0], edges[start][1]];
+  used[start]=1;
+  var guard=0;
+  while(guard++<400){
+    var cur=path[path.length-1], found=-1;
+    for(i=0;i<edges.length;i++) if(!used[i] && edges[i][0][0]===cur[0]&&edges[i][0][1]===cur[1]){found=i;break;}
+    if(found<0){
+      for(i=0;i<edges.length;i++) if(!used[i] && edges[i][1][0]===cur[0]&&edges[i][1][1]===cur[1]){found=i;break;}
+      if(found<0) break;
+      path.push(edges[found][0]); used[found]=1;
+    } else {
+      path.push(edges[found][1]); used[found]=1;
+    }
+    if(path[path.length-1][0]===path[0][0]&&path[path.length-1][1]===path[0][1]){ path.pop(); break; }
+  }
+  return path;
+}
+function polyThree(d){ return outlineFromCells(cellsFromRects(d.rects)); }
+
+function polyFor(kind,d){
+  if(kind==="rect") return [[0,0],[d.w,0],[d.w,d.h],[0,d.h]];
+  if(kind==="L"||kind==="missing") return polyL(d);
+  if(kind==="T") return polyT(d);
+  if(kind==="U") return polyU(d);
+  if(kind==="three") return polyThree(d);
+  return null;
+}
+function splitRectsFor(kind,d){
+  if(kind==="rect") return [{x:0,y:0,w:d.w,h:d.h}];
+  if(kind==="L"||kind==="missing") return splitRectsL(d);
+  if(kind==="T") return splitRectsT(d);
+  if(kind==="U") return splitRectsU(d);
+  if(kind==="three") return d.rects.slice();
+  return [];
+}
+
+/* ----- edge labels: every outer axis-aligned edge, placed outside ----- */
+function edgeLabels(pts){
+  var n=pts.length, cx=0, cy=0, labs=[];
+  for(var i=0;i<n;i++){cx+=pts[i][0];cy+=pts[i][1];}
+  cx/=n; cy/=n;
+  for(i=0;i<n;i++){
+    var a=pts[i], b=pts[(i+1)%n];
+    var dx=b[0]-a[0], dy=b[1]-a[1];
+    var len=Math.abs(dx)+Math.abs(dy); // axis-aligned
+    if(len<=0) continue;
+    var mx=(a[0]+b[0])/2, my=(a[1]+b[1])/2;
+    var nx=0, ny=0;
+    if(Math.abs(dx)>Math.abs(dy)){ ny = my<cy ? -1 : 1; } // horizontal edge: push up or down
+    else { nx = mx<cx ? -1 : 1; }
+    // if the midpoint+normal is still inside-ish, flip
+    var testx=mx+nx*0.3, testy=my+ny*0.3;
+    // ray / centroid test: if test is closer to centroid than mid, flip
+    var d1=(mx-cx)*(mx-cx)+(my-cy)*(my-cy), d2=(testx-cx)*(testx-cx)+(testy-cy)*(testy-cy);
+    if(d2<d1){nx=-nx;ny=-ny;}
+    labs.push({x:mx,y:my,nx:nx,ny:ny,text:String(len),horiz:Math.abs(dx)>Math.abs(dy)});
+  }
+  return labs;
+}
+
+function renderShape(shape, opts){
+  opts=opts||{};
+  var split=!!opts.split, kind=shape.kind, d=shape.d, unit=shape.unitShort||"";
+  if(kind==="grid") return renderGrid(d.cells, {split:split, area:shape.area});
+  var pts=polyFor(kind,d);
+  if(!pts||pts.length<3) return "";
+  var xs=pts.map(function(p){return p[0];}), ys=pts.map(function(p){return p[1];});
+  var minX=Math.min.apply(null,xs), minY=Math.min.apply(null,ys);
+  var maxX=Math.max.apply(null,xs), maxY=Math.max.apply(null,ys);
+  var bw=Math.max(0.01,maxX-minX), bh=Math.max(0.01,maxY-minY);
+  var pad=36, availW=360, availH=260;
+  var sc=Math.min(availW/bw, availH/bh);
+  function X(u){return pad+(u-minX)*sc;}
+  function Y(v){return pad+(v-minY)*sc;}
+  var vbW=bw*sc+pad*2, vbH=bh*sc+pad*2;
+  var fill=kind==="missing"?"#38bdf8":"#38bdf8";
+  var s='<div class="shape-wrap"><svg class="shape-svg" viewBox="0 0 '+vbW.toFixed(1)+' '+vbH.toFixed(1)+'" role="img" aria-label="'+esc(shape.aria||"shape")+'" xmlns="http://www.w3.org/2000/svg">';
+  s+='<defs><pattern id="missHatch" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0,8 L8,0" stroke="#f87171" stroke-width="1.5"/></pattern></defs>';
+
+  if(kind==="missing"){
+    // faint full rectangle
+    s+='<rect x="'+X(minX)+'" y="'+Y(minY)+'" width="'+(bw*sc)+'" height="'+(bh*sc)+'" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 5"/>';
+    var cut=missingCutRect(d);
+    s+='<rect x="'+X(cut.x)+'" y="'+Y(cut.y)+'" width="'+(cut.w*sc)+'" height="'+(cut.h*sc)+'" fill="url(#missHatch)" stroke="#ef4444" stroke-width="2" stroke-dasharray="5 4"/>';
+  }
+
+  var path="M"+pts.map(function(p){return X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1);}).join(" L")+" Z";
+  s+='<path d="'+path+'" fill="'+fill+'" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>';
+
+  if(split){
+    var rects=splitRectsFor(kind,d);
+    var cols=["#93c5fd","#fcd34d","#86efac","#f9a8d4"];
+    for(var i=0;i<rects.length;i++){
+      var r=rects[i];
+      s+='<rect x="'+X(r.x)+'" y="'+Y(r.y)+'" width="'+(r.w*sc)+'" height="'+(r.h*sc)+'" fill="'+cols[i%cols.length]+'" stroke="#0f172a" stroke-width="2" stroke-dasharray="6 4" opacity=".92"/>';
+      var ax=X(r.x+r.w/2), ay=Y(r.y+r.h/2);
+      var lab=r.w+" \u00d7 "+r.h+" = "+(r.w*r.h);
+      s+='<text x="'+ax+'" y="'+ay+'" text-anchor="middle" dominant-baseline="middle" font-size="'+Math.max(11,Math.min(16,Math.min(r.w,r.h)*sc/4))+'" font-weight="800" fill="#0f172a">'+lab+'</text>';
+    }
+    if(kind==="missing"){
+      var cut=missingCutRect(d);
+      s+='<text x="'+X(cut.x+cut.w/2)+'" y="'+Y(cut.y+cut.h/2)+'" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="800" fill="#b91c1c">'+MINUS+" "+(cut.w*cut.h)+'</text>';
+    }
+  } else {
+    var labs=edgeLabels(pts);
+    for(i=0;i<labs.length;i++){
+      var L=labs[i];
+      var lx=X(L.x)+L.nx*16, ly=Y(L.y)+L.ny*16;
+      var txt=L.text+(unit&&unit.length<=4? " "+unit:"");
+      s+='<text x="'+lx+'" y="'+ly+'" text-anchor="middle" dominant-baseline="middle" font-size="15" font-weight="800" fill="#0f172a">'+txt+'</text>';
+    }
+    if(kind==="missing"){
+      var cut=missingCutRect(d);
+      // label the cut piece
+      s+='<text x="'+X(cut.x+cut.w/2)+'" y="'+(Y(cut.y)-12)+'" text-anchor="middle" font-size="13" font-weight="800" fill="#b91c1c">'+cut.w+(unit?" "+unit:"")+'</text>';
+      s+='<text x="'+(X(cut.x+cut.w)+14)+'" y="'+Y(cut.y+cut.h/2)+'" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="800" fill="#b91c1c">'+cut.h+(unit?" "+unit:"")+'</text>';
+    }
+  }
+  s+="</svg></div>";
+  return s;
+}
+function missingCutRect(d){
+  var c=d.corner||"TR";
+  if(c==="TR") return {x:d.W-d.cutW,y:0,w:d.cutW,h:d.cutH};
+  if(c==="TL") return {x:0,y:0,w:d.cutW,h:d.cutH};
+  if(c==="BR") return {x:d.W-d.cutW,y:d.H-d.cutH,w:d.cutW,h:d.cutH};
+  return {x:0,y:d.H-d.cutH,w:d.cutW,h:d.cutH};
+}
+function renderGrid(cells, opts){
+  opts=opts||{};
+  var rows=cells.length, cols=0, r,c;
+  for(r=0;r<rows;r++) if(cells[r].length>cols) cols=cells[r].length;
+  var sCell=26, pad=18, legend=22;
+  var vbW=cols*sCell+pad*2, vbH=rows*sCell+pad*2+legend;
+  var s='<div class="shape-wrap"><svg class="shape-svg" viewBox="0 0 '+vbW+' '+vbH+'" role="img" aria-label="grid of unit squares" xmlns="http://www.w3.org/2000/svg">';
+  for(r=0;r<rows;r++){
+    for(c=0;c<cols;c++){
+      var on=c<cells[r].length && cells[r].charAt(c)==="#";
+      var x=pad+c*sCell, y=pad+r*sCell;
+      s+='<rect x="'+x+'" y="'+y+'" width="'+sCell+'" height="'+sCell+'" fill="'+(on?"#fbbf24":"#fff")+'" stroke="#0f172a" stroke-width="1.5"/>';
+    }
+  }
+  var cap=opts.split? ("Area = "+opts.area+" square units"):"Each square is 1 square unit";
+  s+='<text x="'+(vbW/2)+'" y="'+(pad+rows*sCell+16)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">'+cap+'</text>';
+  s+="</svg></div>";
+  return s;
+}
+function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");}
+
+function unitPair(u){
+  // returns {unit: answer unit phrase, short: label on diagram, word: in sentences}
+  if(u==="ft") return {unit:"sq ft", short:"ft", word:"feet", sq:"square feet"};
+  if(u==="cm") return {unit:"sq cm", short:"cm", word:"centimeters", sq:"square centimeters"};
+  if(u==="in") return {unit:"sq in", short:"in", word:"inches", sq:"square inches"};
+  if(u==="m")  return {unit:"sq m", short:"m", word:"meters", sq:"square meters"};
+  return {unit:"square units", short:"", word:"units", sq:"square units"};
+}
+
+function times(a,b){return a+" \u00d7 "+b+" = "+(a*b);}
+function plus(a,b,c){return a+" + "+b+(c!==undefined?" + "+c:"")+" = "+(a+b+(c||0));}
+function minus(a,b){return a+" "+MINUS+" "+b+" = "+(a-b);}
+
+/* ========== BANK ======================================================== */
+/* Each item: {id, topic, level, kind, d, unitKey, html?, tip, steps builder via fromBank} */
+var BANK=[];
+function add(item){ BANK.push(item); }
+
+/* ---- A1 count squares ---- */
+add({id:"A1-01",topic:"A1",level:1,kind:"grid",d:{cells:["###","###"]},html:"Each square is 1 square unit. How many square units is the shaded shape?"});
+add({id:"A1-02",topic:"A1",level:1,kind:"grid",d:{cells:["####","####","####"]},html:"Each square is 1 square unit. What is the area of the shaded rectangle?"});
+add({id:"A1-03",topic:"A1",level:1,kind:"grid",d:{cells:["###","###","#"]},html:"Each square is 1 square unit. What is the area of this L-shape?"});
+add({id:"A1-04",topic:"A1",level:1,kind:"grid",d:{cells:["####","####","#"]},html:"Each square is 1 square unit. What is the area of the shaded shape?"});
+add({id:"A1-05",topic:"A1",level:1,kind:"grid",d:{cells:["#####","..#..","..#.."]},html:"Each square is 1 square unit. What is the area of this T-shape?"});
+add({id:"A1-06",topic:"A1",level:1,kind:"grid",d:{cells:[".#.","###",".#."]},html:"Each square is 1 square unit. What is the area of the plus-sign shape?"});
+add({id:"A1-07",topic:"A1",level:1,kind:"grid",d:{cells:["##.","###",".##"]},html:"Each square is 1 square unit. Count the shaded squares. What is the area?"});
+add({id:"A1-08",topic:"A1",level:2,kind:"grid",d:{cells:["#...#","#...#","#####"]},html:"Each square is 1 square unit. What is the area of this U-shape?"});
+add({id:"A1-09",topic:"A1",level:2,kind:"grid",d:{cells:["#","##","###","####"]},html:"Each square is 1 square unit. What is the area of this staircase?"});
+add({id:"A1-10",topic:"A1",level:2,kind:"grid",d:{cells:["####","#..#","####"]},html:"Each square is 1 square unit. What is the area of the shaded shape?"});
+add({id:"A1-11",topic:"A1",level:2,kind:"grid",d:{cells:["#####","#####","##...","##..."]},html:"Each square is 1 square unit. What is the area of this L-shape?"});
+add({id:"A1-12",topic:"A1",level:3,kind:"grid",d:{cells:["######","######","##....","##....","##...."]},html:"Each square is 1 square unit. What is the area of this L-shape?"});
+add({id:"A1-13",topic:"A1",level:3,kind:"grid",d:{cells:["..###..","#######","..###..","..###.."]},html:"Each square is 1 square unit. What is the area of this T-shape?"});
+add({id:"A1-14",topic:"A1",level:3,kind:"grid",d:{cells:["#####.","#...#.","#...#.","#####.","....#."]},html:"Each square is 1 square unit. What is the area of the shaded shape?"});
+
+/* ---- A2 rectangles ---- */
+function rectItem(id,level,w,h,uk,html){ add({id:id,topic:"A2",level:level,kind:"rect",d:{w:w,h:h},unitKey:uk||"",html:html}); }
+rectItem("A2-01",1,4,3,"","What is the area of this rectangle?");
+rectItem("A2-02",1,5,5,"","What is the area of this square?");
+rectItem("A2-03",1,6,4,"","What is the area of this rectangle?");
+rectItem("A2-04",1,8,3,"","What is the area of this rectangle?");
+rectItem("A2-05",2,7,6,"","What is the area of this rectangle?");
+rectItem("A2-06",2,9,4,"","What is the area of this rectangle?");
+rectItem("A2-07",2,10,5,"ft","A rectangle is 10 feet long and 5 feet wide. What is its area?");
+rectItem("A2-08",3,12,8,"cm","A rectangle is 12 centimeters long and 8 centimeters wide. What is its area?");
+rectItem("A2-09",3,11,7,"","What is the area of this rectangle?");
+rectItem("A2-10",3,15,4,"","What is the area of this rectangle?");
+rectItem("A2-11",1,7,3,"","What is the area of this rectangle?");
+rectItem("A2-12",2,8,8,"in","A square poster is 8 inches on each side. What is its area?");
+
+/* ---- A3 L-shapes (split and add) ---- */
+function lItem(id,topic,level,W,H,cutW,cutH,corner,uk,html){
+  add({id:id,topic:topic,level:level,kind:(topic==="A4"?"missing":"L"),d:{W:W,H:H,cutW:cutW,cutH:cutH,corner:corner||"TR"},unitKey:uk||"",html:html});
+}
+lItem("A3-01","A3",1,6,6,3,3,"TR","","This L-shape can be split into 2 rectangles. What is its area?");
+lItem("A3-02","A3",1,5,4,3,2,"TR","","Split this L-shape into 2 rectangles. What is the area?");
+lItem("A3-03","A3",1,8,5,5,3,"TR","","What is the area of this L-shape?");
+lItem("A3-04","A3",1,8,3,4,1,"TR","","What is the area of this L-shape?");
+lItem("A3-05","A3",2,7,7,4,4,"TL","","What is the area of this L-shape?");
+lItem("A3-06","A3",2,10,6,6,4,"BR","","Split this L-shape into 2 rectangles. What is the area?");
+lItem("A3-07","A3",2,9,8,5,5,"BL","","What is the area of this L-shape?");
+lItem("A3-08","A3",2,6,10,3,7,"TR","","What is the area of this L-shape?");
+lItem("A3-09","A3",3,12,10,7,6,"TR","","What is the area of this L-shape?");
+lItem("A3-10","A3",3,11,9,4,6,"TL","","What is the area of this L-shape?");
+lItem("A3-11","A3",3,14,8,8,5,"BR","","What is the area of this L-shape?");
+lItem("A3-12","A3",1,6,5,2,3,"BL","","What is the area of this L-shape?");
+
+/* ---- A4 missing corner (subtract) ---- */
+lItem("A4-01","A4",1,6,5,2,2,"TR","","A 6-by-5 rectangle is missing a 2-by-2 corner. What is the area of the shape that is left?");
+lItem("A4-02","A4",1,8,6,3,2,"TL","","A 8-by-6 rectangle is missing a 3-by-2 corner. What is the area of the shape that is left?");
+lItem("A4-03","A4",1,7,4,2,3,"BR","","A 7-by-4 rectangle is missing a 2-by-3 corner. What is the area of the shape that is left?");
+lItem("A4-04","A4",2,9,7,4,3,"TR","","A 9-by-7 rectangle is missing a 4-by-3 corner. What is the area of the shape that is left?");
+lItem("A4-05","A4",2,10,10,4,4,"BL","","A 10-by-10 square is missing a 4-by-4 corner. What is the area of the shape that is left?");
+lItem("A4-06","A4",3,12,8,5,3,"TR","","A 12-by-8 rectangle is missing a 5-by-3 corner. What is the area of the shape that is left?");
+lItem("A4-07","A4",3,11,8,6,5,"TL","","A 11-by-8 rectangle is missing a 6-by-5 corner. What is the area of the shape that is left?");
+lItem("A4-08","A4",3,14,9,4,4,"BR","ft","A 14-foot by 9-foot patio is missing a 4-foot by 4-foot corner. What is the area of the patio that is left?");
+lItem("A4-09","A4",2,8,8,3,5,"BL","","A 8-by-8 square is missing a 3-by-5 corner. What is the area of the shape that is left?");
+lItem("A4-10","A4",1,5,5,2,1,"TR","","A 5-by-5 square is missing a 2-by-1 corner. What is the area of the shape that is left?");
+
+/* ---- A5 T, U, 3-rectangle ---- */
+add({id:"A5-01",topic:"A5",level:1,kind:"T",d:{barW:6,barH:2,stemW:2,stemH:4,align:"center"},html:"This T-shape can be split into 2 rectangles. What is its area?"});
+add({id:"A5-02",topic:"A5",level:2,kind:"T",d:{barW:9,barH:3,stemW:3,stemH:5,align:"center"},html:"What is the area of this T-shape?"});
+add({id:"A5-03",topic:"A5",level:2,kind:"T",d:{barW:10,barH:2,stemW:4,stemH:6,align:"left"},html:"What is the area of this T-shape?"});
+add({id:"A5-04",topic:"A5",level:3,kind:"T",d:{barW:12,barH:3,stemW:5,stemH:7,align:"right"},html:"What is the area of this T-shape?"});
+add({id:"A5-05",topic:"A5",level:1,kind:"U",d:{W:7,H:5,cutX:2,cutW:3,cutH:3},html:"This U-shape can be split into 3 rectangles. What is its area?"});
+add({id:"A5-06",topic:"A5",level:2,kind:"U",d:{W:10,H:6,cutX:3,cutW:4,cutH:4},html:"What is the area of this U-shape?"});
+add({id:"A5-07",topic:"A5",level:3,kind:"U",d:{W:12,H:8,cutX:3,cutW:6,cutH:5},html:"What is the area of this U-shape?"});
+add({id:"A5-08",topic:"A5",level:2,kind:"three",d:{rects:[{x:0,y:0,w:3,h:2},{x:0,y:2,w:6,h:2},{x:0,y:4,w:9,h:2}]},html:"This staircase is made of 3 rectangles. What is its area?"});
+add({id:"A5-09",topic:"A5",level:2,kind:"three",d:{rects:[{x:2,y:0,w:2,h:7},{x:0,y:2,w:2,h:2},{x:4,y:2,w:2,h:2}]},html:"This plus-sign shape is made of 3 rectangles. What is its area?"});
+add({id:"A5-10",topic:"A5",level:3,kind:"three",d:{rects:[{x:0,y:0,w:6,h:2},{x:0,y:2,w:3,h:5},{x:3,y:4,w:4,h:3}]},html:"This shape is made of 3 rectangles. What is its area?"});
+add({id:"A5-11",topic:"A5",level:1,kind:"T",d:{barW:8,barH:2,stemW:3,stemH:3,align:"center"},html:"What is the area of this T-shape?"});
+add({id:"A5-12",topic:"A5",level:3,kind:"U",d:{W:14,H:9,cutX:4,cutW:6,cutH:6},html:"What is the area of this U-shape?"});
+
+/* ---- A6 word problems ---- */
+add({id:"A6-01",topic:"A6",level:1,kind:"rect",d:{w:8,h:5},unitKey:"ft",
+  html:"A classroom rug is 8 feet long and 5 feet wide. What is the area of the rug?"});
+add({id:"A6-02",topic:"A6",level:1,kind:"rect",d:{w:9,h:6},unitKey:"in",
+  html:"Ian hung a poster that is 9 inches long and 6 inches wide. What is the area of the poster?"});
+add({id:"A6-03",topic:"A6",level:1,kind:"L",d:{W:8,H:7,cutW:5,cutH:4,corner:"TR"},unitKey:"ft",
+  html:"Ian's garden is L-shaped. One part is 8 feet by 3 feet. The other part is 3 feet by 4 feet. The two parts make an L (they do not overlap). What is the area of the garden?"});
+add({id:"A6-04",topic:"A6",level:1,kind:"L",d:{W:8,H:7,cutW:6,cutH:5,corner:"TR"},unitKey:"ft",
+  html:"A kitchen counter is an L. One stretch is 8 feet by 2 feet, and the other stretch is 5 feet by 2 feet. They meet at a corner and do not overlap. What is the area of the counter?"});
+add({id:"A6-05",topic:"A6",level:2,kind:"missing",d:{W:12,H:10,cutW:4,cutH:3,corner:"BR"},unitKey:"ft",
+  html:"Ian's bedroom floor is 12 feet by 10 feet. A closet 4 feet by 3 feet is cut out of one corner. What is the area of the bedroom floor?"});
+add({id:"A6-06",topic:"A6",level:2,kind:"L",d:{W:12,H:10,cutW:4,cutH:6,corner:"BL"},unitKey:"ft",
+  html:"The baseball dugout floor is an L. The walkway is 12 feet by 4 feet. The bench area is 8 feet by 6 feet and is attached at one end (they do not overlap). What is the area of the dugout floor?"});
+add({id:"A6-07",topic:"A6",level:2,kind:"missing",d:{W:11,H:8,cutW:3,cutH:3,corner:"TR"},unitKey:"ft",
+  html:"A rectangular patio is 11 feet long and 8 feet wide. A 3-foot by 3-foot square planter is cut out of one corner. What is the area of the walking space?"});
+add({id:"A6-08",topic:"A6",level:3,kind:"T",d:{barW:10,barH:3,stemW:4,stemH:6,align:"center"},unitKey:"ft",
+  html:"The playground has a T-shaped sandbox. The top is 10 feet by 3 feet, and the stem is 4 feet by 6 feet. What is the area of the sandbox?"});
+add({id:"A6-09",topic:"A6",level:3,kind:"U",d:{W:14,H:10,cutX:3,cutW:8,cutH:6},unitKey:"ft",
+  html:"A pool deck is a U-shape. The whole rectangle around it would be 14 feet by 10 feet, but the pool cuts an 8-foot by 6-foot rectangle out of one side. What is the area of the deck?"});
+add({id:"A6-10",topic:"A6",level:3,kind:"L",d:{W:20,H:13,cutW:14,cutH:5,corner:"TR"},unitKey:"ft",
+  html:"A school hallway is 20 feet by 8 feet, plus a 6-foot by 5-foot alcove on the side (together they make an L and do not overlap). What is the floor area?"});
+add({id:"A6-11",topic:"A6",level:2,kind:"L",d:{W:9,H:6,cutW:5,cutH:3,corner:"TL"},unitKey:"cm",
+  html:"A picture frame back is L-shaped. It is 9 centimeters wide and 6 centimeters tall, with a 5-by-3-centimeter rectangle missing from one corner. What is its area?"});
+add({id:"A6-12",topic:"A6",level:3,kind:"three",d:{rects:[{x:0,y:0,w:8,h:3},{x:0,y:3,w:3,h:4},{x:5,y:3,w:3,h:4}]},unitKey:"ft",
+  html:"A new U-shaped flower bed has a 8-foot by 3-foot back, and two side beds that are each 3 feet by 4 feet. What is the area of the flower bed?"});
+
+/* Verify A6-03, A6-04, A6-06, A6-10 dimensions against the story in fromBank via expr comments:
+   A6-03: 8x3 + 3x4 = 24+12=36. Shape W=8,H=7,cutW=5,cutH=4,TR: 8*7-5*4=56-20=36.
+          split TR: (W-cutW)xH = 3x7=21 plus cutW x (H-cutH)=5x3=15? 21+15=36.
+          Story says 8x3 and 3x4. The 8x3 is the bottom bar (H-cutH=3, W=8). The other is 3x4: stem width W-cutW=3, and the upper part height is cutH=4. Yes 3x4. Good.
+   A6-04: 8x2 + 5x2 = 16+10=26. W=8,H=7,cutW=6,cutH=5,TR: 8*7-30=56-30=26.
+          split: (W-cw)xH=2x7=14 plus 6x2=12 → 26. Story: 8x2 bottom (H-ch=2,W=8) and 2x5 stem upper? stem width=2, remaining height above foot is 5. Yes 2x5. Good.
+   A6-06: 12x4 + 8x6 = 48+48=96. W=12,H=10,cutW=4,cutH=6,BL: 12*10-24=96.
+          BL split: W x (H-ch)=12x4=48 plus (W-cw)x ch = 8x6=48. Bottom is 12x4 walkway, bench is 8x6 on the right bottom? BL cut is at bottom-left, so missing is left bottom 4x6, remaining bottom is right 8x6, and top is 12x4. If walkway is the top 12x4 and bench is bottom-right 8x6, yes. Good.
+   A6-10: 20x8 + 6x5 = 160+30=190. W=20,H=13,cutW=14,cutH=5,TR: 20*13-70=260-70=190.
+          split TR: (W-cw)xH=6x13=78 plus 14x8=112 → 190. Bottom bar H-ch=8, W=20 → 20x8 hallway. Upper leftover stem W-cw=6, height cutH=5 → 6x5 alcove. Good.
+   A6-12: 8x3 + 3x4 + 3x4 = 24+12+12=48. rects don't overlap: back 8x3 at top, left 3x4 under left, right 3x4 under right (x=5). Gap in middle x=3..5. Yes U. Good.
+*/
+
+function lSplits(d){
+  var rs=splitRectsL(d);
+  return {a:rs[0], b:rs[1], add1:rs[0].w*rs[0].h, add2:rs[1].w*rs[1].h, big:d.W*d.H, hole:d.cutW*d.cutH};
+}
+
+function stepsFor(item, area, U){
+  var kind=item.kind, d=item.d, sq=U.sq;
+  if(kind==="grid"){
+    return "Count every shaded square. Each one is 1 square unit. There are <b>"+area+"</b> shaded squares, so the area is <b>"+area+" square units</b>.";
+  }
+  if(kind==="rect"){
+    return "Area of a rectangle = length \u00d7 width. "+times(d.w,d.h)+". The area is <b>"+area+" "+U.unit+"</b>.";
+  }
+  if(kind==="L"){
+    var s=lSplits(d);
+    return "Split the L into 2 rectangles.<br>Rectangle 1: "+times(s.a.w,s.a.h)+".<br>Rectangle 2: "+times(s.b.w,s.b.h)+".<br>Add them: "+plus(s.add1,s.add2)+". The area is <b>"+area+" "+U.unit+"</b>.";
+  }
+  if(kind==="missing"){
+    var s2=lSplits(d);
+    return "Think of the full rectangle, then subtract the missing corner.<br>Big rectangle: "+times(d.W,d.H)+".<br>Missing piece: "+times(d.cutW,d.cutH)+".<br>Subtract: "+minus(s2.big,s2.hole)+". The area is <b>"+area+" "+U.unit+"</b>.";
+  }
+  if(kind==="T"){
+    var t=splitRectsT(d);
+    return "Split the T into 2 rectangles (the top bar and the stem).<br>Top bar: "+times(t[0].w,t[0].h)+".<br>Stem: "+times(t[1].w,t[1].h)+".<br>Add them: "+plus(t[0].w*t[0].h,t[1].w*t[1].h)+". The area is <b>"+area+" "+U.unit+"</b>.";
+  }
+  if(kind==="U"){
+    var u=splitRectsU(d);
+    var a1=u[0].w*u[0].h, a2=u[1].w*u[1].h, a3=u[2].w*u[2].h;
+    return "Split the U into 3 rectangles (left arm, right arm, and the bottom).<br>Left: "+times(u[0].w,u[0].h)+". Right: "+times(u[1].w,u[1].h)+". Bottom: "+times(u[2].w,u[2].h)+".<br>Add them: "+plus(a1,a2,a3)+".<br>Or subtract the missing middle: "+times(d.W,d.H)+" "+MINUS+" "+times(d.cutW,d.cutH).split(" = ")[0]+" \u2192 "+minus(d.W*d.H,d.cutW*d.cutH)+". The area is <b>"+area+" "+U.unit+"</b>.";
+  }
+  if(kind==="three"){
+    var rs=d.rects, parts=[];
+    for(var i=0;i<rs.length;i++) parts.push("Rectangle "+(i+1)+": "+times(rs[i].w,rs[i].h));
+    var areas=rs.map(function(r){return r.w*r.h;});
+    var addLine=areas.join(" + ")+" = "+area;
+    return "Split the shape into "+rs.length+" rectangles.<br>"+parts.join("<br>")+".<br>Add them: "+addLine+". The area is <b>"+area+" "+U.unit+"</b>.";
+  }
+  return "The area is <b>"+area+" "+U.unit+"</b>.";
+}
+
+function tipFor(kind){
+  if(kind==="grid") return "Count every shaded square. Each one is 1 square unit.";
+  if(kind==="rect") return "Area of a rectangle = length \u00d7 width.";
+  if(kind==="L") return "Split the L into 2 rectangles. Find the area of each one, then add.";
+  if(kind==="missing") return "Find the big rectangle's area, then subtract the missing piece.";
+  if(kind==="T") return "Split the T into 2 rectangles (the top bar and the stem). Add the two areas.";
+  if(kind==="U") return "You can split the U into 3 rectangles and add, or subtract the missing middle from the big rectangle.";
+  if(kind==="three") return "Split the shape into rectangles. Find each area, then add them all up.";
+  return "Split the shape into rectangles, then add or subtract.";
+}
+
+function exprFor(kind,d){
+  if(kind==="grid") return String(gridArea(d.cells));
+  if(kind==="rect") return d.w+"*"+d.h;
+  if(kind==="L"||kind==="missing") return d.W+"*"+d.H+" - "+d.cutW+"*"+d.cutH;
+  if(kind==="T") return d.barW+"*"+d.barH+" + "+d.stemW+"*"+d.stemH;
+  if(kind==="U") return d.W+"*"+d.H+" - "+d.cutW+"*"+d.cutH;
+  if(kind==="three") return d.rects.map(function(r){return r.w+"*"+r.h;}).join(" + ");
+  return "0";
+}
+
+function ariaFor(item,area,U){
+  if(item.kind==="grid") return "A grid shape with "+area+" shaded square units";
+  if(item.kind==="rect") return "A rectangle "+item.d.w+" by "+item.d.h+" "+U.word;
+  return "A "+item.kind+"-shape with area "+area+" "+U.sq;
+}
+
+function distractorsFor(item,area){
+  var d=item.d, kind=item.kind, out=[], push=function(n){ if(n>0&&n!==area) out.push(Q(n)); };
+  if(kind==="grid"){
+    push(area+1); push(area-1); push(area+2);
+    var cells=d.cells, rows=cells.length, cols=0;
+    for(var i=0;i<rows;i++) if(cells[i].length>cols) cols=cells[i].length;
+    push(rows*cols); // bounding box
+    push(2*(rows+cols)); // kinda perimeter
+  } else if(kind==="rect"){
+    push(2*(d.w+d.h)); // perimeter
+    push(d.w+d.h);
+    push(d.w*d.h+d.w); push(d.w*(d.h-1)); push(d.w*d.h*2);
+  } else if(kind==="L"||kind==="missing"){
+    var s=lSplits(d);
+    push(s.big); // forgot to subtract
+    push(s.hole);
+    push(s.add1); push(s.add2); // only one rectangle
+    push(s.big+s.hole);
+    push(2*(d.W+d.H)); // perimeter-ish
+    push(s.add1+s.add2+s.hole);
+  } else if(kind==="T"){
+    var t=splitRectsT(d);
+    push(t[0].w*t[0].h); push(t[1].w*t[1].h);
+    push(d.barW*d.barH + d.stemW*d.stemH + d.stemW*d.barH); // double-counted join
+    push(d.barW*(d.barH+d.stemH)); // treated as one big rect
+    push(2*(d.barW+d.barH+d.stemH));
+  } else if(kind==="U"){
+    push(d.W*d.H); push(d.cutW*d.cutH);
+    var u=splitRectsU(d);
+    push(u[0].w*u[0].h + u[1].w*u[1].h); // forgot the bottom
+    push(d.W*d.H + d.cutW*d.cutH);
+    push(2*(d.W+d.H));
+  } else if(kind==="three"){
+    var rs=d.rects, tot=0;
+    for(i=0;i<rs.length;i++){ var a=rs[i].w*rs[i].h; tot+=a; push(a); }
+    push(tot-rs[0].w*rs[0].h);
+    push(2*(rs[0].w+rs[0].h));
+  }
+  return out;
+}
+
+function fromBank(item){
+  var U=unitPair(item.unitKey||"");
+  var area=areaFromDims(item.kind,item.d);
+  var shape={kind:item.kind,d:item.d,unitShort:U.short,area:area,aria:ariaFor(item,area,U)};
+  var html=item.html||("What is the area of this shape?");
+  var timeMul=1;
+  if(item.kind==="grid"){ var n=area; timeMul=n>=16?1.4:n>=10?1.2:1.1; }
+  else if(item.kind==="rect") timeMul=item.topic==="A6"?1.4:1;
+  else if(item.kind==="L") timeMul=1.25;
+  else if(item.kind==="missing") timeMul=1.25;
+  else if(item.kind==="T") timeMul=1.3;
+  else if(item.kind==="U"||item.kind==="three") timeMul=1.45;
+  if(item.topic==="A6") timeMul=Math.max(timeMul,1.5);
+  var p= {
+    topic:item.topic, level:item.level, html:html, ans:Q(area), style:"dec", unit:U.unit,
+    tip:item.tip||tipFor(item.kind), steps:item.steps||stepsFor(item,area,U),
+    expr:exprFor(item.kind,item.d), timeMul:timeMul, word:true, noNeg:true,
+    svg:renderShape(shape,{split:false}), svgHint:renderShape(shape,{split:true}),
+    caption: item.kind==="grid"?"":(U.short?"":""),
+    kind:item.kind, dims:item.d, area:area, bankId:item.id,
+    shape:shape
+  };
+  return finish(p, distractorsFor(item,area));
+}
+
+/* recent-id memory so a game does not keep drawing the same card */
+var recent=[];
+function remember(id){ recent.push(id); if(recent.length>14) recent.shift(); }
+
+function poolFor(topic,level){
+  var exact=[], near=[];
+  for(var i=0;i<BANK.length;i++){
+    var it=BANK[i]; if(it.topic!==topic) continue;
+    if(it.level===level) exact.push(it); else if(Math.abs(it.level-level)===1) near.push(it);
+  }
+  var raw=exact.length?exact:exact.concat(near);
+  var fresh=raw.filter(function(it){return recent.indexOf(it.id)<0;});
+  return fresh.length?fresh:raw;
+}
+
+/* random generators keep replay fresh; same formulas as the bank */
+function randLdims(L){
+  var max=L===1?8:L===2?12:18, min=L===1?4:5;
+  var W=ri(min,max), H=ri(min,max);
+  var cutW=ri(1,W-1), cutH=ri(1,H-1);
+  // keep both remaining rectangles reasonably chunky
+  if((W-cutW)<1||(H-cutH)<1) return randLdims(L);
+  var area=W*H-cutW*cutH;
+  if(area<6||area>220) return randLdims(L);
+  return {W:W,H:H,cutW:cutW,cutH:cutH,corner:pick(["TR","TL","BR","BL"])};
+}
+function randTdims(L){
+  var max=L===1?8:L===2?12:16;
+  var barW=ri(5,max), barH=ri(1,Math.max(1,Math.min(4,L+1)));
+  var stemW=ri(1,barW-1), stemH=ri(2,Math.max(3,max-2));
+  if(barW*barH+stemW*stemH<8) stemH++;
+  return {barW:barW,barH:barH,stemW:stemW,stemH:stemH,align:pick(["center","center","left","right"])};
+}
+function randUdims(L){
+  var max=L===1?8:L===2?12:16;
+  var W=ri(6,max), H=ri(4,max);
+  var cutW=ri(2,W-2), cutH=ri(1,H-1);
+  var cutX=ri(1,W-cutW-1);
+  if(cutX<1||W-(cutX+cutW)<1) return randUdims(L);
+  return {W:W,H:H,cutX:cutX,cutW:cutW,cutH:cutH};
+}
+function randRect(L){
+  var max=L===1?8:L===2?12:15;
+  return {w:ri(2,max),h:ri(2,max)};
+}
+function randGrid(L){
+  // build a random L, T, or rectangle on a small grid
+  var kind=pick(["rect","L","T"]);
+  var cells, r,c,R,C;
+  if(kind==="rect"){
+    R=ri(2,L===3?6:5); C=ri(2,L===3?7:6);
+    cells=[]; for(r=0;r<R;r++){ var row=""; for(c=0;c<C;c++) row+="#"; cells.push(row); }
+  } else if(kind==="L"){
+    R=ri(3,L===3?7:6); C=ri(3,L===3?8:6);
+    var armR=ri(1,R-1), armC=ri(1,C-1);
+    var corner=pick(["TR","TL","BR","BL"]);
+    cells=[];
+    for(r=0;r<R;r++){ row=""; for(c=0;c<C;c++){
+      var on=true;
+      if(corner==="TR"&&r<armR&&c>=armC) on=false;
+      if(corner==="TL"&&r<armR&&c<C-armC) on=false;
+      if(corner==="BR"&&r>=R-armR&&c>=armC) on=false;
+      if(corner==="BL"&&r>=R-armR&&c<C-armC) on=false;
+      row+=on?"#":".";
+    } cells.push(row); }
+  } else {
+    C=ri(5,L===3?9:7); if(C%2===0)C++;
+    var bar=ri(1,2), stem=ri(2,L===3?5:4), mid=Math.floor(C/2);
+    cells=[];
+    for(r=0;r<bar;r++){ row=""; for(c=0;c<C;c++) row+="#"; cells.push(row); }
+    for(r=0;r<stem;r++){ row=""; for(c=0;c<C;c++) row+=(c===mid?"#":"."); cells.push(row); }
+  }
+  if(gridArea(cells)<4) return randGrid(L);
+  return {cells:cells};
+}
+
+function makeRandom(topic,level){
+  var item, uk="";
+  if(topic==="A1") item={id:"rnd-A1",topic:"A1",level:level,kind:"grid",d:randGrid(level),html:"Each square is 1 square unit. What is the area of the shaded shape?"};
+  else if(topic==="A2"){
+    var rd=randRect(level);
+    if(level>=2&&chance(0.3)) uk=pick(["ft","cm",""]);
+    item={id:"rnd-A2",topic:"A2",level:level,kind:"rect",d:rd,unitKey:uk,html:"What is the area of this rectangle?"};
+  } else if(topic==="A3"){
+    item={id:"rnd-A3",topic:"A3",level:level,kind:"L",d:randLdims(level),html:"This L-shape can be split into 2 rectangles. What is its area?"};
+  } else if(topic==="A4"){
+    item={id:"rnd-A4",topic:"A4",level:level,kind:"missing",d:randLdims(level),html:"This rectangle is missing a corner. What is the area of the shape that is left?"};
+  } else if(topic==="A5"){
+    if(chance(0.5)) item={id:"rnd-A5",topic:"A5",level:level,kind:"T",d:randTdims(level),html:"What is the area of this T-shape?"};
+    else item={id:"rnd-A5",topic:"A5",level:level,kind:"U",d:randUdims(level),html:"What is the area of this U-shape?"};
+  } else {
+    // A6: pick a bank story instead of inventing new wording
+    return null;
+  }
+  item.id=item.id+"-"+ri(1000,9999);
+  return item;
+}
+
+var G={};
+function genTopic(topic){
+  return function(L){
+    var item=null;
+    // mostly curated cards; sometimes a fresh random one (except stories)
+    if(topic!=="A6" && chance(0.28)) item=makeRandom(topic,L);
+    if(!item){ var pool=poolFor(topic,L); item=pick(pool); }
+    remember(item.id);
+    return fromBank(item);
+  };
+}
+G["A1"]=genTopic("A1");
+G["A2"]=genTopic("A2");
+G["A3"]=genTopic("A3");
+G["A4"]=genTopic("A4");
+G["A5"]=genTopic("A5");
+G["A6"]=genTopic("A6");
+
+var TOPICS=[
+  {id:"A1",name:"Square Counter",desc:"Count unit squares on a grid",group:"Warm-up",color:"#0ea5e9"},
+  {id:"A2",name:"Rectangle Rally",desc:"Area = length \u00d7 width",group:"Warm-up",color:"#8b5cf6"},
+  {id:"A3",name:"L-Shape Split",desc:"Split into 2 rectangles and add",group:"Split it up",color:"#f97316"},
+  {id:"A4",name:"Missing Piece",desc:"Subtract the missing corner",group:"Split it up",color:"#ef4444"},
+  {id:"A5",name:"Tricky Shapes",desc:"T-shapes, U-shapes, and 3 rectangles",group:"Split it up",color:"#10b981"},
+  {id:"A6",name:"Story Problems",desc:"Gardens, rooms, the dugout, and more",group:"Stories",color:"#ec4899"}
+];
+
+function generate(topicId,level){ return G[topicId](Math.max(1,Math.min(3,level))); }
+
+return {Q:Q,add:add,sub:sub,mul:mul,div:div,neg:neg,eqQ:eqQ,dec:dec,frac:frac,show:show,parseAnswer:parseAnswer,checkAnswer:checkAnswer,
+  generate:generate,TOPICS:TOPICS,fmtVal:fmtVal,MINUS:MINUS,ri:ri,pick:pick,chance:chance,shuffle:shuffle,decPlaces:decPlaces,
+  BANK:BANK,fromBank:fromBank,areaFromDims:areaFromDims,exprFor:exprFor,renderShape:renderShape,makeRandom:makeRandom,
+  splitRectsFor:splitRectsFor,polyFor:polyFor,lArea:lArea,tArea:tArea,uArea:uArea,gridArea:gridArea,rectsArea:rectsArea};
+})();
+if(typeof module!=="undefined") module.exports=MB;
+
+</script>
+<script>
+(function(){
+"use strict";
+var T=MB.TOPICS, $=function(id){return document.getElementById(id);};
+var SVGNS="http://www.w3.org/2000/svg";
+function el(tag,attrs,parent){var e=document.createElementNS(SVGNS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function topicById(id){for(var i=0;i<T.length;i++)if(T[i].id===id)return T[i];}
+function strip(h){return String(h).replace(/<span class="fr"><span>(\d+)<\/span><span>(\d+)<\/span><\/span>/g," $1/$2").replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();}
+
+/* ---------------- settings ---------------- */
+var S={topics:T.map(function(t){return t.id;}),diff:2,mode:"mc",innings:3,sound:true};
+try{var saved=JSON.parse(localStorage.getItem("ianAreaSlugger.settings")||"null");if(saved){for(var k in saved)S[k]=saved[k];}}catch(e){}
+function saveSettings(){try{localStorage.setItem("ianAreaSlugger.settings",JSON.stringify(S));}catch(e){}}
+function buildTitle(){
+  var mods=$("mods"); mods.innerHTML="";
+  var groups=[]; T.forEach(function(t){ if(groups.indexOf(t.group)<0) groups.push(t.group); });
+  groups.forEach(function(m){ var d=document.createElement("div"); d.className="mod"; d.innerHTML="<h4>"+m+"</h4>";
+    T.filter(function(t){return t.group===m;}).forEach(function(t){
+      var b=document.createElement("div"); b.className="tp"+(S.topics.indexOf(t.id)>=0?" on":""); b.style.setProperty("--c",t.color); b.dataset.id=t.id;
+      b.innerHTML='<span class="dot">✓</span><span><b>'+t.id+' '+t.name+'</b><small>'+t.desc+'</small></span>';
+      b.onclick=function(){ var i=S.topics.indexOf(t.id); if(i>=0)S.topics.splice(i,1); else S.topics.push(t.id); b.classList.toggle("on"); saveSettings(); };
+      d.appendChild(b); }); mods.appendChild(d); });
+  function seg(id,key,conv){ var w=$(id); Array.prototype.forEach.call(w.children,function(b){ b.classList.toggle("on",String(S[key])===String(conv(b.dataset.v)));
+    b.onclick=function(){ S[key]=conv(b.dataset.v); Array.prototype.forEach.call(w.children,function(x){x.classList.toggle("on",x===b);}); saveSettings(); }; }); }
+  seg("diff","diff",Number); seg("mode","mode",String); seg("inns","innings",Number); seg("snd","sound",function(v){return v==="1";});
+}
+$("allBtn").onclick=function(){ S.topics=S.topics.length===T.length?[]:T.map(function(t){return t.id;}); saveSettings(); buildTitle(); };
+
+/* ---------------- sound (WebAudio, no files) ---------------- */
+var AC=null;
+function ac(){ if(!AC){ try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){AC=null;} } if(AC&&AC.state==="suspended")AC.resume(); return AC; }
+function tone(f,dur,type,vol,delay,slide){ if(!S.sound)return; var a=ac(); if(!a)return; var t=a.currentTime+(delay||0);
+  var o=a.createOscillator(), g=a.createGain(); o.type=type||"square"; o.frequency.setValueAtTime(f,t); if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+dur);
+  g.gain.setValueAtTime(vol||0.08,t); g.gain.exponentialRampToValueAtTime(0.0001,t+dur); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+dur+0.02); }
+function noise(dur,vol,hp,delay){ if(!S.sound)return; var a=ac(); if(!a)return; var t=a.currentTime+(delay||0); var len=Math.floor(a.sampleRate*dur), buf=a.createBuffer(1,len,a.sampleRate), d=buf.getChannelData(0);
+  for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2); var s=a.createBufferSource(); s.buffer=buf; var f=a.createBiquadFilter(); f.type="highpass"; f.frequency.value=hp||800;
+  var g=a.createGain(); g.gain.value=vol||0.3; s.connect(f); f.connect(g); g.connect(a.destination); s.start(t); }
+var SFX={
+  crack:function(){noise(0.12,0.5,1500);tone(900,0.08,"triangle",0.1);},
+  cheer:function(){noise(1.2,0.12,600,0.1);[523,659,784,1047].forEach(function(f,i){tone(f,0.18,"square",0.05,0.1+i*0.11);});},
+  strike:function(){tone(220,0.25,"sawtooth",0.06,0,110);},
+  wrong:function(){tone(330,0.18,"square",0.06,0,200);tone(200,0.3,"square",0.06,0.18,120);},
+  glove:function(){noise(0.06,0.4,400);tone(180,0.08,"sine",0.15);},
+  ball:function(){tone(440,0.12,"sine",0.06);},
+  click:function(){tone(700,0.04,"square",0.03);},
+  organ:function(){[392,523,659,784].forEach(function(f,i){tone(f,0.2,"triangle",0.06,i*0.15);});}
+};
+
+/* ---------------- field drawing ---------------- */
+var F={home:[200,282],b1:[272,212],b2:[200,142],b3:[128,212],mound:[200,214]};
+var POS={P:[200,206],C:[200,302],"1B":[284,192],"2B":[246,150],SS:[154,150],"3B":[116,192],LF:[86,92],CF:[200,58],RF:[314,92]};
+var POSNAME={P:"pitcher","1B":"first baseman","2B":"second baseman",SS:"shortstop","3B":"third baseman",LF:"left fielder",CF:"center fielder",RF:"right fielder",C:"catcher"};
+var svg=$("field"), layer={};
+function drawField(){
+  svg.innerHTML="";
+  var defs=el("defs",{},svg); var pat=el("pattern",{id:"stripes",width:"40",height:"40",patternUnits:"userSpaceOnUse"},defs);
+  el("rect",{width:40,height:40,fill:"#16a34a"},pat); el("rect",{width:20,height:40,fill:"#15803d"},pat);
+  el("rect",{x:0,y:0,width:400,height:326,fill:"url(#stripes)"},svg);
+  // crowd + wall
+  el("path",{d:"M0,0 H400 V40 Q200,-20 0,40 Z",fill:"#1e293b"},svg);
+  for(var i=0;i<46;i++){ var x=8+i*8.6, y=10+Math.abs(200-x)*0.08+Math.random()*6; el("circle",{cx:x,cy:y,r:3.2,fill:["#f87171","#fbbf24","#60a5fa","#f472b6","#a3e635","#fff"][i%6],opacity:.85},svg); }
+  el("path",{d:"M0,44 Q200,-16 400,44",fill:"none",stroke:"#facc15",strokeWidth:5,"stroke-width":5},svg);
+  // foul lines
+  el("line",{x1:200,y1:282,x2:0,y2:82,stroke:"#fff","stroke-width":2},svg); el("line",{x1:200,y1:282,x2:400,y2:82,stroke:"#fff","stroke-width":2},svg);
+  // infield dirt
+  el("path",{d:"M200,300 L292,212 Q200,90 108,212 Z",fill:"#d97706",opacity:.9},svg);
+  el("polygon",{points:"200,270 260,212 200,154 140,212",fill:"#22c55e"},svg);
+  el("circle",{cx:200,cy:214,r:13,fill:"#d97706"},svg); el("rect",{x:194,y:212,width:12,height:3,fill:"#fff"},svg);
+  el("circle",{cx:200,cy:284,r:18,fill:"#d97706"},svg);
+  el("polygon",{points:"194,280 206,280 206,285 200,290 194,285",fill:"#fff"},svg);
+  layer.bases={}; ["b1","b2","b3"].forEach(function(b){ layer.bases[b]=el("rect",{x:F[b][0]-7,y:F[b][1]-7,width:14,height:14,fill:"#fff",stroke:"#78350f","stroke-width":1.5,transform:"rotate(45 "+F[b][0]+" "+F[b][1]+")"},svg); });
+  layer.fielders=el("g",{},svg); layer.runners=el("g",{},svg); layer.batter=el("g",{},svg);
+  layer.target=el("circle",{cx:0,cy:0,r:18,fill:"none",stroke:"#fde047","stroke-width":4,"stroke-dasharray":"6 5",opacity:0},svg);
+  layer.shadow=el("ellipse",{cx:0,cy:0,rx:5,ry:2.5,fill:"rgba(0,0,0,.35)",opacity:0},svg);
+  layer.ball=el("circle",{cx:200,cy:206,r:5,fill:"#fff",stroke:"#dc2626","stroke-width":1.2,opacity:0},svg);
+}
+function person(g,x,y,team,label){
+  var c=team==="home"?"#2563eb":"#dc2626", gg=el("g",{transform:"translate("+x+","+y+")"},g);
+  el("ellipse",{cx:0,cy:9,rx:8,ry:3,fill:"rgba(0,0,0,.25)"},gg);
+  el("rect",{x:-6,y:-4,width:12,height:13,rx:4,fill:c,stroke:"#fff","stroke-width":1.2},gg);
+  if(team==="home"){ el("circle",{cx:0,cy:-9,r:5.5,fill:"#fcd9b6"},gg); el("path",{d:"M-6,-10 Q0,-18 6,-10 L9,-10 L9,-8 L-6,-8 Z",fill:c},gg); }
+  else { el("rect",{x:-5.5,y:-15,width:11,height:10,rx:2,fill:"#cbd5e1",stroke:"#475569","stroke-width":1},gg);
+    el("circle",{cx:-2.2,cy:-10,r:1.4,fill:"#ef4444"},gg); el("circle",{cx:2.2,cy:-10,r:1.4,fill:"#ef4444"},gg);
+    el("line",{x1:0,y1:-15,x2:0,y2:-19,stroke:"#475569","stroke-width":1},gg); el("circle",{cx:0,cy:-19.5,r:1.6,fill:"#fbbf24"},gg); }
+  if(label){ var t=el("text",{x:0,y:24,"text-anchor":"middle","font-size":9,"font-weight":800,fill:"#fff",stroke:"rgba(0,0,0,.6)","stroke-width":2.5,"paint-order":"stroke"},gg); t.textContent=label; }
+  return gg; }
+function drawPlayers(){
+  layer.fielders.innerHTML=""; layer.runners.innerHTML=""; layer.batter.innerHTML="";
+  var fieldTeam=G.half==="top"?"home":"away", batTeam=G.half==="top"?"away":"home";
+  for(var p in POS){ person(layer.fielders,POS[p][0],POS[p][1],fieldTeam,p); }
+  ["b1","b2","b3"].forEach(function(b,i){ var on=G.bases[i]; layer.bases[b].setAttribute("fill",on?"#fde047":"#fff");
+    if(on) person(layer.runners,F[b][0]+(i===0?10:i===2?-10:0),F[b][1]-(i===1?10:2),batTeam); });
+  var bt=person(layer.batter,180,278,batTeam); // batter + bat
+  el("line",{x1:6,y1:-2,x2:20,y2:-16,stroke:"#92400e","stroke-width":3.5,"stroke-linecap":"round",id:"bat"},bt);
+}
+function setBall(x,y,show,shadowY){ layer.ball.setAttribute("cx",x); layer.ball.setAttribute("cy",y); layer.ball.setAttribute("opacity",show?1:0);
+  layer.shadow.setAttribute("cx",x); layer.shadow.setAttribute("cy",shadowY===undefined?y+4:shadowY); layer.shadow.setAttribute("opacity",show?1:0); }
+function animate(ms,step,done){ var t0=performance.now(); function f(now){ var t=Math.min(1,(now-t0)/ms); step(t); if(t<1)requestAnimationFrame(f); else if(done)done(); } requestAnimationFrame(f); }
+function flyBall(from,to,height,ms,done){ animate(ms,function(t){ var x=from[0]+(to[0]-from[0])*t, y=from[1]+(to[1]-from[1])*t; setBall(x,y-Math.sin(Math.PI*t)*height,true,y+4); },done); }
+function swing(){ var b=document.getElementById("bat"); if(!b)return; animate(220,function(t){ var a=-120*t; b.setAttribute("transform","rotate("+a+" 6 -2)"); }); }
+function popText(txt,color){ var p=$("pop"); p.textContent=txt; p.style.color=color||"#fff"; p.classList.remove("show"); void p.offsetWidth; p.classList.add("show"); }
+
+/* ---------------- game state ---------------- */
+var G=null, timerRAF=0;
+function newGame(){
+  G={inning:1,half:"top",home:0,away:0,outs:0,balls:0,strikes:0,bases:[0,0,0],halfRuns:0,line:{home:[],away:[]},
+     stats:{},log:[],hits:{single:0,double:0,triple:0,hr:0},ks:0,walks:0,outsMade:0,errors:0,over:false,started:new Date().toISOString()};
+  T.forEach(function(t){G.stats[t.id]={tries:0,right:0,time:0};});
+}
+function updateBoard(){
+  $("sH").textContent=G.home; $("sA").textContent=G.away;
+  $("innTxt").textContent=(G.half==="top"?"▲ ":"▼ ")+G.inning; $("innSub").textContent=G.half==="top"?"top · you pitch":"bottom · you bat";
+  [["lb",G.balls],["ls",G.strikes],["lo",G.outs]].forEach(function(a){ Array.prototype.forEach.call($(a[0]).children,function(c,i){c.classList.toggle("on",i<a[1]);}); });
+  $("role").textContent=G.half==="top"?"🛡️ YOU'RE PITCHING & FIELDING":"🏏 YOU'RE BATTING";
+}
+function pickTopic(){ return S.topics[Math.floor(Math.random()*S.topics.length)]; }
+var BASE_TIME={1:70,2:50,3:35};
+function limitFor(p,mult){ return BASE_TIME[S.diff]*p.timeMul*(S.mode==="type"?1.25:1)*(mult||1); }
+
+/* ---------------- the question card ---------------- */
+var cur=null; // {p, start, limit, onDone, answered, entry}
+function nlSVG(nl){
+  var w=420, lo=nl.lo, hi=nl.hi, pad=14, span=hi-lo, X=function(v){return pad+(v-lo)/span*(w-2*pad);};
+  var s='<svg class="nl" viewBox="0 0 '+w+' 46"><line x1="'+pad+'" y1="16" x2="'+(w-pad)+'" y2="16" stroke="#0f172a" stroke-width="2"/>';
+  var minor=typeof nl.minor==="object"?nl.minor.n/nl.minor.d:nl.minor;
+  for(var v=lo;v<=hi+1e-9;v+=minor){ var r=Math.round(v*1000)/1000, isInt=Math.abs(r-Math.round(r))<1e-9, lab=isInt&&Math.round(r)%nl.label===0;
+    s+='<line x1="'+X(r)+'" y1="'+(isInt?9:12)+'" x2="'+X(r)+'" y2="'+(isInt?23:20)+'" stroke="#0f172a" stroke-width="'+(isInt?1.6:1)+'"/>';
+    if(lab) s+='<text x="'+X(r)+'" y="38" font-size="12" text-anchor="middle" font-weight="700">'+(r<0?MB.MINUS+(-r):r)+'</text>'; }
+  if(nl.start!==undefined){ var sv=typeof nl.start==="object"?nl.start.n/nl.start.d:nl.start; s+='<circle cx="'+X(sv)+'" cy="16" r="6" fill="#2563eb"/><text x="'+X(sv)+'" y="6" font-size="9" text-anchor="middle" fill="#2563eb" font-weight="800">START</text>'; }
+  return s+'</svg>'; }
+function ask(opts){ // opts: p, mission, zones(bool), limit, onTick(frac), onDone(result)
+  var p=opts.p, t=topicById(p.topic), c=$("card");
+  var h='<span class="chip" style="--c:'+t.color+'">'+t.id+' · '+t.name+'</span>';
+  h+='<div class="mission">'+opts.mission+'</div>';
+  h+='<div class="q'+(p.word?' word':'')+'">'+p.html+(p.word?'':' = ?')+'</div>';
+  if(p.svg) h+=p.svg;
+  if(p.caption) h+='<div class="shapecap">'+p.caption+'</div>';
+  if(p.nl) h+=nlSVG(p.nl);
+  h+='<div class="timer"><div class="fill" id="tfill"></div></div>';
+  if(opts.zones) h+='<div class="zones"><span>⚡ HOME RUN</span><span>TRIPLE</span><span>DOUBLE</span><span>SINGLE</span><span>⏰</span></div>';
+  else h+='<div class="zones"><span>'+(opts.zoneL||"⚡ fast")+'</span><span>'+(opts.zoneR||"⏰ time's up")+'</span></div>';
+  if(S.mode==="mc"){ h+='<div class="choices">'+p.choiceHtml.map(function(x,i){return '<button data-i="'+i+'">'+x+'</button>';}).join("")+'</div>'; }
+  else { h+='<div class="entry" id="entry"></div><div class="pad">'+["7","8","9","−","⌫","4","5","6",".","/","1","2","3","0","␣"].map(function(k){
+      return '<button data-k="'+k+'"'+(k==="⌫"?' class="del"':'')+'>'+(k==="␣"?"space":k)+'</button>';}).join("")+
+      (p.ans.rem?'<button data-k="R">R</button>':'<button data-k="C">clear</button>')+'<button data-k="GO" class="go" style="grid-column:span 3">'+opts.go+' ✔</button></div>'; }
+  c.innerHTML=h;
+  cur={p:p,start:performance.now(),limit:opts.limit*1000,onDone:opts.onDone,onTick:opts.onTick,answered:false,entry:""};
+  if(S.mode==="mc"){ Array.prototype.forEach.call(c.querySelectorAll(".choices button"),function(b){ b.onclick=function(){ submit(+b.dataset.i,b); }; }); }
+  else { renderEntry(); Array.prototype.forEach.call(c.querySelectorAll(".pad button"),function(b){ b.onclick=function(){ key(b.dataset.k); }; }); }
+  cancelAnimationFrame(timerRAF);
+  (function tick(){ if(!cur||cur.answered)return; var fr=Math.min(1,(performance.now()-cur.start)/cur.limit); var f=$("tfill"); if(f)f.style.transform="scaleX("+(1-fr)+")";
+    if(cur.onTick)cur.onTick(fr); if(fr>=1){ finishQ(false,"(time ran out)",true); return; } timerRAF=requestAnimationFrame(tick); })();
+}
+function renderEntry(){ var e=$("entry"); if(!e)return; e.innerHTML=cur.entry?'<span>'+cur.entry.replace(/-/g,MB.MINUS)+'</span><span class="cur"></span>':'<span class="cur"></span><span class="ph">type your answer'+(cur.p.unit?' (in '+cur.p.unit+')':'')+'</span>'; }
+function key(k){ if(!cur||cur.answered)return; SFX.click();
+  if(k==="GO"){ if(!cur.entry.trim()){ $("entry").classList.add("shake"); setTimeout(function(){var e=$("entry");if(e)e.classList.remove("shake");},400); return; } submit(null); return; }
+  if(k==="⌫") cur.entry=cur.entry.slice(0,-1); else if(k==="C") cur.entry=""; else if(k==="C2") return;
+  else if(k==="␣") cur.entry+=" "; else if(k==="−") cur.entry+="-"; else if(k==="R") cur.entry+=" R "; else if(cur.entry.length<14) cur.entry+=k;
+  renderEntry(); }
+document.addEventListener("keydown",function(e){
+  if(!$("ov").classList.contains("hidden")){ if(e.key==="Enter"||e.key===" "){ var b=$("ovc").querySelector(".ok"); if(b){e.preventDefault();b.click();} } return; }
+  if(!cur||cur.answered)return;
+  if(S.mode==="mc"){ var n=parseInt(e.key,10); if(n>=1&&n<=4){ var bs=document.querySelectorAll(".choices button"); if(bs[n-1])bs[n-1].click(); } return; }
+  if(e.key==="Enter")key("GO"); else if(e.key==="Backspace"){e.preventDefault();key("⌫");} else if(e.key==="-")key("−"); else if(e.key===" "){e.preventDefault();key("␣");}
+  else if(/^[0-9./]$/.test(e.key))key(e.key); else if(e.key==="r"||e.key==="R")key("R"); });
+function submit(i,btn){ if(!cur||cur.answered)return; var p=cur.p, ok, given;
+  if(i!==null){ ok=i===p.correctIndex; given=strip(p.choiceHtml[i]);
+    var bs=document.querySelectorAll(".choices button"); bs[p.correctIndex].classList.add("right"); if(!ok&&btn)btn.classList.add("wrong"); }
+  else { ok=MB.checkAnswer(p,cur.entry); given=cur.entry.replace(/-/g,MB.MINUS); var e=$("entry"); if(e)e.style.borderColor=ok?"#22c55e":"#ef4444"; }
+  finishQ(ok,given,false); }
+function finishQ(ok,given,timeout){ var c=cur; if(!c||c.answered)return; c.answered=true; cancelAnimationFrame(timerRAF);
+  var secs=(performance.now()-c.start)/1000, frac=Math.min(1,secs*1000/c.limit), st=G.stats[c.p.topic];
+  st.tries++; if(ok)st.right++; st.time+=secs;
+  G.log.push({topic:c.p.topic,q:strip(c.p.html),answer:strip(c.p.ansHtml),given:timeout?"(ran out of time)":given,ok:ok,secs:Math.round(secs*10)/10,steps:strip(c.p.steps),phase:G.half==="top"?"pitch/field":"bat"});
+  setTimeout(function(){ c.onDone({ok:ok,frac:frac,timeout:timeout,p:c.p}); }, ok?350:600); }
+function explain(p,title,then){ var t=topicById(p.topic);
+  $("ovc").innerHTML='<h2>'+title+'</h2><div class="mini">'+t.id+' · '+t.name+'</div>'+
+   '<div style="font-size:18px;margin-top:8px">'+p.html+(p.word?'':' = ')+' <b style="color:#16a34a">'+(p.word?'<br>Answer: ':'')+p.ansHtml+'</b></div>'+
+   (p.svgHint||p.svg||'')+
+   '<div class="tipbox">💡 <b>Remember:</b> '+p.tip+'</div><div class="steps">'+p.steps+'</div><button class="ok">Got it! ⚾</button>';
+  $("ov").classList.remove("hidden"); $("ovc").querySelector(".ok").onclick=function(){ $("ov").classList.add("hidden"); then(); }; }
+function message(html,btn,then){ $("ovc").innerHTML=html+'<button class="ok">'+btn+'</button>'; $("ov").classList.remove("hidden");
+  $("ovc").querySelector(".ok").onclick=function(){ $("ov").classList.add("hidden"); then&&then(); }; }
+
+/* ---------------- runners & scoring ---------------- */
+function score(n,why){ if(n<=0)return; if(G.half==="top")G.away+=n; else G.home+=n; G.halfRuns+=n; updateBoard(); }
+function advance(nb){ // batter hits for nb bases (4 = HR); all runners move nb
+  var runs=0, nbases=[0,0,0];
+  for(var i=2;i>=0;i--){ if(G.bases[i]){ var to=i+nb; if(to>=3)runs++; else nbases[to]=1; } }
+  if(nb>=4)runs++; else nbases[nb-1]=1; G.bases=nbases; return runs; }
+function walk(){ var b=G.bases, runs=0; if(b[0]){ if(b[1]){ if(b[2])runs++; b[2]=1; } b[1]=1; } b[0]=1; return runs; }
+var MERCY=5;
+function afterPlay(){ // decide what's next after any play
+  drawPlayers(); updateBoard();
+  if(G.half==="bottom"&&G.inning>=S.innings&&G.home>G.away){ return setTimeout(function(){ popText("WALK-OFF WIN!","#fde047"); SFX.cheer(); setTimeout(gameOver,1600); },500); }
+  if(G.outs>=3) return setTimeout(endHalf,700);
+  if(G.halfRuns>=MERCY) return setTimeout(function(){ popText("5-RUN LIMIT!","#fde047"); setTimeout(endHalf,1300); },500);
+  setTimeout(nextBatter,500); }
+function endHalf(){
+  G.line[G.half==="top"?"away":"home"][G.inning-1]=G.halfRuns;
+  if(G.half==="top"){ if(G.inning>=S.innings&&G.home>G.away){ G.line.home[G.inning-1]="X"; return gameOver(); } G.half="bottom"; }
+  else { if(G.inning>=S.innings&&G.home!==G.away) return gameOver(); if(G.inning>=S.innings+2) return gameOver(); G.inning++; G.half="top"; }
+  startHalf(); }
+function startHalf(){ setSlowMo(false); G.outs=0;G.balls=0;G.strikes=0;G.bases=[0,0,0];G.halfRuns=0; drawPlayers(); updateBoard(); setBall(0,0,false); layer.target.setAttribute("opacity",0);
+  var top=G.half==="top", extra=G.inning>S.innings?" (extra innings!)":"";
+  SFX.organ();
+  message('<h2>'+(top?"▲ Top":"▼ Bottom")+' of inning '+G.inning+extra+'</h2><p style="font-size:18px">'+(top?
+    "🛡️ <b>You're on the mound!</b> Pick a pitch, then solve the problem to throw a strike. If the Robo Rascals hit it, solve fast to make the play!"
+   :"🏏 <b>You're up to bat!</b> Solve the problem to hit the pitch. The FASTER you answer, the farther it goes. ⚡ Super fast = HOME RUN!")+'</p><p class="mini">Score: Ian '+G.home+' – Robots '+G.away+'</p>',"Let's go! ⚾",nextBatter); }
+function nextBatter(){ G.balls=0; G.strikes=0; updateBoard(); drawPlayers(); if(G.half==="top")choosePitch(); else battingPitch(); }
+
+/* ---------------- BATTING ---------------- */
+function battingPitch(){
+  var p=MB.generate(pickTopic(),S.diff); setBall(F.mound[0],F.mound[1]-8,true); layer.target.setAttribute("opacity",0);
+  ask({p:p,mission:"🏏 Pitch is coming! Solve it to SWING:",zones:true,go:"SWING",limit:limitFor(p),
+    onTick:function(fr){ var x=200-10*fr, y=F.mound[1]-8+(F.home[1]-14-F.mound[1]+8)*fr; setBall(x,y,true,y+10); },
+    onDone:function(r){
+      if(r.ok){ swing(); SFX.crack(); var fr=r.frac, kind=fr<0.3?"hr":fr<0.5?"triple":fr<0.75?"double":"single";
+        var nb={single:1,double:2,triple:3,hr:4}[kind]; G.hits[kind]++;
+        var dest={single:pick([[120,120],[280,120],[200,100]]),double:pick([[60,70],[340,70],[150,50]]),triple:pick([[20,60],[380,60]]),hr:[pick([60,200,330]),-30]}[kind];
+        flyBall([190,270],dest,kind==="hr"?140:kind==="single"?30:80,kind==="hr"?1300:900,function(){
+          var runs=advance(nb); score(runs);
+          popText({single:"SINGLE!",double:"DOUBLE!!",triple:"TRIPLE!!!",hr:"HOME RUN!!!"}[kind]+(runs?" +"+runs:""),kind==="hr"?"#fde047":"#fff");
+          if(kind==="hr"||runs)SFX.cheer(); setBall(0,0,false); setTimeout(afterPlay,900); });
+      } else {
+        G.strikes++; SFX.strike(); setBall(F.home[0],F.home[1]+14,true);
+        var out=G.strikes>=3; if(out){G.outs++;G.ks++;} updateBoard();
+        popText(out?"STRIKE 3! OUT":"STRIKE "+G.strikes+"!",out?"#fca5a5":"#fff");
+        setTimeout(function(){ explain(r.p,r.timeout?"⏰ Time ran out!":"Oops! Here's how:",function(){ if(out){ G.strikes=0; G.balls=0; afterPlay(); } else battingPitch(); }); },700);
+      } } }); }
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+
+/* ---------------- PITCHING ---------------- */
+var PITCH={fb:{name:"Fastball",lvl:0,strike:0.55,emoji:"🔥"},cb:{name:"Curveball",lvl:1,strike:0.75,emoji:"🌀"},kb:{name:"Knuckleball",lvl:2,strike:0.95,emoji:"💥"}};
+function choosePitch(){
+  setBall(F.mound[0],F.mound[1]-8,true); layer.target.setAttribute("opacity",0);
+  $("card").innerHTML='<div class="mission" style="font-size:20px">🛡️ You\'re pitching! Count: '+G.balls+'–'+G.strikes+', '+G.outs+' out'+(G.outs===1?"":"s")+'</div>'+
+   '<p style="margin:4px 0 0">Harder pitch = harder problem, but the robot almost never hits it!</p>'+
+   '<div class="pitches"><button class="fb" data-k="fb"><em>🔥</em>FASTBALL<small>easier problem<br>miss it = robot double!</small></button>'+
+   '<button class="cb" data-k="cb"><em>🌀</em>CURVEBALL<small>medium problem<br>tricky to hit</small></button>'+
+   '<button class="kb" data-k="kb"><em>💥</em>KNUCKLEBALL<small>hardest problem<br>nearly unhittable</small></button></div>';
+  Array.prototype.forEach.call($("card").querySelectorAll(".pitches button"),function(b){ b.onclick=function(){ SFX.click(); throwPitch(b.dataset.k); }; }); }
+function throwPitch(k){
+  var pt=PITCH[k], lvl=Math.min(3,S.diff+pt.lvl), p=MB.generate(pickTopic(),lvl);
+  ask({p:p,mission:pt.emoji+" "+pt.name+"! Solve it to throw a STRIKE:",go:"PITCH",limit:limitFor(p,1+pt.lvl*0.15),zoneL:"⚡ fast",zoneR:"⏰ ball",
+    onDone:function(r){
+      animate(500,function(t){ var x=200+(k==="cb"?Math.sin(t*Math.PI)*18:k==="kb"?Math.sin(t*Math.PI*4)*6:0), y=F.mound[1]-8+(F.home[1]-F.mound[1])*t; setBall(x,y,true); },function(){
+        if(r.ok){
+          if(Math.random()<pt.strike||G.strikes===0&&Math.random()<0.3){ G.strikes++; SFX.glove(); var K=G.strikes>=3; if(K){G.outs++;G.ks++;G.outsMade++;}
+            popText(K?"STRIKEOUT! 🔥":"STRIKE "+G.strikes+"!",K?"#fde047":"#fff"); updateBoard(); setTimeout(function(){ if(K)afterPlay(); else choosePitch(); },1100); }
+          else { swing(); SFX.crack(); popText("IT'S HIT!","#fff"); setTimeout(defense,280); }
+        } else {
+          if(k==="fb"){ swing(); SFX.crack(); var dr=advance(2); G.robotHits=(G.robotHits||0)+1; score(dr);
+            flyBall([190,270],pick([[60,80],[340,80],[200,60]]),70,800,function(){ setBall(0,0,false); popText("ROBOT DOUBLE!"+(dr?" +"+dr:""),"#fca5a5"); });
+            setTimeout(function(){ explain(r.p,r.timeout?"⏰ Too slow — the robot crushed that fastball!":"Uh-oh, the robot crushed that fastball! Here's how:",afterPlay); },1500); return; }
+          G.balls++; SFX.ball(); var W=G.balls>=4; popText(W?"BALL 4 — WALK":"BALL "+G.balls,"#bbf7d0"); updateBoard();
+          setTimeout(function(){ explain(r.p,r.timeout?"⏰ Too slow — that's a ball!":"That one missed the zone. Here's how:",function(){
+            if(W){ G.walks++; var runs=walk(); score(runs); afterPlay(); } else choosePitch(); }); },800);
+        } }); } }); }
+
+/* ---------------- DEFENSE ---------------- */
+function setSlowMo(on){ var el=$("slowMo"); if(!el)return; el.classList.toggle("on",!!on); el.setAttribute("aria-hidden",on?"false":"true"); }
+function ballPos(){ return [parseFloat(layer.ball.getAttribute("cx"))||0, parseFloat(layer.ball.getAttribute("cy"))||0]; }
+function ballOnPath(from,target,fr,kind){
+  var x=from[0]+(target[0]-from[0])*fr, y=from[1]+(target[1]-from[1])*fr;
+  var h=kind==="fly ball"?Math.sin(Math.PI*fr)*70:kind==="line drive"?Math.sin(Math.PI*fr)*18:0;
+  setBall(x,y-h,true,y+4);
+}
+function defense(){
+  var pos=pick(["1B","2B","SS","3B","LF","CF","RF","SS","2B","CF"]);
+  var kind=pos.length===2&&"LCR".indexOf(pos[0])>=0&&pos[1]==="F"?"fly ball":pick(["ground ball","line drive"]);
+  var target=POS[pos], from=[190,270], burst=0.22;
+  layer.target.setAttribute("cx",target[0]); layer.target.setAttribute("cy",target[1]); layer.target.setAttribute("opacity",1);
+  animate(380,function(t){ ballOnPath(from,target,burst*t,kind); },function(){
+    if(!G||G.over||$("gameScreen").classList.contains("hidden")) return;
+    setSlowMo(true); popText("SLOW-MO!","#fde047");
+    var p=MB.generate(pickTopic(),S.diff);
+    ask({p:p,mission:"🐢 SLOW-MO! A "+kind+" to your "+POSNAME[pos]+"! Solve it to make the out:",go:"PLAY",limit:limitFor(p,1),zoneL:"⚡ OUT!",zoneR:"⏰ it gets through",
+      onTick:function(fr){ ballOnPath(from,target,burst+(1-burst)*fr,kind); },
+      onDone:function(r){
+        setSlowMo(false); layer.target.setAttribute("opacity",0);
+        var here=ballPos(), startFr=burst+(1-burst)*Math.min(1,r.frac||0);
+        if(r.ok){
+          animate(300,function(t){ ballOnPath(from,target,startFr+(1-startFr)*t,kind); },function(){
+            if(kind==="fly ball"){
+              SFX.glove(); popText("CAUGHT! OUT!","#fde047"); SFX.cheer();
+              G.outs++; G.outsMade++; updateBoard(); setBall(target[0],target[1],true,target[1]+4);
+              setTimeout(function(){ setBall(0,0,false); afterPlay(); },1100);
+            } else {
+              SFX.glove(); popText("FIELDER!","#fff");
+              flyBall([target[0],target[1]],F.b1,12,550,function(){
+                SFX.glove(); popText("THROWN OUT AT FIRST!","#fde047"); SFX.cheer();
+                G.outs++; G.outsMade++; updateBoard(); setBall(0,0,false);
+                setTimeout(afterPlay,1100);
+              });
+            }
+          });
+        } else {
+          var dest=kind==="fly ball"?pick([[70,50],[330,50],[200,36],[90,70],[310,70]]):pick([[60,80],[340,80],[200,50],[80,70]]);
+          var nb=kind==="fly ball"?(Math.random()<0.45?3:2):1;
+          var label={1:"SINGLE",2:"DOUBLE",3:"TRIPLE"}[nb];
+          flyBall(here,dest,kind==="fly ball"?80:30,700,function(){
+            var runs=advance(nb); score(runs); G.robotHits=(G.robotHits||0)+1;
+            popText("IT GETS THROUGH! "+label+"!"+(runs?" +"+runs:""),"#fca5a5");
+            SFX.wrong(); setBall(0,0,false); updateBoard();
+            setTimeout(function(){ explain(r.p,r.timeout?"⏰ Time ran out — the ball got through!":"It got through! Here's how:",afterPlay); },900);
+          });
+        }
+      }
+    });
+  });
+}
+
+/* ---------------- END / REPORT ---------------- */
+function gameOver(){ setSlowMo(false); G.over=true; cur=null; cancelAnimationFrame(timerRAF);
+  var won=G.home>G.away, tie=G.home===G.away;
+  if(won)SFX.cheer(); else SFX.organ();
+  var rows=T.filter(function(t){return G.stats[t.id].tries>0;}).map(function(t){ var s=G.stats[t.id], pct=Math.round(100*s.right/s.tries);
+    var col=pct>=80?"#22c55e":pct>=60?"#eab308":"#ef4444";
+    return '<tr><td><b>'+t.id+'</b> '+t.name+'</td><td>'+s.right+' / '+s.tries+'</td><td><div class="bar"><i style="width:'+pct+'%;background:'+col+'"></i></div>'+pct+'%</td><td>'+(s.time/s.tries).toFixed(1)+'s</td><td>'+(pct>=80?"⭐ Got it":pct>=60?"👍 Almost":"📚 Practice")+'</td></tr>'; }).join("");
+  var tot=G.log.length, right=G.log.filter(function(l){return l.ok;}).length;
+  var missed=G.log.filter(function(l){return !l.ok;});
+  var practice=T.filter(function(t){var s=G.stats[t.id];return s.tries&&s.right/s.tries<0.8;}).map(function(t){return t.id;});
+  var n=Math.max(G.line.away.length,G.line.home.length,S.innings), ls='<table class="linescore"><tr><th>Team</th>';
+  for(var i=0;i<n;i++)ls+='<th>'+(i+1)+'</th>'; ls+='<th>R</th></tr>';
+  [["🤖 Robo Rascals","away"],["🧢 Ian's Sluggers","home"]].forEach(function(r){ ls+='<tr><td>'+r[0]+'</td>'; for(var i=0;i<n;i++){var v=G.line[r[1]][i];ls+='<td>'+(v===undefined?"–":v)+'</td>';} ls+='<td><b>'+G[r[1]]+'</b></td></tr>'; }); ls+='</table>';
+  var h='<div class="endbig">'+(won?"🏆 YOU WIN!":tie?"🤝 TIE GAME!":"😤 ROBOTS WIN… REMATCH?")+'</div>'+
+    '<div class="final">Ian\'s Sluggers '+G.home+' – '+G.away+' Robo Rascals</div>'+
+    '<div class="panel">'+ls+'<p class="mini" style="margin:8px 0 0">Hits: '+G.hits.single+' singles, '+G.hits.double+' doubles, '+G.hits.triple+' triples, '+G.hits.hr+' home runs · Strikeouts thrown: '+G.ks+' · Walks: '+G.walks+' · Errors: '+G.errors+'</p></div>'+
+    '<div class="panel"><h3>📊 Math report: '+right+' of '+tot+' right ('+(tot?Math.round(100*right/tot):0)+'%)</h3><table><tr><th>Lesson</th><th>Right</th><th>Score</th><th>Avg time</th><th></th></tr>'+rows+'</table></div>'+
+    (missed.length?'<div class="panel"><h3>🔍 Problems to look at again ('+missed.length+')</h3>'+missed.map(function(l){var t=topicById(l.topic);
+      return '<div class="miss"><b>'+t.id+'</b> '+l.q+'<br>Ian said: <b>'+l.given+'</b> · Correct: <b style="color:#16a34a">'+l.answer+'</b><br><span class="mini">'+l.steps+'</span></div>';}).join("")+'</div>':'<div class="panel"><h3>🌟 Perfect game — no misses!</h3></div>')+
+    '<div style="text-align:center"><button class="big" id="againBtn">PLAY AGAIN</button><br>'+
+    (practice.length?'<button class="big" id="pracBtn" style="font-size:18px;background:linear-gradient(#a5b4fc,#6366f1);color:#fff;box-shadow:0 6px 0 #3730a3">Practice game: just '+practice.join(", ")+'</button><br>':'')+
+    '<button class="link" id="copyBtn">Copy report for Dad</button> · <button class="link" id="menuBtn">Main menu</button><br><a class="back" href="../">◀ Back to the arcade</a></div>';
+  $("gameScreen").classList.add("hidden"); var e=$("end"); e.innerHTML=h; e.classList.remove("hidden"); window.scrollTo(0,0);
+  var report=textReport(); try{ var hist=JSON.parse(localStorage.getItem("ianAreaSlugger.history")||"[]"); hist.unshift({date:G.started,home:G.home,away:G.away,right:right,tot:tot,report:report}); localStorage.setItem("ianAreaSlugger.history",JSON.stringify(hist.slice(0,20))); }catch(err){}
+  $("againBtn").onclick=startGame; $("menuBtn").onclick=toMenu;
+  if($("pracBtn"))$("pracBtn").onclick=function(){ S.topics=practice; saveSettings(); buildTitle(); startGame(); };
+  $("copyBtn").onclick=function(){ copy(report,$("copyBtn")); }; }
+function textReport(){ var L=["Ian\'s Area Slugger report — "+new Date(G.started).toLocaleString(),"Final: Ian "+G.home+" – Robots "+G.away+" ("+["","Rookie","All-Star","MVP"][S.diff]+", "+(S.mode==="mc"?"multiple choice":"typed")+")",""];
+  T.forEach(function(t){var s=G.stats[t.id]; if(s.tries)L.push(t.id+" "+t.name+": "+s.right+"/"+s.tries+" right, avg "+(s.time/s.tries).toFixed(1)+"s");});
+  var m=G.log.filter(function(l){return !l.ok;}); if(m.length){L.push("","Missed:"); m.forEach(function(l){L.push("- ["+l.topic+"] "+l.q+"  Ian: "+l.given+"  Correct: "+l.answer);});}
+  return L.join("\n"); }
+function copy(txt,btn){ function done(){btn.textContent="Copied! ✔";} if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fallback();});} else fallback();
+  function fallback(){ var t=document.createElement("textarea"); t.value=txt; document.body.appendChild(t); t.select(); try{document.execCommand("copy");done();}catch(e){} t.remove(); } }
+
+/* ---------------- navigation ---------------- */
+function toMenu(){ setSlowMo(false); cur=null; cancelAnimationFrame(timerRAF); $("ov").classList.add("hidden"); $("end").classList.add("hidden"); $("gameScreen").classList.add("hidden"); $("title").classList.remove("hidden"); buildTitle(); }
+function startGame(){
+  if(!S.topics.length){ message('<h2>Pick at least one lesson!</h2><p>Tap a lesson card so it turns colored.</p>',"OK"); return; }
+  ac(); newGame(); $("title").classList.add("hidden"); $("end").classList.add("hidden"); $("gameScreen").classList.remove("hidden"); window.scrollTo(0,0);
+  $("muteBtn").textContent=S.sound?"🔊":"🔇"; drawField(); startHalf(); }
+$("playBtn").onclick=startGame;
+$("quitBtn").onclick=function(){ var keep=cur; message('<h2>Leave the game?</h2><p>Your score will be lost.</p><button class="ok" id="quitYes" style="background:linear-gradient(#f87171,#dc2626);box-shadow:0 5px 0 #7f1d1d">Yes, quit</button>',"No, keep playing",function(){});
+  $("quitYes").onclick=function(){ toMenu(); }; };
+$("muteBtn").onclick=function(){ S.sound=!S.sound; saveSettings(); this.textContent=S.sound?"🔊":"🔇"; };
+$("howBtn").onclick=function(){ message('<h2>How to play ⚾</h2><p>Look at the picture. Find the <b>area</b> — how many square units cover the shape.</p><p>💡 A rectangle\'s area is length × width. For a trickier shape, split it into rectangles (or subtract a missing piece), then add or subtract.</p><p>🏏 <b>Batting:</b> a pitch is coming — solve before the ball gets to you. Faster = farther: home run ⚡, triple, double, single. Wrong answer = strike. 3 strikes = out.</p><p>🔥 <b>Pitching:</b> pick Fastball, Curveball or Knuckleball. Harder pitches give harder problems but are tougher to hit. Right = strike! Wrong on a Curveball or Knuckleball = ball (4 balls = walk). Wrong on a Fastball = the robot smacks a double!</p><p>🧤 <b>Defense:</b> when the robot gets a hit, the play goes into <b>slow motion</b>. Solve the problem: a fly ball is caught for an out, or a grounder is thrown to first. Miss it and the hit gets through!</p><p>Every inning ends after 3 outs or 5 runs. Most runs wins! After the game you\'ll see what you aced and what to practice.</p>',"Got it!"); };
+$("lastBtn").onclick=function(){ var hist=[]; try{hist=JSON.parse(localStorage.getItem("ianAreaSlugger.history")||"[]");}catch(e){}
+  if(!hist.length) return message('<h2>No games yet</h2><p>Play a game and the report shows up here.</p>',"OK");
+  message('<h2>Last games</h2>'+hist.slice(0,5).map(function(g,i){return '<details'+(i===0?' open':'')+'><summary><b>'+new Date(g.date).toLocaleDateString()+'</b> · Ian '+g.home+'–'+g.away+' · '+g.right+'/'+g.tot+' right</summary><pre style="white-space:pre-wrap;font-size:12px">'+g.report.replace(/</g,"&lt;")+'</pre></details>';}).join(""),"Close"); };
+buildTitle();
+window.__MS={redraw:function(){drawPlayers();updateBoard();},get G(){return G;},get cur(){return cur;},S:S,startGame:startGame,gameOver:gameOver,choosePitch:choosePitch,defense:defense,battingPitch:battingPitch};
+})();
+</script>
+</body>
+</html>
