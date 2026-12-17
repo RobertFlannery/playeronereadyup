@@ -177,6 +177,35 @@ input.name{font:inherit;font-size:20px;font-weight:800;padding:10px 14px;border-
  .fighter.foe{width:180px}.fighter.foe.boss{width:220px}
  .qtext{font-size:26px}
 }
+
+/* ---------- 3D upgrade ---------- */
+.stage3d{position:relative;height:250px;border-radius:22px;overflow:hidden;border:3px solid rgba(255,255,255,.3);background:#1e1b4b;box-shadow:0 8px 0 rgba(0,0,0,.3),inset 0 0 0 2px rgba(0,0,0,.2)}
+.preview.stage3d{min-height:0;height:270px;display:block}
+.shop3d{height:220px;margin-top:10px}
+.q3d-canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.map3d{position:relative;height:340px;margin-top:10px;border-radius:22px;overflow:hidden;border:3px solid rgba(255,255,255,.3);background:#1e1b4b;box-shadow:0 8px 0 rgba(0,0,0,.3)}
+.maplabel{position:absolute;transform:translate(-50%,0);white-space:nowrap;font-weight:900;font-size:12px;padding:5px 10px;border-radius:999px;border:2px solid rgba(255,255,255,.75);background:linear-gradient(#6d28d9,#2e1065);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.45);z-index:2;min-height:30px}
+.maplabel.sel{background:linear-gradient(#fde047,#f59e0b);color:#7c2d12;border-color:#fff}
+.maplabel.locked{background:linear-gradient(#64748b,#1e293b)}
+.maphint{position:absolute;right:8px;bottom:8px;font-size:11px;font-weight:800;background:rgba(0,0,0,.45);border-radius:999px;padding:3px 8px;z-index:2;pointer-events:none}
+#arena.a3d{height:290px;background:#0f0a1f}
+#arena.a3d .q3d-canvas{position:absolute;inset:0;touch-action:manipulation;cursor:default}
+.anchors div{position:absolute;left:0;top:0;width:1px;height:1px}
+@media(min-width:700px){#arena.a3d{height:400px}.map3d{height:430px}.shop3d{height:290px}.preview.stage3d{height:100%;min-height:380px}}
+.btn{box-shadow:0 5px 0 #b45309,0 9px 16px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.6),inset 0 -3px 0 rgba(0,0,0,.12)}
+.btn.alt{box-shadow:0 5px 0 #3730a3,0 9px 16px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.15)}
+.btn.green{box-shadow:0 5px 0 #166534,0 9px 16px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.5),inset 0 -3px 0 rgba(0,0,0,.12)}
+.btn.red{box-shadow:0 5px 0 #7f1d1d,0 9px 16px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.15)}
+.btn:active,.btn.alt:active,.btn.green:active,.btn.red:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.4)}
+.spell{box-shadow:0 6px 0 rgba(0,0,0,.38),0 10px 18px rgba(0,0,0,.3),inset 0 2px 0 rgba(255,255,255,.55),inset 0 -4px 0 rgba(0,0,0,.16)}
+.spell:active{box-shadow:0 2px 0 rgba(0,0,0,.38),inset 0 2px 0 rgba(255,255,255,.4)}
+.panel,.hud{box-shadow:0 8px 0 rgba(0,0,0,.28),0 14px 24px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.2)}
+.pcard,.item,.navs button,.opt,.tabs button,.zonecard{box-shadow:0 5px 0 rgba(0,0,0,.32),0 10px 18px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.28)}
+.navs button:active,.opt:active,.tabs button:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.32)}
+.choice{box-shadow:0 4px 0 #c4b5fd}.choice:active{box-shadow:0 1px 0 #c4b5fd;transform:translateY(3px)}
+.choice.right{box-shadow:0 4px 0 #16a34a}.choice.wrong{box-shadow:0 4px 0 #dc2626}
+h1.logo{transform:perspective(520px) rotateX(14deg)}
+@media(hover:hover){.pcard,.item{transition:transform .2s}.pcard:hover,.item:hover{transform:perspective(700px) rotateX(5deg) translateY(-3px)}}
 </style>
 </head>
 <body>
@@ -211,6 +240,7 @@ input.name{font:inherit;font-size:20px;font-weight:800;padding:10px 14px;border-
   <div id="mapHud"></div>
   <div class="navs"><button data-nav="map"><span>🗺️</span>Map</button><button data-nav="shop"><span>🛒</span>Shop</button><button data-nav="pets"><span>🐾</span>Pets</button><button data-nav="title"><span>🔄</span>Switch</button></div>
   <svg class="worldmap" id="worldmap" viewBox="0 0 360 200" role="group" aria-label="World map"></svg>
+  <div id="map3d" class="map3d hidden" role="group" aria-label="3D world map"><span class="maphint">👆 Tap an island · drag to spin</span></div>
   <div id="zonePanel"></div>
  </section>
  <!-- BATTLE -->
@@ -234,6 +264,7 @@ input.name{font:inherit;font-size:20px;font-weight:800;padding:10px 14px;border-
 </div>
 <div id="modal" class="modal hidden"></div>
 <script src="problems.js"></script>
+<script src="engine3d.js"></script>
 <script>
 
 function shade(hex,amt){var c=parseInt(hex.slice(1),16),r=c>>16,g=(c>>8)&255,b=c&255;function f(v){return Math.max(0,Math.min(255,Math.round(amt<0?v*(1+amt):v+(255-v)*amt)))}return '#'+((1<<24)|(f(r)<<16)|(f(g)<<8)|f(b)).toString(16).slice(1)}
@@ -301,6 +332,8 @@ var SPELLART={
 
 
 var Q=window.QuestMath;
+var FLAT=/[?&]flat=1/.test(location.search),OK3D;
+function use3d(){if(FLAT||!window.Q3D)return false;if(OK3D===undefined){try{OK3D=Q3D.ok()}catch(e){OK3D=false}}return OK3D}
 var KEY='poru-spellbound-v1';
 var ZONES=[
  {id:'woods',name:'Whispering Woods',emoji:'🌲',el:'nature',wild:['slime','goblin'],boss:'treant',lvl:1,chest:'hat_star',color:'#16a34a',desc:'A misty forest where slimes bounce and goblins hide in the moss.',
@@ -389,7 +422,7 @@ var draft=null;
 function openCreator(track){draft={track:track,name:track==='sean'?'Sean':'Ian',look:{robe:track==='sean'?'#2563eb':'#7c3aed',hat:'pointy'},pet:'fox'};renderCreator();show('create')}
 function renderCreator(){
  var fake={look:draft.look,equip:{wand:'wand_oak',hat:'hat_basic',robe:'robe_basic'}};
- el('cPreview').innerHTML=wizardSVG(fake)+petSVG(draft.pet);
+ if(use3d()){var cp=el('cPreview');if(!cp.classList.contains('stage3d')){cp.innerHTML='';cp.classList.add('stage3d')}Q3D.showPreview(cp,{look:draft.look,equip:fake.equip,items:ITEMS,pet:draft.pet})}else el('cPreview').innerHTML=wizardSVG(fake)+petSVG(draft.pet);
  el('cTrack').textContent=draft.track==='sean'?'Sean · Accelerated Math (Module 5 rational numbers)':'Ian · 4th Grade (area, Missing Piece, multiply, divide, fractions)';
  el('cName').value=draft.name;
  el('cRobes').innerHTML=ROBES.map(function(c){return'<button class="sw'+(c===draft.look.robe?' on':'')+'" data-robe="'+c+'" style="background:'+c+'" aria-label="Robe color '+c+'"></button>'}).join('');
@@ -412,6 +445,7 @@ function renderMap(){
  else{h+='<div class="monrow">'+z.wild.map(function(m){return monsterSVG(m)}).join('')+monsterSVG(z.boss)+'</div><div class="zacts"><button class="btn" data-act="wild">⚔️ Find a wild monster</button><button class="btn alt" data-act="chest">🎁 '+(P.chests[selZone]?'Treasure chest (opened)':'Treasure chest — solve to unlock!')+'</button><button class="btn red" data-act="boss">👑 '+(P.bosses[selZone]?'Rematch: ':'BOSS: ')+MON[z.boss].name+'</button></div>'}
  el('zonePanel').innerHTML=h+'</div>';
  show('map');
+ if(use3d()){el('worldmap').classList.add('hidden');el('map3d').classList.remove('hidden');Q3D.showMap(el('map3d'),{zones:ZONES,unlocked:P.unlocked,bosses:P.bosses,selected:selZone,look:P.look,equip:P.equip,items:ITEMS},function(z){selZone=z;SFX.click();renderMap()})}
 }
 /* ---------- question card ---------- */
 var curProblem=null;
@@ -445,14 +479,19 @@ function startBattle(boss){
  var z=ZONES[selZone],id=boss?z.boss:pick(z.wild),m=MON[id],lvl=boss?z.lvl*2+1:z.lvl*2-1+ri(0,1),max=Math.round((30+lvl*10)*(boss?2.1:1));
  var mx=maxHP();
  B={z:selZone,boss:!!boss,id:id,m:m,lvl:lvl,hp:max,max:max,atk:(4+lvl*1.4)*(boss?1.25:1),php:mx,pmax:mx,streak:0,charge:0,shield:0,over:false};
+ B.td=use3d();var hp='<div class="hpbox l"><b>'+esc(P.name)+' Lv '+P.lvl+' <span id="shIcon"></span></b><div class="hpbar"><i id="pHP"></i></div><span id="pHPt"></span></div><div class="hpbox r"><b>'+(B.boss?'👑 ':'')+m.name+' Lv '+lvl+' '+ELEMO[m.el]+'</b><div class="hpbar"><i id="mHP"></i></div><span id="mHPt"></span></div>';
+ if(B.td){el('arena').style.background='#0f0a1f';el('arena').classList.add('a3d');el('arena').innerHTML=hp+'<div class="anchors"><div id="fMe"></div><div id="fPet"></div><div id="fFoe"></div><div class="hidden" id="shield"></div></div>';}
+ else{el('arena').classList.remove('a3d');
  el('arena').style.background=z.bg;
  el('arena').innerHTML='<svg class="decor" aria-hidden="true">'+z.decor+'</svg><div class="hpbox l"><b>'+esc(P.name)+' Lv '+P.lvl+' <span id="shIcon"></span></b><div class="hpbar"><i id="pHP"></i></div><span id="pHPt"></span></div><div class="hpbox r"><b>'+(B.boss?'👑 ':'')+m.name+' Lv '+lvl+' '+ELEMO[m.el]+'</b><div class="hpbar"><i id="mHP"></i></div><span id="mHPt"></span></div><div class="fighter me" id="fMe">'+wizardSVG(P)+'<div class="shield hidden" id="shield"></div></div><div class="fighter pet" id="fPet">'+petSVG(activePet().id)+'</div><div class="fighter foe'+(B.boss?' boss':'')+'" id="fFoe">'+monsterSVG(id)+'</div>';
+ }
  updateBars();show('battle');
+ if(B.td)Q3D.showBattle(el('arena'),{zone:z.id,look:P.look,equip:P.equip,items:ITEMS,pet:activePet().id,mon:id,boss:B.boss});
  blog(B.boss?'👑 '+m.name+' blocks the path! Pick a spell!':'A wild '+m.name+' appeared! Pick a spell!');
  spellPanel();
 }
 function blog(t){el('blog').innerHTML=t}
-function updateBars(){var a=Math.max(0,B.php)/B.pmax,b=Math.max(0,B.hp)/B.max;el('pHP').style.width=a*100+'%';el('pHP').classList.toggle('low',a<.3);el('mHP').style.width=b*100+'%';el('mHP').classList.toggle('low',b<.3);el('pHPt').textContent=Math.max(0,B.php)+' / '+B.pmax+' HP';el('mHPt').textContent=Math.max(0,B.hp)+' / '+B.max+' HP';el('shield').classList.toggle('hidden',!B.shield);el('shIcon').textContent=B.shield?'🛡️':''}
+function updateBars(){var a=Math.max(0,B.php)/B.pmax,b=Math.max(0,B.hp)/B.max;el('pHP').style.width=a*100+'%';el('pHP').classList.toggle('low',a<.3);el('mHP').style.width=b*100+'%';el('mHP').classList.toggle('low',b<.3);el('pHPt').textContent=Math.max(0,B.php)+' / '+B.pmax+' HP';el('mHPt').textContent=Math.max(0,B.hp)+' / '+B.max+' HP';el('shield').classList.toggle('hidden',!B.shield||B.td);if(B.td&&Q3D.battle)Q3D.battle.setShield(!!B.shield);el('shIcon').textContent=B.shield?'🛡️':''}
 function owned(id){return P.pets.some(function(p){return p.id===id})}
 function canCatch(){return !B.boss&&B.hp<=B.max*.35&&P.crystals>0&&!owned(B.id)}
 function spellPanel(){
@@ -462,11 +501,11 @@ function spellPanel(){
  h+='</div><div class="extra">'+(canCatch()?'<button class="btn alt" data-catch="1">💎 Toss Star Crystal ('+P.crystals+')</button>':'')+(!B.boss?'<button class="btn red" data-flee="1">🏃 Run</button>':'')+'</div>';
  el('bpanel').innerHTML=h;
 }
-function center(node){var a=el('arena').getBoundingClientRect(),r=node.getBoundingClientRect();return{x:r.left-a.left+r.width/2,y:r.top-a.top+r.height/2}}
+function center(node){if(B&&B.td&&window.Q3D&&Q3D.battle&&node){var w=node.id==='fMe'?'me':node.id==='fPet'?'pet':node.id==='fFoe'?'foe':null;if(w)return Q3D.battle.screenPos(w)}var a=el('arena').getBoundingClientRect(),r=node.getBoundingClientRect();return{x:r.left-a.left+r.width/2,y:r.top-a.top+r.height/2}}
 function floatText(node,txt,color,small){var c=center(node),d=document.createElement('div');d.className='float'+(small?' small':'');d.style.left=c.x+'px';d.style.top=(c.y-30)+'px';d.style.color=color;d.textContent=txt;el('arena').appendChild(d);setTimeout(function(){d.remove()},1150)}
-function burst(node,color){var c=center(node),d=document.createElement('div');d.className='burst';d.style.left=c.x+'px';d.style.top=c.y+'px';d.style.background='radial-gradient(circle,'+color+' 0,transparent 70%)';el('arena').appendChild(d);setTimeout(function(){d.remove()},520)}
-function anim(node,cls,ms){node.classList.remove(cls);void node.offsetWidth;node.classList.add(cls);setTimeout(function(){node.classList.remove(cls)},ms||500)}
-function projectile(fromNode,toNode,art,ms){return new Promise(function(res){var a=center(fromNode),b=center(toNode),d=document.createElement('div');d.className='proj';d.innerHTML=art;d.style.left=a.x+'px';d.style.top=(a.y-20)+'px';el('arena').appendChild(d);requestAnimationFrame(function(){requestAnimationFrame(function(){d.style.transform='translate('+(b.x-a.x)+'px,'+(b.y-a.y+20)+'px) scale(1.4)'})});setTimeout(function(){d.remove();res()},ms||470)})}
+function burst(node,color){if(B&&B.td)return;var c=center(node),d=document.createElement('div');d.className='burst';d.style.left=c.x+'px';d.style.top=c.y+'px';d.style.background='radial-gradient(circle,'+color+' 0,transparent 70%)';el('arena').appendChild(d);setTimeout(function(){d.remove()},520)}
+function anim(node,cls,ms){if(B&&B.td&&node&&node.closest&&node.closest('#arena'))return;node.classList.remove(cls);void node.offsetWidth;node.classList.add(cls);setTimeout(function(){node.classList.remove(cls)},ms||500)}
+function projectile(fromNode,toNode,art,ms){if(B&&B.td)return sleep(ms||470);return new Promise(function(res){var a=center(fromNode),b=center(toNode),d=document.createElement('div');d.className='proj';d.innerHTML=art;d.style.left=a.x+'px';d.style.top=(a.y-20)+'px';el('arena').appendChild(d);requestAnimationFrame(function(){requestAnimationFrame(function(){d.style.transform='translate('+(b.x-a.x)+'px,'+(b.y-a.y+20)+'px) scale(1.4)'})});setTimeout(function(){d.remove();res()},ms||470)})}
 async function onSpell(id){
  if(busy||B.over)return;
  var s=SPELLS.filter(function(x){return x.id===id})[0];
@@ -481,8 +520,8 @@ async function onSpell(id){
 }
 async function cast(s){
  var me=el('fMe'),foe=el('fFoe'),pet=el('fPet');
- if(s.id==='heal'){var amt=Math.round(B.pmax*.35);B.php=Math.min(B.pmax,B.php+amt);B.shield=.5;SFX.heal();anim(me,'hop');burst(me,'#6ee7b7');floatText(me,'+'+amt+' HP','#4ade80');updateBars();blog('✨ Healed '+amt+' HP and raised a shield!');await sleep(700);return}
- anim(me,'cast',400);SFX.cast();
+ if(s.id==='heal'){var amt=Math.round(B.pmax*.35);B.php=Math.min(B.pmax,B.php+amt);B.shield=.5;SFX.heal();if(B.td)Q3D.battle.heal();anim(me,'hop');burst(me,'#6ee7b7');floatText(me,'+'+amt+' HP','#4ade80');updateBars();blog('✨ Healed '+amt+' HP and raised a shield!');await sleep(700);return}
+ anim(me,'cast',400);SFX.cast();if(B.td)Q3D.battle.cast(s.id,s.id==='nova'?620:470);
  await projectile(me,foe,SPELLART[s.id],s.id==='nova'?620:470);
  var mult=1+.1*Math.min(B.streak-1,5),dmg=Math.max(1,Math.round(s.base*power()*mult*(.9+Math.random()*.2)));
  B.hp-=dmg;SFX.hit();anim(foe,'hit',450);anim(el('arena'),'shake',380);burst(foe,s.id==='nova'?'#93c5fd':s.id==='blast'?'#f0abfc':'#fde047');
@@ -491,15 +530,15 @@ async function cast(s){
  await sleep(420);
  if((s.id==='blast'||s.id==='nova')&&B.hp>0){
   var ap=activePet(),pi=petInfo(ap.id),sup=(BEATS[pi.el]||[]).indexOf(B.m.el)>=0,pd=Math.round((5+2*ap.lvl)*(sup?1.5:1));
-  anim(pet,'hop');await projectile(pet,foe,'<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="14" fill="#fff" opacity=".9"/><text x="24" y="31" text-anchor="middle" font-size="20">'+ELEMO[pi.el]+'</text></svg>',380);
+  if(B.td)Q3D.battle.petAttack(pi.el,380);anim(pet,'hop');await projectile(pet,foe,'<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="14" fill="#fff" opacity=".9"/><text x="24" y="31" text-anchor="middle" font-size="20">'+ELEMO[pi.el]+'</text></svg>',380);
   B.hp-=pd;SFX.hit();anim(foe,'hit');floatText(foe,'-'+pd+(sup?' Super!':''),'#fb923c',sup);updateBars();
   blog(pi.name+' uses '+(pi.move||'Pet Strike')+' for '+pd+'!'+(sup?' Super effective! '+ELEMO[pi.el]:''));await sleep(450);
  }
 }
 async function monsterTurn(){
  if(B.hp<=0||B.over)return;
- await sleep(450);var foe=el('fFoe'),me=el('fMe');anim(foe,'lunge',450);await sleep(220);
- if(Math.random()<.1){floatText(me,'MISS!','#e2e8f0');blog(B.m.name+' missed! 😅')}
+ await sleep(450);var foe=el('fFoe'),me=el('fMe');var miss=Math.random()<.1;anim(foe,'lunge',450);if(B.td)Q3D.battle.monsterAttack(miss);await sleep(220);
+ if(miss){floatText(me,'MISS!','#e2e8f0');blog(B.m.name+' missed! 😅')}
  else{var raw=Math.round(B.atk*(.85+Math.random()*.3)),blocked=B.shield?Math.round(raw*B.shield):0,dmg=raw-blocked;B.shield=0;B.php-=dmg;SFX.ouch();anim(el('arena'),'shake');anim(me,'hit');floatText(me,'-'+dmg,'#f87171');blog(B.m.name+' attacks for '+dmg+'!'+(blocked?' 🛡️ Shield blocked '+blocked+'!':''))}
  updateBars();await sleep(500);
  if(B.php<=0){defeat();return}
@@ -508,11 +547,11 @@ async function monsterTurn(){
 async function onCatch(){
  if(busy||!canCatch())return;busy=true;P.crystals--;save();SFX.click();blog('💎 Solve it to power the Star Crystal!');
  var ok=await askIn(el('bpanel'),'spark','💎 Catch');
- if(ok){var foe=el('fFoe');await projectile(el('fMe'),foe,SPELLART.crystal,500);SFX.catch();foe.classList.add('faint');burst(foe,'#67e8f9');await sleep(700);P.pets.push({id:B.id,lvl:Math.max(1,B.lvl-1),xp:0});P.stats.caught++;await victory(true);busy=false;return}
+ if(ok){var foe=el('fFoe');if(B.td)Q3D.battle.catchMonster(500);await projectile(el('fMe'),foe,SPELLART.crystal,500);SFX.catch();foe.classList.add('faint');burst(foe,'#67e8f9');await sleep(700);P.pets.push({id:B.id,lvl:Math.max(1,B.lvl-1),xp:0});P.stats.caught++;await victory(true);busy=false;return}
  blog('The crystal cracked! 💔');await monsterTurn();busy=false;
 }
 async function victory(caught){
- B.over=true;var foe=el('fFoe');if(!caught){foe.classList.add('faint');await sleep(650)}
+ B.over=true;var foe=el('fFoe');if(!caught){foe.classList.add('faint');if(B.td)Q3D.battle.defeatMonster();await sleep(650)}
  var gold=B.boss?60*(B.z+1):8+4*B.lvl+ri(0,5),xp=(B.boss?3:1)*(12+6*B.lvl);
  P.gold+=gold;P.stats.wins++;var ups=gainXP(xp),pup=petXP(Math.round(xp/2));
  var first=false;if(B.boss&&!P.bosses[B.z]){P.bosses[B.z]=1;first=true;if(B.z<3)P.unlocked=Math.max(P.unlocked,B.z+1)}
@@ -537,7 +576,7 @@ async function victory(caught){
  };
 }
 function defeat(){
- B.over=true;save();el('fMe').classList.add('faint');
+ B.over=true;save();el('fMe').classList.add('faint');if(B.td)Q3D.battle.faintWizard();
  setTimeout(function(){var b=modal('<h2>Oof! You fainted 💫</h2><div class="art">'+monsterSVG(B.id)+'</div><div class="rw">Your wizard rests at camp and heals up. Tip: use 🛡️ Healing Shield when your HP gets low!</div><div class="btns"><button class="btn" id="toMap">Back to the map ▶</button></div>');el('toMap').onclick=function(){closeModal();renderMap()}},700);
 }
 async function openChest(){
@@ -554,13 +593,13 @@ async function openChest(){
 /* ---------- shop ---------- */
 function statTxt(it){var a=[];if(it.pow)a.push('+'+Math.round(it.pow*100)+'% spell power');if(it.hp)a.push('+'+it.hp+' max HP');return a.join(' · ')||'Starter gear'}
 function renderShop(){
- el('shopHud').innerHTML=hudHTML();
+ el('shopHud').innerHTML=hudHTML()+(use3d()?'<div id="shop3d" class="stage3d shop3d"></div>':'');
  el('shopTabs').innerHTML=[['wand','🪄 Wands'],['hat','🎩 Hats'],['robe','👘 Robes'],['item','💎 Items']].map(function(t){return'<button class="'+(t[0]===shopTab?'on':'')+'" data-tab="'+t[0]+'">'+t[1]+'</button>'}).join('');
  var h='';
  if(shopTab==='item'){h='<div class="item">'+SPELLART.crystal.replace('<svg','<svg style="width:70px;height:70px"')+'<div class="nm">Star Crystal</div><div class="st">Catch or recruit monster pets. You have '+P.crystals+'.</div><button class="btn" data-buy="crystal">Buy · 25 🪙</button></div>'}
  else Object.keys(ITEMS).forEach(function(k){var it=ITEMS[k];if(it.slot!==shopTab)return;var have=P.inv.indexOf(k)>=0,eq=P.equip[it.slot]===k,o={};o[it.slot]=k;
   h+='<div class="item'+(eq?' eq':'')+'">'+wizardSVG(P,'wiz',o)+'<div class="nm">'+it.name+'</div><div class="st">'+statTxt(it)+'</div>'+(eq?'<button class="btn green" disabled>Equipped ✓</button>':have?'<button class="btn green" data-equip="'+k+'">Equip</button>':'<button class="btn" data-buy="'+k+'">Buy · '+it.cost+' 🪙</button>')+'</div>'});
- el('shopGrid').innerHTML=h;show('shop');
+ el('shopGrid').innerHTML=h;show('shop');if(use3d())Q3D.showPreview(el('shop3d'),{look:P.look,equip:P.equip,items:ITEMS,pet:activePet().id});
 }
 function buy(k){
  if(k==='crystal'){if(P.gold<25){toast('Not enough gold! Win battles to earn more 🪙');return}P.gold-=25;P.crystals++;SFX.coin();save();renderShop();toast('+1 💎 Star Crystal!');return}
@@ -601,7 +640,7 @@ document.addEventListener('click',function(e){
  if(d.flee){if(busy)return;B.over=true;toast('You escaped safely! 🏃');renderMap();return}
 });
 document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.zone!==undefined){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
-window.__QUEST={get store(){return store},get P(){return P},get B(){return B},get problem(){return curProblem},Q:Q,ITEMS:ITEMS};
+window.__QUEST={get use3d(){return use3d()},get store(){return store},get P(){return P},get B(){return B},get problem(){return curProblem},Q:Q,ITEMS:ITEMS};
 muteBtns();renderTitle();
 
 </script>
