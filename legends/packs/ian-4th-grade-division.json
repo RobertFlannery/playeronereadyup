@@ -222,5 +222,1349 @@
     "difficulty": "easy",
     "hint": "3 goes into 9 three times, into 4 once (R 1), and into 13 four times (12) with 1 left.",
     "explanation": "9 ÷ 3 = 3; 4 ÷ 3 = 1 R 1; 13 ÷ 3 = 4 R 1. Check: 314 × 3 + 1 = 943."
+  },
+  {
+    "id": "ian-site-a2-07",
+    "question": "A rectangle is 10 feet long and 5 feet wide. What is its area?",
+    "answers": [
+      "50 sq ft",
+      "30 sq ft",
+      "15 sq ft",
+      "60 sq ft"
+    ],
+    "correct": "50 sq ft",
+    "skill": "Area of a Rectangle",
+    "difficulty": "medium",
+    "grade_band": "4th",
+    "hint": "Multiply length × width to find the area.",
+    "explanation": "10*5 = 50 sq ft."
+  },
+  {
+    "id": "ian-site-a2-08",
+    "question": "A rectangle is 12 centimeters long and 8 centimeters wide. What is its area?",
+    "answers": [
+      "96 sq cm",
+      "40 sq cm",
+      "20 sq cm",
+      "108 sq cm"
+    ],
+    "correct": "96 sq cm",
+    "skill": "Area of a Rectangle",
+    "difficulty": "hard",
+    "grade_band": "4th",
+    "hint": "Multiply length × width to find the area.",
+    "explanation": "12*8 = 96 sq cm."
+  },
+  {
+    "id": "ian-site-a2-12",
+    "question": "A square poster is 8 inches on each side. What is its area?",
+    "answers": [
+      "64 sq in",
+      "32 sq in",
+      "16 sq in",
+      "72 sq in"
+    ],
+    "correct": "64 sq in",
+    "skill": "Area of a Rectangle",
+    "difficulty": "medium",
+    "grade_band": "4th",
+    "hint": "Multiply length × width to find the area.",
+    "explanation": "8*8 = 64 sq in."
+  },
+  {
+    "id": "ian-site-a6-01",
+    "question": "A classroom rug is 8 feet long and 5 feet wide. What is the area of the rug?",
+    "answers": [
+      "40 sq ft",
+      "26 sq ft",
+      "13 sq ft",
+      "48 sq ft"
+    ],
+    "correct": "40 sq ft",
+    "skill": "Area Story Problem",
+    "difficulty": "easy",
+    "grade_band": "4th",
+    "hint": "Multiply length × width to find the area.",
+    "explanation": "8*5 = 40 sq ft."
+  },
+  {
+    "id": "ian-site-a6-02",
+    "question": "Ian hung a poster that is 9 inches long and 6 inches wide. What is the area of the poster?",
+    "answers": [
+      "54 sq in",
+      "30 sq in",
+      "15 sq in",
+      "63 sq in"
+    ],
+    "correct": "54 sq in",
+    "skill": "Area Story Problem",
+    "difficulty": "easy",
+    "grade_band": "4th",
+    "hint": "Multiply length × width to find the area.",
+    "explanation": "9*6 = 54 sq in."
+  },
+  {
+    "id": "ian-site-a6-03",
+    "question": "Ian's garden is L-shaped. One part is 8 feet by 3 feet. The other part is 3 feet by 4 feet. The two parts make an L (they do not overlap). What is the area of the garden?",
+    "answers": [
+      "36 sq ft",
+      "56 sq ft",
+      "76 sq ft",
+      "42 sq ft"
+    ],
+    "correct": "36 sq ft",
+    "skill": "Area Story Problem",
+    "difficulty": "easy",
+    "grade_band": "4th",
+    "hint": "Split into rectangles and add, or find the big rectangle and subtract the missing piece.",
+    "explanation": "8*7 - 5*4 = 36 sq ft."
+  },
+  {
+    "id": "ian-site-a6-04",
+    "question": "A kitchen counter is an L. One stretch is 8 feet by 2 feet, and the other stretch is 5 feet by 2 feet. They meet at a corner and do not overlap. What is the area of the counter?",
+    "answers": [
+      "26 sq ft",
+      "56 sq ft",
+      "86 sq ft",
+      "32 sq ft"
+    ],
+    "correct": "26 sq ft",
+    "skill": "Area Story Problem",
+    "difficulty": "easy",
+    "grade_band": "4th",
+    "hint": "Split into rectangles and add, or find the big rectangle and subtract the missing piece.",
+    "explanation": "8*7 - 6*5 = 26 sq ft."
+  },
+  {
+    "id": "ian-site-a6-05",
+    "question": "Ian's bedroom floor is 12 feet by 10 feet. A closet 4 feet by 3 feet is cut out of one corner. What is the area of the bedroom floor?",
+    "answers": [
+      "108 sq ft",
+      "120 sq ft",
+      "132 sq ft",
+      "114 sq ft"
+    ],
+    "correct": "108 sq ft",
+    "skill": "Area Story Problem",
+    "difficulty": "medium",
+    "grade_band": "4th",
+    "hint": "Split into rectangles and add, or find the big rectangle and subtract the missing piece.",
+    "explanation": "12*10 - 4*3 = 108 sq ft."
+  },
+  {
+    "id": "ian-site-a6-06",
+    "question": "The baseball dugout floor is an L. The walkway is 12 feet by 4 feet. The bench area is 8 feet by 6 feet and is attached at one end (they do not overlap). What is the area of the dugout floor?",
+    "answers": [
+      "96 sq ft",
+      "120 sq ft",
+      "144 sq ft",
+      "102 sq ft"
+    ],
+    "correct": "96 sq ft",
+    "skill": "Area Story Problem",
+    "difficulty": "medium",
+    "grade_band": "4th",
+    "hint": "Split into rectangles and add, or find the big rectangle and subtract the missing piece.",
+    "explanation": "12*10 - 4*6 = 96 sq ft."
+  },
+  {
+    "id": "ian-site-a6-07",
+    "question": "A rectangular patio is 11 feet long and 8 feet wide. A 3-foot by 3-foot square planter is cut out of one corner. What is the area of the walking space?",
+    "answers": [
+      "79 sq ft",
+      "88 sq ft",
+      "97 sq ft",
+      "85 sq ft"
+    ],
+    "correct": "79 sq ft",
+    "skill": "Area Story Problem",
+    "difficulty": "medium",
+    "grade_band": "4th",
+    "hint": "Split into rectangles and add, or find the big rectangle and subtract the missing piece.",
+    "explanation": "11*8 - 3*3 = 79 sq ft."
+  },
+  {
+    "id": "ian-site-a6-08",
+    "question": "The playground has a T-shaped sandbox. The top is 10 feet by 3 feet, and the stem is 4 feet by 6 feet. What is the area of the sandbox?",
+    "answers": [
+      "54 sq ft",
+      "58 sq ft",
+      "50 sq ft",
+      "62 sq ft"
+    ],
+    "correct": "54 sq ft",
+    "skill": "Area Story Problem",
+    "difficulty": "hard",
+    "grade_band": "4th",
+    "hint": "Split into rectangles and add, or find the big rectangle and subtract the missing piece.",
+    "explanation": "10*3 + 4*6 = 54 sq ft."
+  },
+  {
+    "id": "ian-site-a6-09",
+    "question": "A pool deck is a U-shape. The whole rectangle around it would be 14 feet by 10 feet, but the pool cuts an 8-foot by 6-foot rectangle out of one side. What is the area of the deck?",
+    "answers": [
+      "92 sq ft",
+      "140 sq ft",
+      "188 sq ft",
+      "98 sq ft"
+    ],
+    "correct": "92 sq ft",
+    "skill": "Area Story Problem",
+    "difficulty": "hard",
+    "grade_band": "4th",
+    "hint": "Split into rectangles and add, or find the big rectangle and subtract the missing piece.",
+    "explanation": "14*10 - 8*6 = 92 sq ft."
+  },
+  {
+    "id": "ian-site-a6-10",
+    "question": "A school hallway is 20 feet by 8 feet, plus a 6-foot by 5-foot alcove on the side (together they make an L and do not overlap). What is the floor area?",
+    "answers": [
+      "190 sq ft",
+      "260 sq ft",
+      "330 sq ft",
+      "196 sq ft"
+    ],
+    "correct": "190 sq ft",
+    "skill": "Area Story Problem",
+    "difficulty": "hard",
+    "grade_band": "4th",
+    "hint": "Split into rectangles and add, or find the big rectangle and subtract the missing piece.",
+    "explanation": "20*13 - 14*5 = 190 sq ft."
+  },
+  {
+    "id": "ian-site-a6-11",
+    "question": "A picture frame back is L-shaped. It is 9 centimeters wide and 6 centimeters tall, with a 5-by-3-centimeter rectangle missing from one corner. What is its area?",
+    "answers": [
+      "39 sq cm",
+      "54 sq cm",
+      "69 sq cm",
+      "45 sq cm"
+    ],
+    "correct": "39 sq cm",
+    "skill": "Area Story Problem",
+    "difficulty": "medium",
+    "grade_band": "4th",
+    "hint": "Split into rectangles and add, or find the big rectangle and subtract the missing piece.",
+    "explanation": "9*6 - 5*3 = 39 sq cm."
+  },
+  {
+    "id": "ian-site-a6-12",
+    "question": "A new U-shaped flower bed has a 8-foot by 3-foot back, and two side beds that are each 3 feet by 4 feet. What is the area of the flower bed?",
+    "answers": [
+      "48 sq ft",
+      "52 sq ft",
+      "44 sq ft",
+      "56 sq ft"
+    ],
+    "correct": "48 sq ft",
+    "skill": "Area Story Problem",
+    "difficulty": "hard",
+    "grade_band": "4th",
+    "hint": "Split into rectangles and add, or find the big rectangle and subtract the missing piece.",
+    "explanation": "8*3 + 3*4 + 3*4 = 48 sq ft."
+  },
+  {
+    "id": "ian-quest-001",
+    "question": "366 ÷ 6 = ?",
+    "answers": [
+      "71",
+      "61",
+      "60 R 5",
+      "60"
+    ],
+    "correct": "61",
+    "skill": "Long Division",
+    "difficulty": "hard",
+    "grade_band": "4th",
+    "hint": "Long division: 36 ÷ 6 = 6 (36, left 0); bring down 6 → 6 ÷ 6 = 1 (6, left 0). Answer: 61 (no remainder).",
+    "explanation": "Long division: 36 ÷ 6 = 6 (36, left 0); bring down 6 → 6 ÷ 6 = 1 (6, left 0). Answer: 61 (no remainder). Answer: 61."
+  },
+  {
+    "id": "ian-quest-002",
+    "question": "498 ÷ 4 = ?",
+    "answers": [
+      "124 R 1",
+      "123 R 2",
+      "124 R 2",
+      "114 R 2"
+    ],
+    "correct": "124 R 2",
+    "skill": "Long Division",
+    "difficulty": "hard",
+    "grade_band": "4th",
+    "hint": "Long division: 4 ÷ 4 = 1 (4, left 0); bring down 9 → 9 ÷ 4 = 2 (8, left 1); bring down 8 → 18 ÷ 4 = 4 (16, left 2). Answer: 124 R 2.",
+    "explanation": "Long division: 4 ÷ 4 = 1 (4, left 0); bring down 9 → 9 ÷ 4 = 2 (8, left 1); bring down 8 → 18 ÷ 4 = 4 (16, left 2). Answer: 124 R 2. Answer: 124 R 2."
+  },
+  {
+    "id": "ian-quest-003",
+    "question": "5167 ÷ 6 = ?",
+    "answers": [
+      "862 R 1",
+      "861",
+      "861 R 1",
+      "860 R 1"
+    ],
+    "correct": "861 R 1",
+    "skill": "Long Division",
+    "difficulty": "hard",
+    "grade_band": "4th",
+    "hint": "Long division: 51 ÷ 6 = 8 (48, left 3); bring down 6 → 36 ÷ 6 = 6 (36, left 0); bring down 7 → 7 ÷ 6 = 1 (6, left 1). Answer: 861 R 1.",
+    "explanation": "Long division: 51 ÷ 6 = 8 (48, left 3); bring down 6 → 36 ÷ 6 = 6 (36, left 0); bring down 7 → 7 ÷ 6 = 1 (6, left 1). Answer: 861 R 1. Answer: 861 R 1."
+  },
+  {
+    "id": "ian-quest-004",
+    "question": "112 ÷ 3 = ?",
+    "answers": [
+      "27 R 1",
+      "47 R 1",
+      "36 R 1",
+      "37 R 1"
+    ],
+    "correct": "37 R 1",
+    "skill": "Long Division",
+    "difficulty": "hard",
+    "grade_band": "4th",
+    "hint": "Long division: 11 ÷ 3 = 3 (9, left 2); bring down 2 → 22 ÷ 3 = 7 (21, left 1). Answer: 37 R 1.",
+    "explanation": "Long division: 11 ÷ 3 = 3 (9, left 2); bring down 2 → 22 ÷ 3 = 7 (21, left 1). Answer: 37 R 1. Answer: 37 R 1."
+  },
+  {
+    "id": "ian-quest-005",
+    "question": "9869 ÷ 5 = ?",
+    "answers": [
+      "1973 R 4",
+      "1963 R 4",
+      "1973 R 3",
+      "1972 R 4"
+    ],
+    "correct": "1973 R 4",
+    "skill": "Long Division",
+    "difficulty": "hard",
+    "grade_band": "4th",
+    "hint": "Long division: 9 ÷ 5 = 1 (5, left 4); bring down 8 → 48 ÷ 5 = 9 (45, left 3); bring down 6 → 36 ÷ 5 = 7 (35, left 1); bring down 9 → 19 ÷ 5 = 3 (15, left 4). Answer: 1973 R 4.",
+    "explanation": "Long division: 9 ÷ 5 = 1 (5, left 4); bring down 8 → 48 ÷ 5 = 9 (45, left 3); bring down 6 → 36 ÷ 5 = 7 (35, left 1); bring down 9 → 19 ÷ 5 = 3 (15, left 4). Answer: 1973 R 4. Answer: 1973 R 4."
+  },
+  {
+    "id": "ian-quest-006",
+    "question": "6567 ÷ 5 = ?",
+    "answers": [
+      "1313",
+      "1314 R 2",
+      "1312 R 2",
+      "1313 R 2"
+    ],
+    "correct": "1313 R 2",
+    "skill": "Long Division",
+    "difficulty": "hard",
+    "grade_band": "4th",
+    "hint": "Long division: 6 ÷ 5 = 1 (5, left 1); bring down 5 → 15 ÷ 5 = 3 (15, left 0); bring down 6 → 6 ÷ 5 = 1 (5, left 1); bring down 7 → 17 ÷ 5 = 3 (15, left 2). Answer: 1313 R 2.",
+    "explanation": "Long division: 6 ÷ 5 = 1 (5, left 1); bring down 5 → 15 ÷ 5 = 3 (15, left 0); bring down 6 → 6 ÷ 5 = 1 (5, left 1); bring down 7 → 17 ÷ 5 = 3 (15, left 2). Answer: 1313 R 2. Answer: 1313 R 2."
+  },
+  {
+    "id": "ian-quest-007",
+    "question": "952 ÷ 5 = ?",
+    "answers": [
+      "190",
+      "190 R 2",
+      "200 R 2",
+      "180 R 2"
+    ],
+    "correct": "190 R 2",
+    "skill": "Long Division",
+    "difficulty": "hard",
+    "grade_band": "4th",
+    "hint": "Long division: 9 ÷ 5 = 1 (5, left 4); bring down 5 → 45 ÷ 5 = 9 (45, left 0); bring down 2 → 2 ÷ 5 = 0 (0, left 2). Answer: 190 R 2.",
+    "explanation": "Long division: 9 ÷ 5 = 1 (5, left 4); bring down 5 → 45 ÷ 5 = 9 (45, left 0); bring down 2 → 2 ÷ 5 = 0 (0, left 2). Answer: 190 R 2. Answer: 190 R 2."
+  },
+  {
+    "id": "ian-quest-008",
+    "question": "636 ÷ 4 = ?",
+    "answers": [
+      "159 R 2",
+      "159",
+      "158 R 3",
+      "149"
+    ],
+    "correct": "159",
+    "skill": "Long Division",
+    "difficulty": "hard",
+    "grade_band": "4th",
+    "hint": "Long division: 6 ÷ 4 = 1 (4, left 2); bring down 3 → 23 ÷ 4 = 5 (20, left 3); bring down 6 → 36 ÷ 4 = 9 (36, left 0). Answer: 159 (no remainder).",
+    "explanation": "Long division: 6 ÷ 4 = 1 (4, left 2); bring down 3 → 23 ÷ 4 = 5 (20, left 3); bring down 6 → 36 ÷ 4 = 9 (36, left 0). Answer: 159 (no remainder). Answer: 159."
+  },
+  {
+    "id": "ian-quest-009",
+    "question": "8416 ÷ 7 = ?",
+    "answers": [
+      "1202 R 2",
+      "1212 R 2",
+      "1202",
+      "1202 R 1"
+    ],
+    "correct": "1202 R 2",
+    "skill": "Long Division",
+    "difficulty": "hard",
+    "grade_band": "4th",
+    "hint": "Long division: 8 ÷ 7 = 1 (7, left 1); bring down 4 → 14 ÷ 7 = 2 (14, left 0); bring down 1 → 1 ÷ 7 = 0 (0, left 1); bring down 6 → 16 ÷ 7 = 2 (14, left 2). Answer: 1202 R 2.",
+    "explanation": "Long division: 8 ÷ 7 = 1 (7, left 1); bring down 4 → 14 ÷ 7 = 2 (14, left 0); bring down 1 → 1 ÷ 7 = 0 (0, left 1); bring down 6 → 16 ÷ 7 = 2 (14, left 2). Answer: 1202 R 2. Answer: 1202 R 2."
+  },
+  {
+    "id": "ian-quest-010",
+    "question": "822 ÷ 7 = ?",
+    "answers": [
+      "118 R 3",
+      "117 R 3",
+      "107 R 3",
+      "117 R 2"
+    ],
+    "correct": "117 R 3",
+    "skill": "Long Division",
+    "difficulty": "hard",
+    "grade_band": "4th",
+    "hint": "Long division: 8 ÷ 7 = 1 (7, left 1); bring down 2 → 12 ÷ 7 = 1 (7, left 5); bring down 2 → 52 ÷ 7 = 7 (49, left 3). Answer: 117 R 3.",
+    "explanation": "Long division: 8 ÷ 7 = 1 (7, left 1); bring down 2 → 12 ÷ 7 = 1 (7, left 5); bring down 2 → 52 ÷ 7 = 7 (49, left 3). Answer: 117 R 3. Answer: 117 R 3."
+  },
+  {
+    "id": "ian-quest-011",
+    "question": "3694 ÷ 9 = ?",
+    "answers": [
+      "411 R 4",
+      "400 R 4",
+      "410 R 4",
+      "420 R 4"
+    ],
+    "correct": "410 R 4",
+    "skill": "Long Division",
+    "difficulty": "hard",
+    "grade_band": "4th",
+    "hint": "Long division: 36 ÷ 9 = 4 (36, left 0); bring down 9 → 9 ÷ 9 = 1 (9, left 0); bring down 4 → 4 ÷ 9 = 0 (0, left 4). Answer: 410 R 4.",
+    "explanation": "Long division: 36 ÷ 9 = 4 (36, left 0); bring down 9 → 9 ÷ 9 = 1 (9, left 0); bring down 4 → 4 ÷ 9 = 0 (0, left 4). Answer: 410 R 4. Answer: 410 R 4."
+  },
+  {
+    "id": "ian-quest-012",
+    "question": "819 ÷ 2 = ?",
+    "answers": [
+      "409",
+      "409 R 1",
+      "419 R 1",
+      "410 R 1"
+    ],
+    "correct": "409 R 1",
+    "skill": "Long Division",
+    "difficulty": "hard",
+    "grade_band": "4th",
+    "hint": "Long division: 8 ÷ 2 = 4 (8, left 0); bring down 1 → 1 ÷ 2 = 0 (0, left 1); bring down 9 → 19 ÷ 2 = 9 (18, left 1). Answer: 409 R 1.",
+    "explanation": "Long division: 8 ÷ 2 = 4 (8, left 0); bring down 1 → 1 ÷ 2 = 0 (0, left 1); bring down 9 → 19 ÷ 2 = 9 (18, left 1). Answer: 409 R 1. Answer: 409 R 1."
+  },
+  {
+    "id": "ian-quest-013",
+    "question": "Ian buys 5 packs of 21 stickers. He puts 8 stickers on each page of his album. How many pages does he need for all his stickers?",
+    "answers": [
+      "12 pages",
+      "15 pages",
+      "13 pages",
+      "14 pages"
+    ],
+    "correct": "14 pages",
+    "skill": "Multi-Step Word Problem",
+    "difficulty": "hard",
+    "grade_band": "4th",
+    "hint": "Step 1: 5 × 21 = 105 stickers. Step 2: 105 ÷ 8 = 13 R 1. Since 1 more sticker is needed, round up to 14 pages.",
+    "explanation": "Step 1: 5 × 21 = 105 stickers. Step 2: 105 ÷ 8 = 13 R 1. Since 1 more sticker is needed, round up to 14 pages. Answer: 14 pages."
+  },
+  {
+    "id": "ian-quest-014",
+    "question": "6 classes are going on a field trip, with 19 students in each class. Each van holds 8 students. How many vans are needed?",
+    "answers": [
+      "14 vans",
+      "16 vans",
+      "15 vans",
+      "13 vans"
+    ],
+    "correct": "15 vans",
+    "skill": "Multi-Step Word Problem",
+    "difficulty": "hard",
+    "grade_band": "4th",
+    "hint": "Step 1: 6 × 19 = 114 students. Step 2: 114 ÷ 8 = 14 R 2. Since 2 more students are needed, round up to 15 vans.",
+    "explanation": "Step 1: 6 × 19 = 114 students. Step 2: 114 ÷ 8 = 14 R 2. Since 2 more students are needed, round up to 15 vans. Answer: 15 vans."
+  },
+  {
+    "id": "ian-quest-015",
+    "question": "5 classes are going on a field trip, with 16 students in each class. Each van holds 9 students. How many vans are needed?",
+    "answers": [
+      "9 vans",
+      "7 vans",
+      "10 vans",
+      "8 vans"
+    ],
+    "correct": "9 vans",
+    "skill": "Multi-Step Word Problem",
+    "difficulty": "hard",
+    "grade_band": "4th",
+    "hint": "Step 1: 5 × 16 = 80 students. Step 2: 80 ÷ 9 = 8 R 8. Since 8 more students are needed, round up to 9 vans.",
+    "explanation": "Step 1: 5 × 16 = 80 students. Step 2: 80 ÷ 9 = 8 R 8. Since 8 more students are needed, round up to 9 vans. Answer: 9 vans."
+  },
+  {
+    "id": "ian-quest-016",
+    "question": "A coach brings snacks for 18 players. Each player gets 3 granola bars. Each box has 8 bars. How many boxes does the coach need?",
+    "answers": [
+      "7 boxes",
+      "8 boxes",
+      "6 boxes",
+      "5 boxes"
+    ],
+    "correct": "7 boxes",
+    "skill": "Multi-Step Word Problem",
+    "difficulty": "hard",
+    "grade_band": "4th",
+    "hint": "Step 1: 18 × 3 = 54 granola bars. Step 2: 54 ÷ 8 = 6 R 6. Since 6 more granola bars are needed, round up to 7 boxes.",
+    "explanation": "Step 1: 18 × 3 = 54 granola bars. Step 2: 54 ÷ 8 = 6 R 6. Since 6 more granola bars are needed, round up to 7 boxes. Answer: 7 boxes."
+  },
+  {
+    "id": "ian-quest-017",
+    "question": "A teacher has 24 kids. She needs to give each kid 2 pencils. Each pack has 8 pencils. How many packs does the teacher need?",
+    "answers": [
+      "48 packs",
+      "5 packs",
+      "6 packs",
+      "8 packs"
+    ],
+    "correct": "6 packs",
+    "skill": "Multi-Step Word Problem",
+    "difficulty": "hard",
+    "grade_band": "4th",
+    "hint": "Step 1: 24 × 2 = 48 pencils. Step 2: 48 ÷ 8 = 6 with no remainder, so 6 packs is exact.",
+    "explanation": "Step 1: 24 × 2 = 48 pencils. Step 2: 48 ÷ 8 = 6 with no remainder, so 6 packs is exact. Answer: 6 packs."
+  },
+  {
+    "id": "ian-quest-018",
+    "question": "A teacher has 23 kids. She needs to give each kid 4 pencils. Each pack has 9 pencils. How many packs does the teacher need?",
+    "answers": [
+      "10 packs",
+      "12 packs",
+      "11 packs",
+      "9 packs"
+    ],
+    "correct": "11 packs",
+    "skill": "Multi-Step Word Problem",
+    "difficulty": "hard",
+    "grade_band": "4th",
+    "hint": "Step 1: 23 × 4 = 92 pencils. Step 2: 92 ÷ 9 = 10 R 2. Since 2 more pencils are needed, round up to 11 packs.",
+    "explanation": "Step 1: 23 × 4 = 92 pencils. Step 2: 92 ÷ 9 = 10 R 2. Since 2 more pencils are needed, round up to 11 packs. Answer: 11 packs."
+  },
+  {
+    "id": "ian-quest-019",
+    "question": "Maya is planning a party for 23 friends. Each friend gets 2 cupcakes. Each tray holds 6 cupcakes. How many trays does Maya need?",
+    "answers": [
+      "9 trays",
+      "7 trays",
+      "8 trays",
+      "6 trays"
+    ],
+    "correct": "8 trays",
+    "skill": "Multi-Step Word Problem",
+    "difficulty": "hard",
+    "grade_band": "4th",
+    "hint": "Step 1: 23 × 2 = 46 cupcakes. Step 2: 46 ÷ 6 = 7 R 4. Since 4 more cupcakes are needed, round up to 8 trays.",
+    "explanation": "Step 1: 23 × 2 = 46 cupcakes. Step 2: 46 ÷ 6 = 7 R 4. Since 4 more cupcakes are needed, round up to 8 trays. Answer: 8 trays."
+  },
+  {
+    "id": "ian-quest-020",
+    "question": "Maya is planning a party for 19 friends. Each friend gets 4 cupcakes. Each tray holds 9 cupcakes. How many trays does Maya need?",
+    "answers": [
+      "8 trays",
+      "10 trays",
+      "7 trays",
+      "9 trays"
+    ],
+    "correct": "9 trays",
+    "skill": "Multi-Step Word Problem",
+    "difficulty": "hard",
+    "grade_band": "4th",
+    "hint": "Step 1: 19 × 4 = 76 cupcakes. Step 2: 76 ÷ 9 = 8 R 4. Since 4 more cupcakes are needed, round up to 9 trays.",
+    "explanation": "Step 1: 19 × 4 = 76 cupcakes. Step 2: 76 ÷ 9 = 8 R 4. Since 4 more cupcakes are needed, round up to 9 trays. Answer: 9 trays."
+  },
+  {
+    "id": "ian-quest-021",
+    "question": "26 × 4 = ?",
+    "answers": [
+      "114",
+      "94",
+      "78",
+      "104"
+    ],
+    "correct": "104",
+    "skill": "Multiplication",
+    "difficulty": "easy",
+    "grade_band": "4th",
+    "hint": "Break it apart: 26 × 4 = (20 × 4) + (6 × 4) = 80 + 24.",
+    "explanation": "Break it apart: 26 × 4 = (20 × 4) + (6 × 4) = 80 + 24. Answer: 104."
+  },
+  {
+    "id": "ian-quest-022",
+    "question": "15 × 6 = ?",
+    "answers": [
+      "90",
+      "75",
+      "96",
+      "100"
+    ],
+    "correct": "90",
+    "skill": "Multiplication",
+    "difficulty": "easy",
+    "grade_band": "4th",
+    "hint": "Break it apart: 15 × 6 = (10 × 6) + (5 × 6) = 60 + 30.",
+    "explanation": "Break it apart: 15 × 6 = (10 × 6) + (5 × 6) = 60 + 30. Answer: 90."
+  },
+  {
+    "id": "ian-quest-023",
+    "question": "32 × 9 = ?",
+    "answers": [
+      "288",
+      "278",
+      "256",
+      "297"
+    ],
+    "correct": "288",
+    "skill": "Multiplication",
+    "difficulty": "easy",
+    "grade_band": "4th",
+    "hint": "Break it apart: 32 × 9 = (30 × 9) + (2 × 9) = 270 + 18.",
+    "explanation": "Break it apart: 32 × 9 = (30 × 9) + (2 × 9) = 270 + 18. Answer: 288."
+  },
+  {
+    "id": "ian-quest-024",
+    "question": "24 × 4 = ?",
+    "answers": [
+      "72",
+      "106",
+      "86",
+      "96"
+    ],
+    "correct": "96",
+    "skill": "Multiplication",
+    "difficulty": "easy",
+    "grade_band": "4th",
+    "hint": "Break it apart: 24 × 4 = (20 × 4) + (4 × 4) = 80 + 16.",
+    "explanation": "Break it apart: 24 × 4 = (20 × 4) + (4 × 4) = 80 + 16. Answer: 96."
+  },
+  {
+    "id": "ian-quest-025",
+    "question": "16 × 5 = ?",
+    "answers": [
+      "64",
+      "80",
+      "90",
+      "50"
+    ],
+    "correct": "80",
+    "skill": "Multiplication",
+    "difficulty": "easy",
+    "grade_band": "4th",
+    "hint": "Break it apart: 16 × 5 = (10 × 5) + (6 × 5) = 50 + 30.",
+    "explanation": "Break it apart: 16 × 5 = (10 × 5) + (6 × 5) = 50 + 30. Answer: 80."
+  },
+  {
+    "id": "ian-quest-026",
+    "question": "22 × 9 = ?",
+    "answers": [
+      "198",
+      "208",
+      "176",
+      "188"
+    ],
+    "correct": "198",
+    "skill": "Multiplication",
+    "difficulty": "easy",
+    "grade_band": "4th",
+    "hint": "Break it apart: 22 × 9 = (20 × 9) + (2 × 9) = 180 + 18.",
+    "explanation": "Break it apart: 22 × 9 = (20 × 9) + (2 × 9) = 180 + 18. Answer: 198."
+  },
+  {
+    "id": "ian-quest-027",
+    "question": "36 × 4 = ?",
+    "answers": [
+      "124",
+      "108",
+      "144",
+      "134"
+    ],
+    "correct": "144",
+    "skill": "Multiplication",
+    "difficulty": "easy",
+    "grade_band": "4th",
+    "hint": "Break it apart: 36 × 4 = (30 × 4) + (6 × 4) = 120 + 24.",
+    "explanation": "Break it apart: 36 × 4 = (30 × 4) + (6 × 4) = 120 + 24. Answer: 144."
+  },
+  {
+    "id": "ian-quest-028",
+    "question": "23 × 5 = ?",
+    "answers": [
+      "105",
+      "120",
+      "115",
+      "125"
+    ],
+    "correct": "115",
+    "skill": "Multiplication",
+    "difficulty": "easy",
+    "grade_band": "4th",
+    "hint": "Break it apart: 23 × 5 = (20 × 5) + (3 × 5) = 100 + 15.",
+    "explanation": "Break it apart: 23 × 5 = (20 × 5) + (3 × 5) = 100 + 15. Answer: 115."
+  },
+  {
+    "id": "ian-quest-029",
+    "question": "485 × 3 = ?",
+    "answers": [
+      "1445",
+      "1455",
+      "1465",
+      "1940"
+    ],
+    "correct": "1455",
+    "skill": "Multi-Digit Multiplication",
+    "difficulty": "medium",
+    "grade_band": "4th",
+    "hint": "Break 485 into hundreds, tens and ones, multiply each by 3, then add.",
+    "explanation": "Break 485 into hundreds, tens and ones, multiply each by 3, then add. Answer: 1455."
+  },
+  {
+    "id": "ian-quest-030",
+    "question": "355 × 6 = ?",
+    "answers": [
+      "2140",
+      "2124",
+      "2130",
+      "2485"
+    ],
+    "correct": "2130",
+    "skill": "Multi-Digit Multiplication",
+    "difficulty": "medium",
+    "grade_band": "4th",
+    "hint": "Break 355 into hundreds, tens and ones, multiply each by 6, then add.",
+    "explanation": "Break 355 into hundreds, tens and ones, multiply each by 6, then add. Answer: 2130."
+  },
+  {
+    "id": "ian-quest-031",
+    "question": "345 × 4 = ?",
+    "answers": [
+      "1725",
+      "1370",
+      "1390",
+      "1380"
+    ],
+    "correct": "1380",
+    "skill": "Multi-Digit Multiplication",
+    "difficulty": "medium",
+    "grade_band": "4th",
+    "hint": "Break 345 into hundreds, tens and ones, multiply each by 4, then add.",
+    "explanation": "Break 345 into hundreds, tens and ones, multiply each by 4, then add. Answer: 1380."
+  },
+  {
+    "id": "ian-quest-032",
+    "question": "451 × 2 = ?",
+    "answers": [
+      "902",
+      "892",
+      "1353",
+      "900"
+    ],
+    "correct": "902",
+    "skill": "Multi-Digit Multiplication",
+    "difficulty": "medium",
+    "grade_band": "4th",
+    "hint": "Break 451 into hundreds, tens and ones, multiply each by 2, then add.",
+    "explanation": "Break 451 into hundreds, tens and ones, multiply each by 2, then add. Answer: 902."
+  },
+  {
+    "id": "ian-quest-033",
+    "question": "12 × 18 = ?",
+    "answers": [
+      "216",
+      "316",
+      "228",
+      "198"
+    ],
+    "correct": "216",
+    "skill": "Multi-Digit Multiplication",
+    "difficulty": "medium",
+    "grade_band": "4th",
+    "hint": "Split 18 into 10 + 8: 12×10 = 120, 12×8 = 96. Add them.",
+    "explanation": "Split 18 into 10 + 8: 12×10 = 120, 12×8 = 96. Add them. Answer: 216."
+  },
+  {
+    "id": "ian-quest-034",
+    "question": "17 × 14 = ?",
+    "answers": [
+      "248",
+      "238",
+      "228",
+      "255"
+    ],
+    "correct": "238",
+    "skill": "Multi-Digit Multiplication",
+    "difficulty": "medium",
+    "grade_band": "4th",
+    "hint": "Split 14 into 10 + 4: 17×10 = 170, 17×4 = 68. Add them.",
+    "explanation": "Split 14 into 10 + 4: 17×10 = 170, 17×4 = 68. Add them. Answer: 238."
+  },
+  {
+    "id": "ian-quest-035",
+    "question": "12 × 27 = ?",
+    "answers": [
+      "334",
+      "424",
+      "324",
+      "314"
+    ],
+    "correct": "324",
+    "skill": "Multi-Digit Multiplication",
+    "difficulty": "medium",
+    "grade_band": "4th",
+    "hint": "Split 27 into 20 + 7: 12×20 = 240, 12×7 = 84. Add them.",
+    "explanation": "Split 27 into 20 + 7: 12×20 = 240, 12×7 = 84. Add them. Answer: 324."
+  },
+  {
+    "id": "ian-quest-036",
+    "question": "376 ÷ 4 = ?",
+    "answers": [
+      "84",
+      "104",
+      "94",
+      "95"
+    ],
+    "correct": "94",
+    "skill": "Division",
+    "difficulty": "medium",
+    "grade_band": "4th",
+    "hint": "Think multiplication: 4 × ? = 376. Try 4 × 90 first, then count up.",
+    "explanation": "Think multiplication: 4 × ? = 376. Try 4 × 90 first, then count up. Answer: 94."
+  },
+  {
+    "id": "ian-quest-037",
+    "question": "450 ÷ 3 = ?",
+    "answers": [
+      "149",
+      "140",
+      "151",
+      "150"
+    ],
+    "correct": "150",
+    "skill": "Division",
+    "difficulty": "medium",
+    "grade_band": "4th",
+    "hint": "Think multiplication: 3 × ? = 450. Try 3 × 150 first, then count up.",
+    "explanation": "Think multiplication: 3 × ? = 450. Try 3 × 150 first, then count up. Answer: 150."
+  },
+  {
+    "id": "ian-quest-038",
+    "question": "672 ÷ 8 = ?",
+    "answers": [
+      "664",
+      "85",
+      "84",
+      "83"
+    ],
+    "correct": "84",
+    "skill": "Division",
+    "difficulty": "medium",
+    "grade_band": "4th",
+    "hint": "Think multiplication: 8 × ? = 672. Try 8 × 80 first, then count up.",
+    "explanation": "Think multiplication: 8 × ? = 672. Try 8 × 80 first, then count up. Answer: 84."
+  },
+  {
+    "id": "ian-quest-039",
+    "question": "648 ÷ 8 = ?",
+    "answers": [
+      "82",
+      "91",
+      "640",
+      "81"
+    ],
+    "correct": "81",
+    "skill": "Division",
+    "difficulty": "medium",
+    "grade_band": "4th",
+    "hint": "Think multiplication: 8 × ? = 648. Try 8 × 80 first, then count up.",
+    "explanation": "Think multiplication: 8 × ? = 648. Try 8 × 80 first, then count up. Answer: 81."
+  },
+  {
+    "id": "ian-quest-040",
+    "question": "114 ÷ 2 = ?",
+    "answers": [
+      "47",
+      "112",
+      "57",
+      "56"
+    ],
+    "correct": "57",
+    "skill": "Division",
+    "difficulty": "medium",
+    "grade_band": "4th",
+    "hint": "Think multiplication: 2 × ? = 114. Try 2 × 50 first, then count up.",
+    "explanation": "Think multiplication: 2 × ? = 114. Try 2 × 50 first, then count up. Answer: 57."
+  },
+  {
+    "id": "ian-quest-041",
+    "question": "630 ÷ 9 = ?",
+    "answers": [
+      "70",
+      "71",
+      "621",
+      "69"
+    ],
+    "correct": "70",
+    "skill": "Division",
+    "difficulty": "medium",
+    "grade_band": "4th",
+    "hint": "Think multiplication: 9 × ? = 630. Try 9 × 70 first, then count up.",
+    "explanation": "Think multiplication: 9 × ? = 630. Try 9 × 70 first, then count up. Answer: 70."
+  },
+  {
+    "id": "ian-quest-042",
+    "question": "2/6 − 1/6",
+    "answers": [
+      "3/6",
+      "1/6",
+      "2/6",
+      "1/12"
+    ],
+    "correct": "1/6",
+    "skill": "Fractions (Like Denominators)",
+    "difficulty": "medium",
+    "grade_band": "4th",
+    "hint": "Same denominator? Subtract only the top numbers (2 − 1) and keep the bottom number 6.",
+    "explanation": "Same denominator? Subtract only the top numbers (2 − 1) and keep the bottom number 6. Answer: 1/6."
+  },
+  {
+    "id": "ian-quest-043",
+    "question": "1/3 + 1/3",
+    "answers": [
+      "2/6",
+      "3/3",
+      "2/4",
+      "2/3"
+    ],
+    "correct": "2/3",
+    "skill": "Fractions (Like Denominators)",
+    "difficulty": "medium",
+    "grade_band": "4th",
+    "hint": "Same denominator? Add only the top numbers (1 + 1) and keep the bottom number 3.",
+    "explanation": "Same denominator? Add only the top numbers (1 + 1) and keep the bottom number 3. Answer: 2/3."
+  },
+  {
+    "id": "ian-quest-044",
+    "question": "3/9 − 2/9",
+    "answers": [
+      "2/9",
+      "1/9",
+      "5/9",
+      "1/18"
+    ],
+    "correct": "1/9",
+    "skill": "Fractions (Like Denominators)",
+    "difficulty": "medium",
+    "grade_band": "4th",
+    "hint": "Same denominator? Subtract only the top numbers (3 − 2) and keep the bottom number 9.",
+    "explanation": "Same denominator? Subtract only the top numbers (3 − 2) and keep the bottom number 9. Answer: 1/9."
+  },
+  {
+    "id": "ian-quest-045",
+    "question": "2/12 + 3/12",
+    "answers": [
+      "4/12",
+      "5/13",
+      "5/12",
+      "5/24"
+    ],
+    "correct": "5/12",
+    "skill": "Fractions (Like Denominators)",
+    "difficulty": "medium",
+    "grade_band": "4th",
+    "hint": "Same denominator? Add only the top numbers (2 + 3) and keep the bottom number 12.",
+    "explanation": "Same denominator? Add only the top numbers (2 + 3) and keep the bottom number 12. Answer: 5/12."
+  },
+  {
+    "id": "ian-quest-046",
+    "question": "4/9 + 4/9",
+    "answers": [
+      "8/18",
+      "9/9",
+      "8/10",
+      "8/9"
+    ],
+    "correct": "8/9",
+    "skill": "Fractions (Like Denominators)",
+    "difficulty": "medium",
+    "grade_band": "4th",
+    "hint": "Same denominator? Add only the top numbers (4 + 4) and keep the bottom number 9.",
+    "explanation": "Same denominator? Add only the top numbers (4 + 4) and keep the bottom number 9. Answer: 8/9."
+  },
+  {
+    "id": "ian-quest-047",
+    "question": "3/8 + 4/8",
+    "answers": [
+      "7/8",
+      "7/9",
+      "7/16",
+      "6/8"
+    ],
+    "correct": "7/8",
+    "skill": "Fractions (Like Denominators)",
+    "difficulty": "medium",
+    "grade_band": "4th",
+    "hint": "Same denominator? Add only the top numbers (3 + 4) and keep the bottom number 8.",
+    "explanation": "Same denominator? Add only the top numbers (3 + 4) and keep the bottom number 8. Answer: 7/8."
+  },
+  {
+    "id": "ian-quest-048",
+    "question": "2/6 + 3/6",
+    "answers": [
+      "6/6",
+      "4/6",
+      "5/6",
+      "5/7"
+    ],
+    "correct": "5/6",
+    "skill": "Fractions (Like Denominators)",
+    "difficulty": "medium",
+    "grade_band": "4th",
+    "hint": "Same denominator? Add only the top numbers (2 + 3) and keep the bottom number 6.",
+    "explanation": "Same denominator? Add only the top numbers (2 + 3) and keep the bottom number 6. Answer: 5/6."
+  },
+  {
+    "id": "ian-quest-049",
+    "question": "Which fraction is equal to 3/5?",
+    "answers": [
+      "3/25",
+      "15/5",
+      "16/25",
+      "15/25"
+    ],
+    "correct": "15/25",
+    "skill": "Equivalent Fractions",
+    "difficulty": "easy",
+    "grade_band": "4th",
+    "hint": "Multiply the top AND bottom by the same number: 3/5 = 3×5/5×5.",
+    "explanation": "Multiply the top AND bottom by the same number: 3/5 = 3×5/5×5. Answer: 15/25."
+  },
+  {
+    "id": "ian-quest-050",
+    "question": "Which fraction is equal to 1/2?",
+    "answers": [
+      "3/7",
+      "4/6",
+      "3/6",
+      "1/6"
+    ],
+    "correct": "3/6",
+    "skill": "Equivalent Fractions",
+    "difficulty": "easy",
+    "grade_band": "4th",
+    "hint": "Multiply the top AND bottom by the same number: 1/2 = 1×3/2×3.",
+    "explanation": "Multiply the top AND bottom by the same number: 1/2 = 1×3/2×3. Answer: 3/6."
+  },
+  {
+    "id": "ian-quest-051",
+    "question": "Which fraction is equal to 2/5?",
+    "answers": [
+      "4/11",
+      "4/10",
+      "5/10",
+      "4/7"
+    ],
+    "correct": "4/10",
+    "skill": "Equivalent Fractions",
+    "difficulty": "easy",
+    "grade_band": "4th",
+    "hint": "Multiply the top AND bottom by the same number: 2/5 = 2×2/5×2.",
+    "explanation": "Multiply the top AND bottom by the same number: 2/5 = 2×2/5×2. Answer: 4/10."
+  },
+  {
+    "id": "ian-quest-052",
+    "question": "Which fraction is equal to 3/4?",
+    "answers": [
+      "7/8",
+      "12/4",
+      "12/16",
+      "13/16"
+    ],
+    "correct": "12/16",
+    "skill": "Equivalent Fractions",
+    "difficulty": "easy",
+    "grade_band": "4th",
+    "hint": "Multiply the top AND bottom by the same number: 3/4 = 3×4/4×4.",
+    "explanation": "Multiply the top AND bottom by the same number: 3/4 = 3×4/4×4. Answer: 12/16."
+  },
+  {
+    "id": "ian-quest-053",
+    "question": "Which fraction is equal to 5/6?",
+    "answers": [
+      "25/6",
+      "5/30",
+      "25/31",
+      "25/30"
+    ],
+    "correct": "25/30",
+    "skill": "Equivalent Fractions",
+    "difficulty": "easy",
+    "grade_band": "4th",
+    "hint": "Multiply the top AND bottom by the same number: 5/6 = 5×5/6×5.",
+    "explanation": "Multiply the top AND bottom by the same number: 5/6 = 5×5/6×5. Answer: 25/30."
+  },
+  {
+    "id": "ian-quest-054",
+    "question": "Which number is a factor of 24?",
+    "answers": [
+      "10",
+      "12",
+      "9",
+      "5"
+    ],
+    "correct": "12",
+    "skill": "Factors",
+    "difficulty": "easy",
+    "grade_band": "4th",
+    "hint": "A factor divides 24 evenly with no remainder. 12 × 2 = 24.",
+    "explanation": "A factor divides 24 evenly with no remainder. 12 × 2 = 24. Answer: 12."
+  },
+  {
+    "id": "ian-quest-055",
+    "question": "Which number is a factor of 36?",
+    "answers": [
+      "7",
+      "11",
+      "5",
+      "12"
+    ],
+    "correct": "12",
+    "skill": "Factors",
+    "difficulty": "easy",
+    "grade_band": "4th",
+    "hint": "A factor divides 36 evenly with no remainder. 12 × 3 = 36.",
+    "explanation": "A factor divides 36 evenly with no remainder. 12 × 3 = 36. Answer: 12."
+  },
+  {
+    "id": "ian-quest-056",
+    "question": "Which number is a factor of 32?",
+    "answers": [
+      "9",
+      "8",
+      "3",
+      "5"
+    ],
+    "correct": "8",
+    "skill": "Factors",
+    "difficulty": "easy",
+    "grade_band": "4th",
+    "hint": "A factor divides 32 evenly with no remainder. 8 × 4 = 32.",
+    "explanation": "A factor divides 32 evenly with no remainder. 8 × 4 = 32. Answer: 8."
+  },
+  {
+    "id": "ian-quest-057",
+    "question": "Which number is a factor of 30?",
+    "answers": [
+      "9",
+      "7",
+      "11",
+      "6"
+    ],
+    "correct": "6",
+    "skill": "Factors",
+    "difficulty": "easy",
+    "grade_band": "4th",
+    "hint": "A factor divides 30 evenly with no remainder. 6 × 5 = 30.",
+    "explanation": "A factor divides 30 evenly with no remainder. 6 × 5 = 30. Answer: 6."
+  },
+  {
+    "id": "ian-quest-058",
+    "question": "Which number is a multiple of 8?",
+    "answers": [
+      "22",
+      "32",
+      "31",
+      "43"
+    ],
+    "correct": "32",
+    "skill": "Multiples",
+    "difficulty": "easy",
+    "grade_band": "4th",
+    "hint": "Skip-count by 8 (or use the times table): 8 × 4 = 32.",
+    "explanation": "Skip-count by 8 (or use the times table): 8 × 4 = 32. Answer: 32."
+  },
+  {
+    "id": "ian-quest-059",
+    "question": "Which number is a multiple of 3?",
+    "answers": [
+      "38",
+      "20",
+      "37",
+      "30"
+    ],
+    "correct": "30",
+    "skill": "Multiples",
+    "difficulty": "easy",
+    "grade_band": "4th",
+    "hint": "Skip-count by 3 (or use the times table): 3 × 10 = 30.",
+    "explanation": "Skip-count by 3 (or use the times table): 3 × 10 = 30. Answer: 30."
+  },
+  {
+    "id": "ian-quest-060",
+    "question": "Which number is a multiple of 9?",
+    "answers": [
+      "87",
+      "100",
+      "90",
+      "80"
+    ],
+    "correct": "90",
+    "skill": "Multiples",
+    "difficulty": "easy",
+    "grade_band": "4th",
+    "hint": "Skip-count by 9 (or use the times table): 9 × 10 = 90.",
+    "explanation": "Skip-count by 9 (or use the times table): 9 × 10 = 90. Answer: 90."
+  },
+  {
+    "id": "ian-quest-061",
+    "question": "Which number is a multiple of 4?",
+    "answers": [
+      "47",
+      "44",
+      "39",
+      "54"
+    ],
+    "correct": "44",
+    "skill": "Multiples",
+    "difficulty": "easy",
+    "grade_band": "4th",
+    "hint": "Skip-count by 4 (or use the times table): 4 × 11 = 44.",
+    "explanation": "Skip-count by 4 (or use the times table): 4 × 11 = 44. Answer: 44."
+  },
+  {
+    "id": "ian-quest-062",
+    "question": "A rectangle has an area of 60 sq ft. One side is 5 ft. How long is the other side?",
+    "answers": [
+      "13 ft",
+      "12 ft",
+      "55 ft",
+      "65 ft"
+    ],
+    "correct": "12 ft",
+    "skill": "Area: Missing Side",
+    "difficulty": "medium",
+    "grade_band": "4th",
+    "hint": "Area = side × side, so divide: 60 ÷ 5.",
+    "explanation": "Area = side × side, so divide: 60 ÷ 5. Answer: 12 ft."
+  },
+  {
+    "id": "ian-quest-063",
+    "question": "A rectangle has an area of 24 sq ft. One side is 3 ft. How long is the other side?",
+    "answers": [
+      "9 ft",
+      "8 ft",
+      "16 ft",
+      "21 ft"
+    ],
+    "correct": "8 ft",
+    "skill": "Area: Missing Side",
+    "difficulty": "medium",
+    "grade_band": "4th",
+    "hint": "Area = side × side, so divide: 24 ÷ 3.",
+    "explanation": "Area = side × side, so divide: 24 ÷ 3. Answer: 8 ft."
+  },
+  {
+    "id": "ian-quest-064",
+    "question": "A rectangle has an area of 15 sq cm. One side is 3 cm. How long is the other side?",
+    "answers": [
+      "10 cm",
+      "6 cm",
+      "5 cm",
+      "18 cm"
+    ],
+    "correct": "5 cm",
+    "skill": "Area: Missing Side",
+    "difficulty": "medium",
+    "grade_band": "4th",
+    "hint": "Area = side × side, so divide: 15 ÷ 3.",
+    "explanation": "Area = side × side, so divide: 15 ÷ 3. Answer: 5 cm."
+  },
+  {
+    "id": "ian-quest-065",
+    "question": "A rectangle has an area of 126 sq cm. One side is 9 cm. How long is the other side?",
+    "answers": [
+      "28 cm",
+      "14 cm",
+      "15 cm",
+      "13 cm"
+    ],
+    "correct": "14 cm",
+    "skill": "Area: Missing Side",
+    "difficulty": "medium",
+    "grade_band": "4th",
+    "hint": "Area = side × side, so divide: 126 ÷ 9.",
+    "explanation": "Area = side × side, so divide: 126 ÷ 9. Answer: 14 cm."
+  },
+  {
+    "id": "ian-quest-066",
+    "question": "Movie tickets cost $9 each. Dad buys 8 tickets and pays with $80. How much change does he get?",
+    "answers": [
+      "8",
+      "71",
+      "17",
+      "72"
+    ],
+    "correct": "8",
+    "skill": "4th-Grade Word Problem",
+    "difficulty": "medium",
+    "grade_band": "4th",
+    "hint": "Total cost: 9 × 8 = 72. Change: 80 − 72.",
+    "explanation": "Total cost: 9 × 8 = 72. Change: 80 − 72. Answer: 8."
+  },
+  {
+    "id": "ian-quest-067",
+    "question": "A pizza has 6 equal slices. Mia eats 2/6 of it and Leo eats 2/6. What fraction of the pizza is left?",
+    "answers": [
+      "2/6",
+      "1/6",
+      "4/6",
+      "3/6"
+    ],
+    "correct": "2/6",
+    "skill": "4th-Grade Word Problem",
+    "difficulty": "medium",
+    "grade_band": "4th",
+    "hint": "The whole pizza is 6/6. Subtract what they ate: 6 − 2 − 2 = 2 slices left.",
+    "explanation": "The whole pizza is 6/6. Subtract what they ate: 6 − 2 − 2 = 2 slices left. Answer: 2/6."
+  },
+  {
+    "id": "ian-quest-068",
+    "question": "Movie tickets cost $15 each. Dad buys 3 tickets and pays with $50. How much change does he get?",
+    "answers": [
+      "5",
+      "15",
+      "20",
+      "45"
+    ],
+    "correct": "5",
+    "skill": "4th-Grade Word Problem",
+    "difficulty": "medium",
+    "grade_band": "4th",
+    "hint": "Total cost: 15 × 3 = 45. Change: 50 − 45.",
+    "explanation": "Total cost: 15 × 3 = 45. Change: 50 − 45. Answer: 5."
+  },
+  {
+    "id": "ian-quest-069",
+    "question": "Movie tickets cost $8 each. Dad buys 5 tickets and pays with $60. How much change does he get?",
+    "answers": [
+      "40",
+      "20",
+      "28",
+      "30"
+    ],
+    "correct": "20",
+    "skill": "4th-Grade Word Problem",
+    "difficulty": "medium",
+    "grade_band": "4th",
+    "hint": "Total cost: 8 × 5 = 40. Change: 60 − 40.",
+    "explanation": "Total cost: 8 × 5 = 40. Change: 60 − 40. Answer: 20."
   }
 ]

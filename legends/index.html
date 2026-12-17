@@ -80,8 +80,12 @@
           <h4>📚 Math Curriculum Source</h4>
           <div class="pack-options">
             <button type="button" class="pack-btn active" data-pack="ian" id="packBtnIan">
-              <b>Ian's Added 4th-Grade Pack</b> (16 questions)<br>
-              <span class="muted">Long division + multi-step word problems (added by request; not official curriculum)</span>
+              <b>Ian's 4th-Grade Pack</b> (100 questions)<br>
+              <span class="muted">Long division, multi-step word problems, multiplication, fractions, factors &amp; area stories</span>
+            </button>
+            <button type="button" class="pack-btn" data-pack="sean" id="packBtnSean">
+              <b>Sean's Module 5 Pack</b> (100 questions)<br>
+              <span class="muted">Accelerated Math: rational numbers (5.1–5.7), integers, fractions, decimals &amp; word problems</span>
             </button>
             <button type="button" class="pack-btn" data-pack="sample" id="packBtnSample">
               <b>Alpha 1 Placeholder Sample</b> (4 questions)<br>
@@ -92,7 +96,7 @@
             </button>
           </div>
           <input id="fileInput" type="file" accept=".json,.csv,application/json,text/csv" hidden>
-          <div id="packStatus" class="pack-note">Active: Ian's Added 4th-Grade Pack (16 questions)</div>
+          <div id="packStatus" class="pack-note">Active: Ian's 4th-Grade Pack (100 questions)</div>
           <div id="packError" class="pack-error hidden"></div>
         </div>
 
@@ -166,8 +170,13 @@
 
       <section class="panel">
         <h3>📚 Curriculum &amp; Items</h3>
-        <div id="battlePackName" class="muted">Ian's Added 4th-Grade Pack (16 questions)</div>
-        <div class="muted" style="margin-top:5px">Streak: <b id="statStreak" style="color:#FFC857">0</b> · Accuracy: <b id="statAcc" style="color:#45DFFF">100%</b></div>
+        <div id="battlePackName" class="muted">Ian's 4th-Grade Pack (100 questions)</div>
+        <div class="battle-pack-row">
+          <button type="button" class="pack-btn active" id="battlePackIan">Ian (100)</button>
+          <button type="button" class="pack-btn" id="battlePackSean">Sean (100)</button>
+          <button type="button" class="pack-btn" id="battlePackSample">Sample (4)</button>
+        </div>
+        <div class="muted" style="margin-top:6px">Streak: <b id="statStreak" style="color:#FFC857">0</b> · Accuracy: <b id="statAcc" style="color:#45DFFF">100%</b></div>
         <div class="muted" style="margin-top:5px">Items: <b id="ownedItemsText" style="color:#55F09E">None yet (open Shop)</b></div>
         <button type="button" id="battleLoadBtn" style="margin-top:8px;width:100%">📂 Import Curriculum (JSON / CSV)</button>
       </section>

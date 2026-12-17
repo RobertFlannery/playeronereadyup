@@ -166,17 +166,40 @@
     $("packError").classList.add("hidden");
   }
 
+  function shuffleQuestions(list) {
+    const arr = list.slice();
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  function syncPackButtons(kind) {
+    ["packBtnIan", "battlePackIan"].forEach((id) => { const el = $(id); if (el) el.classList.toggle("active", kind === "ian"); });
+    ["packBtnSean", "battlePackSean"].forEach((id) => { const el = $(id); if (el) el.classList.toggle("active", kind === "sean"); });
+    ["packBtnSample", "battlePackSample"].forEach((id) => { const el = $(id); if (el) el.classList.toggle("active", kind === "sample"); });
+  }
+
   async function selectBuiltInPack(kind) {
-    $("packBtnIan").classList.toggle("active", kind === "ian");
-    $("packBtnSample").classList.toggle("active", kind === "sample");
+    syncPackButtons(kind);
     if (kind === "ian") {
-      questions = await tryLoadJsonPack("packs/ian-4th-grade-division.json", Core.IAN_4TH_GRADE_PACK.slice());
+      const loaded = await tryLoadJsonPack("packs/ian-4th-grade-division.json", Core.IAN_4TH_GRADE_PACK.slice());
+      questions = shuffleQuestions(loaded);
       qIndex = 0;
-      setPackStatus("Ian's Added 4th-Grade Pack", questions.length);
+      setPackStatus("Ian's 4th-Grade Pack", questions.length);
+      if (mode === "battle") setBanner("Switched to Ian's 4th-Grade Pack (" + questions.length + " questions)!");
+    } else if (kind === "sean") {
+      const loaded = await tryLoadJsonPack("packs/sean-module-5-rational-numbers.json", Core.SEAN_MODULE_5_PACK.slice());
+      questions = shuffleQuestions(loaded);
+      qIndex = 0;
+      setPackStatus("Sean's Module 5 Pack", questions.length);
+      if (mode === "battle") setBanner("Switched to Sean's Module 5 Pack (" + questions.length + " questions)!");
     } else {
       questions = await tryLoadJsonPack("packs/math-questions.json", Core.SAMPLE_PACK.slice());
       qIndex = 0;
       setPackStatus("Alpha 1 Placeholder Sample", questions.length);
+      if (mode === "battle") setBanner("Switched to Alpha 1 Placeholder Sample (" + questions.length + " questions)!");
     }
   }
 
@@ -196,8 +219,7 @@
         }
         questions = res.questions;
         qIndex = 0;
-        $("packBtnIan").classList.remove("active");
-        $("packBtnSample").classList.remove("active");
+        syncPackButtons(null);
         setPackStatus(file.name, questions.length);
         if (mode === "battle") setBanner("Imported " + questions.length + " curriculum questions from " + file.name + "!");
       } catch (err) {
@@ -871,7 +893,11 @@
   };
 
   $("packBtnIan").onclick = () => selectBuiltInPack("ian");
+  $("packBtnSean").onclick = () => selectBuiltInPack("sean");
   $("packBtnSample").onclick = () => selectBuiltInPack("sample");
+  $("battlePackIan").onclick = () => selectBuiltInPack("ian");
+  $("battlePackSean").onclick = () => selectBuiltInPack("sean");
+  $("battlePackSample").onclick = () => selectBuiltInPack("sample");
   $("uploadPackBtn").onclick = () => $("fileInput").click();
   $("battleLoadBtn").onclick = () => $("fileInput").click();
   $("fileInput").onchange = (e) => { handleFileImport(e.target.files[0]); e.target.value = ""; };

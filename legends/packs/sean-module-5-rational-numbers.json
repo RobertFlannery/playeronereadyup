@@ -1,0 +1,1602 @@
+[
+  {
+    "id": "sean-mod5-guide-01",
+    "question": "Find the sum: −8 + 13",
+    "answers": [
+      "5",
+      "−5",
+      "21",
+      "−21"
+    ],
+    "correct": "5",
+    "skill": "5.1 Add Rational Numbers",
+    "difficulty": "easy",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "The signs are different, so subtract the absolute values.",
+    "explanation": "Different signs → subtract: 13 − 8 = 5. 13 is farther from 0 and positive, so the answer is 5."
+  },
+  {
+    "id": "sean-mod5-guide-02",
+    "question": "Find the sum: −6.4 + (−2.8)",
+    "answers": [
+      "−9.2",
+      "9.2",
+      "−3.6",
+      "3.6"
+    ],
+    "correct": "−9.2",
+    "skill": "5.1 Add Rational Numbers",
+    "difficulty": "easy",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Same signs: add the absolute values and keep that sign.",
+    "explanation": "Same signs (both negative) → add: 6.4 + 2.8 = 9.2. Keep the negative sign: −9.2."
+  },
+  {
+    "id": "sean-mod5-guide-03",
+    "question": "Find the difference: −9 − (−4)",
+    "answers": [
+      "−5",
+      "−13",
+      "5",
+      "13"
+    ],
+    "correct": "−5",
+    "skill": "5.2 Subtract Rational Numbers",
+    "difficulty": "easy",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Keep · Change · Change: rewrite it as adding the opposite.",
+    "explanation": "−9 − (−4) = −9 + 4. Different signs → 9 − 4 = 5. 9 is bigger and negative, so the answer is −5."
+  },
+  {
+    "id": "sean-mod5-guide-04",
+    "question": "At dawn the temperature was −4°F. At noon it was 9°F. How many degrees did the temperature rise?",
+    "answers": [
+      "13°F",
+      "5°F",
+      "−13°F",
+      "9°F"
+    ],
+    "correct": "13°F",
+    "skill": "5.2 Subtract Rational Numbers",
+    "difficulty": "easy",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "The rise is the distance between −4 and 9 on a number line.",
+    "explanation": "Rise = 9 − (−4) = 9 + 4. The temperature rose 13°F."
+  },
+  {
+    "id": "sean-mod5-guide-05",
+    "question": "Find the product: (−7) × (−6)",
+    "answers": [
+      "42",
+      "−42",
+      "13",
+      "−13"
+    ],
+    "correct": "42",
+    "skill": "5.3 Multiply & Divide Rational Numbers",
+    "difficulty": "medium",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Look at the signs: are they the same or different?",
+    "explanation": "7 × 6 = 42. Same signs (both negative) → positive: 42."
+  },
+  {
+    "id": "sean-mod5-guide-06",
+    "question": "Find the quotient: (−2/3) ÷ (−4/9)",
+    "answers": [
+      "3/2",
+      "−3/2",
+      "8/27",
+      "−8/27"
+    ],
+    "correct": "3/2",
+    "skill": "5.3 Multiply & Divide Rational Numbers",
+    "difficulty": "medium",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Flip the second fraction and multiply. Then check the signs.",
+    "explanation": "(−2/3) × (−9/4) = 18/12 = 3/2. Same signs → positive: 3/2."
+  },
+  {
+    "id": "sean-mod5-guide-07",
+    "question": "Write 5/8 as a decimal.",
+    "answers": [
+      "0.625",
+      "1.6",
+      "0.58",
+      "0.85"
+    ],
+    "correct": "0.625",
+    "skill": "5.4 Fractions & Decimals",
+    "difficulty": "medium",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "The fraction bar means divide: top ÷ bottom.",
+    "explanation": "5 ÷ 8 = 0.625. The division stops, so 0.625 is a terminating decimal."
+  },
+  {
+    "id": "sean-mod5-guide-08",
+    "question": "Which fraction is a terminating decimal?",
+    "answers": [
+      "3/20",
+      "5/6",
+      "2/7",
+      "4/9"
+    ],
+    "correct": "3/20",
+    "skill": "5.4 Fractions & Decimals",
+    "difficulty": "medium",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Divide top ÷ bottom for each one. Which one stops?",
+    "explanation": "3 ÷ 20 = 0.15, which stops. 5/6 = 0.8333…, 2/7 = 0.285714285714…, and 4/9 = 0.444… all repeat forever."
+  },
+  {
+    "id": "sean-mod5-guide-09",
+    "question": "Write −4 3/5 as a decimal.",
+    "answers": [
+      "−4.6",
+      "−4.35",
+      "4.6",
+      "−4.3"
+    ],
+    "correct": "−4.6",
+    "skill": "5.4 Fractions & Decimals",
+    "difficulty": "medium",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Keep the whole number. Change only the fraction: 3 ÷ 5.",
+    "explanation": "3 ÷ 5 = 0.6, so 4 3/5 = 4.6. The negative sign makes it −4.6."
+  },
+  {
+    "id": "sean-mod5-guide-10",
+    "question": "A submarine dives 1.5 feet every minute for 6 minutes. What is the change in the submarine's depth?",
+    "answers": [
+      "−9 feet",
+      "9 feet",
+      "−7.5 feet",
+      "−4.5 feet"
+    ],
+    "correct": "−9 feet",
+    "skill": "5.5 Rational Number Word Problems",
+    "difficulty": "hard",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Diving is a negative change. Multiply the change per minute by the number of minutes.",
+    "explanation": "Change = 6 × (−1.5). = −9 feet (it went down 9 feet)."
+  },
+  {
+    "id": "sean-mod5-guide-11",
+    "question": "Chen has 4 1/2 cups of blueberries. Each container holds 3/4 cup. How many containers can he fill?",
+    "answers": [
+      "6",
+      "3 3/8",
+      "5 1/4",
+      "3"
+    ],
+    "correct": "6",
+    "skill": "5.5 Rational Number Word Problems",
+    "difficulty": "hard",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "\"How many groups?\" means divide. Dividing by a fraction? Flip it and multiply.",
+    "explanation": "4 1/2 ÷ 3/4 = 9/2 ÷ 3/4. = 9/2 × 4/3 = 36/6 = 6 containers."
+  },
+  {
+    "id": "sean-mod5-guide-12",
+    "question": "Coach Park writes a check for $12.25 to each of 8 players. What is the total change in the coach's bank account?",
+    "answers": [
+      "−$98.00",
+      "$98.00",
+      "−$20.25",
+      "−$96.00"
+    ],
+    "correct": "−$98.00",
+    "skill": "5.5 Rational Number Word Problems",
+    "difficulty": "hard",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Checks take money OUT, so each check is negative.",
+    "explanation": "Each check is −12.25. 8 × (−12.25) = −98. The account goes down $98.00."
+  },
+  {
+    "id": "sean-mod5-guide-13",
+    "question": "The depth of water in a swimming pool decreases by 1/8 inch each day. What is the total change in depth after 2 weeks (14 days)?",
+    "answers": [
+      "−1 3/4 inches",
+      "−1/4 inch",
+      "1 3/4 inches",
+      "−1 1/8 inches"
+    ],
+    "correct": "−1 3/4 inches",
+    "skill": "5.5 Rational Number Word Problems",
+    "difficulty": "hard",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Decreases means negative. Multiply by the number of days.",
+    "explanation": "14 × (−1/8) = −14/8. −14/8 = −7/4 = −1 3/4 inches."
+  },
+  {
+    "id": "sean-mod5-guide-14",
+    "question": "Use properties to evaluate: −3.7 + 8.2 + 3.7",
+    "answers": [
+      "8.2",
+      "−8.2",
+      "15.6",
+      "0"
+    ],
+    "correct": "8.2",
+    "skill": "5.6 Properties of Operations",
+    "difficulty": "medium",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Look for two numbers that are opposites.",
+    "explanation": "−3.7 and 3.7 are opposites: (−3.7 + 3.7) + 8.2. 0 + 8.2 = 8.2."
+  },
+  {
+    "id": "sean-mod5-guide-15",
+    "question": "The high temperatures for a 4-day weekend were −2.6°F, 16.7°F, −3.4°F and 6.1°F. Use properties of addition to find the sum.",
+    "answers": [
+      "16.8°F",
+      "22.8°F",
+      "10.6°F",
+      "−16.8°F"
+    ],
+    "correct": "16.8°F",
+    "skill": "5.6 Properties of Operations",
+    "difficulty": "medium",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Group the negatives together and the positives together.",
+    "explanation": "Negatives: −2.6 + (−3.4) = −6. Positives: 16.7 + 6.1 = 22.8. 22.8 + (−6) = 16.8°F."
+  },
+  {
+    "id": "sean-mod5-guide-16",
+    "question": "Evaluate: (4/7 · (−3/5)) · 7/4",
+    "answers": [
+      "−3/5",
+      "3/5",
+      "−12/35",
+      "−21/20"
+    ],
+    "correct": "−3/5",
+    "skill": "5.6 Properties of Operations",
+    "difficulty": "medium",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "4/7 and 7/4 are reciprocals. What is a number times its reciprocal?",
+    "explanation": "Regroup: (4/7 · 7/4) · (−3/5). 4/7 · 7/4 = 1. 1 · (−3/5) = −3/5."
+  },
+  {
+    "id": "sean-mod5-guide-17",
+    "question": "Evaluate: −1 1/2 + 2.9 − (−3 3/4)",
+    "answers": [
+      "5.15",
+      "2.35",
+      "−2.35",
+      "−5.15"
+    ],
+    "correct": "5.15",
+    "skill": "5.6 Properties of Operations",
+    "difficulty": "medium",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Turn the mixed numbers into decimals, and remember that subtracting a negative is adding.",
+    "explanation": "−1 1/2 = −1.5 and 3 3/4 = 3.75. −1.5 + 2.9 − (−3.75) = −1.5 + 2.9 + 3.75. −1.5 + 6.65 = 5.15."
+  },
+  {
+    "id": "sean-mod5-guide-18",
+    "question": "Andy rewrites 1 1/3 + (2 3/5 + 1 1/6) as (1 1/3 + 1 1/6) + 2 3/5. Which property is shown?",
+    "answers": [
+      "Commutative and Associative Properties of Addition",
+      "Distributive Property",
+      "Identity Property of Addition",
+      "Inverse Property of Multiplication"
+    ],
+    "correct": "Commutative and Associative Properties of Addition",
+    "skill": "5.6 Properties of Operations",
+    "difficulty": "medium",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Did the order change? Did the grouping change?",
+    "explanation": "The numbers changed order (Commutative Property). The parentheses moved to group different numbers (Associative Property). Nothing was multiplied or distributed."
+  },
+  {
+    "id": "sean-mod5-guide-19",
+    "question": "A phone has a value of $256.25. Its value changes by −$57.65 each year for 2 years. What is the value of the phone after 2 years?",
+    "answers": [
+      "$140.95",
+      "$198.60",
+      "$83.30",
+      "$371.55"
+    ],
+    "correct": "$140.95",
+    "skill": "5.7 Multi-Step Rational Problems",
+    "difficulty": "hard",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "First find the total change over 2 years. Then add it to the starting value.",
+    "explanation": "Total change: 2 × (−57.65) = −115.30. 256.25 + (−115.30) = $140.95."
+  },
+  {
+    "id": "sean-mod5-guide-20",
+    "question": "Khalid has 2 bags of cornmeal that each contain 25 servings. One serving is 3/4 cup. Each batch of muffins needs 2.5 cups of cornmeal. What is the maximum number of batches he can make?",
+    "answers": [
+      "15",
+      "18",
+      "37",
+      "10"
+    ],
+    "correct": "15",
+    "skill": "5.7 Multi-Step Rational Problems",
+    "difficulty": "hard",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Find the total cups of cornmeal first. Then divide by the cups per batch.",
+    "explanation": "Servings: 2 × 25 = 50. Cups: 50 × 3/4 = 37.5 cups. Batches: 37.5 ÷ 2.5 = 15."
+  },
+  {
+    "id": "sean-mod5-guide-21",
+    "question": "A bobsled team's first run takes 4.85 minutes. On each of the next two runs, the team's time changes by −0.27 minute compared to the run before. What was the team's time on the final run?",
+    "answers": [
+      "4.31 minutes",
+      "4.58 minutes",
+      "5.39 minutes",
+      "4.04 minutes"
+    ],
+    "correct": "4.31 minutes",
+    "skill": "5.7 Multi-Step Rational Problems",
+    "difficulty": "hard",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "\"The next two runs\" means the change happens twice.",
+    "explanation": "Total change: 2 × (−0.27) = −0.54. 4.85 + (−0.54) = 4.31 minutes."
+  },
+  {
+    "id": "sean-mod5-guide-22",
+    "question": "Kyle plans to make 15 turkey burger patties, each weighing 1/4 pound. Ground turkey costs $3.65 per pound. How much will the meat cost, rounded to the nearest cent?",
+    "answers": [
+      "$13.69",
+      "$13.68",
+      "$54.75",
+      "$3.90"
+    ],
+    "correct": "$13.69",
+    "skill": "5.7 Multi-Step Rational Problems",
+    "difficulty": "hard",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Find the total pounds of turkey first, then multiply by the price per pound.",
+    "explanation": "Pounds: 15 × 1/4 = 3.75 lb. Cost: 3.75 × 3.65 = 13.6875. Round to the nearest cent: $13.69."
+  },
+  {
+    "id": "sean-mod5-guide-23",
+    "question": "An aquarium can hold 3,744 cubic inches of water. Ben fills it 9/10 full. Water weighs about 0.036 pound per cubic inch. Which estimate of the weight of the water is closest to the exact value?",
+    "answers": [
+      "120 pounds",
+      "2 pounds",
+      "165 pounds",
+      "3,370 pounds"
+    ],
+    "correct": "120 pounds",
+    "skill": "5.7 Multi-Step Rational Problems",
+    "difficulty": "hard",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Estimate each step: 9/10 of about 3,700, then multiply by about 0.04.",
+    "explanation": "Water in the tank: 3,744 × 9/10 = 3,369.6 cubic inches. Weight: 3,369.6 × 0.036 ≈ 121.3 pounds. 120 pounds is the closest choice."
+  },
+  {
+    "id": "sean-mod5-guide-24",
+    "question": "Students sold 342 tickets to the school carnival for $11.75 each. Nine tickets were refunded. How much money did the school keep?",
+    "answers": [
+      "$3,912.75",
+      "$4,018.50",
+      "$3,807.00",
+      "$3,923.25"
+    ],
+    "correct": "$3,912.75",
+    "skill": "5.7 Multi-Step Rational Problems",
+    "difficulty": "hard",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "How many tickets were NOT refunded? Then multiply by the price.",
+    "explanation": "Tickets kept: 342 − 9 = 333. 333 × 11.75 = $3,912.75."
+  },
+  {
+    "id": "sean-quest-001",
+    "question": "(−3) − (−12) = ?",
+    "answers": [
+      "9",
+      "−9",
+      "−15",
+      "15"
+    ],
+    "correct": "9",
+    "skill": "5.1–5.2 Add & Subtract Integers",
+    "difficulty": "easy",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Subtracting means adding the opposite: (−3) − (−12) = (−3) + 12.",
+    "explanation": "Subtracting means adding the opposite: (−3) − (−12) = (−3) + 12. Answer: 9."
+  },
+  {
+    "id": "sean-quest-002",
+    "question": "4 − (−5) = ?",
+    "answers": [
+      "−1",
+      "9",
+      "19",
+      "−9"
+    ],
+    "correct": "9",
+    "skill": "5.1–5.2 Add & Subtract Integers",
+    "difficulty": "easy",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Subtracting means adding the opposite: 4 − (−5) = 4 + 5.",
+    "explanation": "Subtracting means adding the opposite: 4 − (−5) = 4 + 5. Answer: 9."
+  },
+  {
+    "id": "sean-quest-003",
+    "question": "6 + (−12) = ?",
+    "answers": [
+      "−6",
+      "4",
+      "6",
+      "18"
+    ],
+    "correct": "−6",
+    "skill": "5.1–5.2 Add & Subtract Integers",
+    "difficulty": "easy",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Different signs? Subtract the absolute values and keep the sign of the bigger one. Same signs? Add and keep the sign.",
+    "explanation": "Different signs? Subtract the absolute values and keep the sign of the bigger one. Same signs? Add and keep the sign. Answer: −6."
+  },
+  {
+    "id": "sean-quest-004",
+    "question": "3 + 19 = ?",
+    "answers": [
+      "−22",
+      "32",
+      "22",
+      "−16"
+    ],
+    "correct": "22",
+    "skill": "5.1–5.2 Add & Subtract Integers",
+    "difficulty": "easy",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Different signs? Subtract the absolute values and keep the sign of the bigger one. Same signs? Add and keep the sign.",
+    "explanation": "Different signs? Subtract the absolute values and keep the sign of the bigger one. Same signs? Add and keep the sign. Answer: 22."
+  },
+  {
+    "id": "sean-quest-005",
+    "question": "4 − (−2) = ?",
+    "answers": [
+      "−6",
+      "−4",
+      "16",
+      "6"
+    ],
+    "correct": "6",
+    "skill": "5.1–5.2 Add & Subtract Integers",
+    "difficulty": "easy",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Subtracting means adding the opposite: 4 − (−2) = 4 + 2.",
+    "explanation": "Subtracting means adding the opposite: 4 − (−2) = 4 + 2. Answer: 6."
+  },
+  {
+    "id": "sean-quest-006",
+    "question": "19 + 5 = ?",
+    "answers": [
+      "−24",
+      "24",
+      "14",
+      "34"
+    ],
+    "correct": "24",
+    "skill": "5.1–5.2 Add & Subtract Integers",
+    "difficulty": "easy",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Different signs? Subtract the absolute values and keep the sign of the bigger one. Same signs? Add and keep the sign.",
+    "explanation": "Different signs? Subtract the absolute values and keep the sign of the bigger one. Same signs? Add and keep the sign. Answer: 24."
+  },
+  {
+    "id": "sean-quest-007",
+    "question": "(−1.5) − (−1.5) = ?",
+    "answers": [
+      "0",
+      "0.1",
+      "−3",
+      "−1"
+    ],
+    "correct": "0",
+    "skill": "5.1–5.2 Add & Subtract Decimals",
+    "difficulty": "easy",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Line up the decimal points. Subtracting a number = adding its opposite.",
+    "explanation": "Line up the decimal points. Subtracting a number = adding its opposite. Answer: 0."
+  },
+  {
+    "id": "sean-quest-008",
+    "question": "(−2.84) − (−5.17) = ?",
+    "answers": [
+      "2.33",
+      "−8.01",
+      "2.43",
+      "1.33"
+    ],
+    "correct": "2.33",
+    "skill": "5.1–5.2 Add & Subtract Decimals",
+    "difficulty": "easy",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Line up the decimal points. Subtracting a number = adding its opposite.",
+    "explanation": "Line up the decimal points. Subtracting a number = adding its opposite. Answer: 2.33."
+  },
+  {
+    "id": "sean-quest-009",
+    "question": "(−5.64) − (−3.63) = ?",
+    "answers": [
+      "−2.01",
+      "−1.91",
+      "−9.27",
+      "−3.01"
+    ],
+    "correct": "−2.01",
+    "skill": "5.1–5.2 Add & Subtract Decimals",
+    "difficulty": "easy",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Line up the decimal points. Subtracting a number = adding its opposite.",
+    "explanation": "Line up the decimal points. Subtracting a number = adding its opposite. Answer: −2.01."
+  },
+  {
+    "id": "sean-quest-010",
+    "question": "9.3 + 0.73 = ?",
+    "answers": [
+      "−10.03",
+      "10.03",
+      "8.57",
+      "9.03"
+    ],
+    "correct": "10.03",
+    "skill": "5.1–5.2 Add & Subtract Decimals",
+    "difficulty": "easy",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Line up the decimal points. Adding a negative is the same as subtracting.",
+    "explanation": "Line up the decimal points. Adding a negative is the same as subtracting. Answer: 10.03."
+  },
+  {
+    "id": "sean-quest-011",
+    "question": "5.84 − (−3.1) = ?",
+    "answers": [
+      "2.74",
+      "8.94",
+      "−8.94",
+      "9.04"
+    ],
+    "correct": "8.94",
+    "skill": "5.1–5.2 Add & Subtract Decimals",
+    "difficulty": "easy",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Line up the decimal points. Subtracting a number = adding its opposite.",
+    "explanation": "Line up the decimal points. Subtracting a number = adding its opposite. Answer: 8.94."
+  },
+  {
+    "id": "sean-quest-012",
+    "question": "(−1.95) − 7.2 = ?",
+    "answers": [
+      "5.25",
+      "−9.05",
+      "−9.15",
+      "9.15"
+    ],
+    "correct": "−9.15",
+    "skill": "5.1–5.2 Add & Subtract Decimals",
+    "difficulty": "easy",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Line up the decimal points. Subtracting a number = adding its opposite.",
+    "explanation": "Line up the decimal points. Subtracting a number = adding its opposite. Answer: −9.15."
+  },
+  {
+    "id": "sean-quest-013",
+    "question": "(−1/4) + 5/6",
+    "answers": [
+      "−7/12",
+      "7/12",
+      "2/5",
+      "−13/12"
+    ],
+    "correct": "7/12",
+    "skill": "5.1–5.2 Add & Subtract Fractions",
+    "difficulty": "medium",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Get a common denominator first (LCD of 4 and 6), then combine the numerators. Never add the denominators!",
+    "explanation": "Get a common denominator first (LCD of 4 and 6), then combine the numerators. Never add the denominators! Answer: 7/12."
+  },
+  {
+    "id": "sean-quest-014",
+    "question": "(−1/2) − 3/4",
+    "answers": [
+      "5/4",
+      "−2/3",
+      "−5/4",
+      "1/4"
+    ],
+    "correct": "−5/4",
+    "skill": "5.1–5.2 Add & Subtract Fractions",
+    "difficulty": "medium",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Get a common denominator first (LCD of 2 and 4), then combine the numerators. Never add the denominators!",
+    "explanation": "Get a common denominator first (LCD of 2 and 4), then combine the numerators. Never add the denominators! Answer: −5/4."
+  },
+  {
+    "id": "sean-quest-015",
+    "question": "(−2/3) + (−3/10)",
+    "answers": [
+      "29/30",
+      "−29/30",
+      "−11/30",
+      "−5/13"
+    ],
+    "correct": "−29/30",
+    "skill": "5.1–5.2 Add & Subtract Fractions",
+    "difficulty": "medium",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Get a common denominator first (LCD of 3 and 10), then combine the numerators. Never add the denominators!",
+    "explanation": "Get a common denominator first (LCD of 3 and 10), then combine the numerators. Never add the denominators! Answer: −29/30."
+  },
+  {
+    "id": "sean-quest-016",
+    "question": "(−1/2) + (−1)",
+    "answers": [
+      "−2/3",
+      "−3/2",
+      "3/2",
+      "1/2"
+    ],
+    "correct": "−3/2",
+    "skill": "5.1–5.2 Add & Subtract Fractions",
+    "difficulty": "medium",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Get a common denominator first (LCD of 2 and 1), then combine the numerators. Never add the denominators!",
+    "explanation": "Get a common denominator first (LCD of 2 and 1), then combine the numerators. Never add the denominators! Answer: −3/2."
+  },
+  {
+    "id": "sean-quest-017",
+    "question": "4/5 + (−7/10)",
+    "answers": [
+      "1/10",
+      "3/2",
+      "−1/10",
+      "−1/5"
+    ],
+    "correct": "1/10",
+    "skill": "5.1–5.2 Add & Subtract Fractions",
+    "difficulty": "medium",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Get a common denominator first (LCD of 5 and 10), then combine the numerators. Never add the denominators!",
+    "explanation": "Get a common denominator first (LCD of 5 and 10), then combine the numerators. Never add the denominators! Answer: 1/10."
+  },
+  {
+    "id": "sean-quest-018",
+    "question": "5/6 − (−7/10)",
+    "answers": [
+      "3/4",
+      "2/15",
+      "23/15",
+      "−23/15"
+    ],
+    "correct": "23/15",
+    "skill": "5.1–5.2 Add & Subtract Fractions",
+    "difficulty": "medium",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Get a common denominator first (LCD of 6 and 10), then combine the numerators. Never add the denominators!",
+    "explanation": "Get a common denominator first (LCD of 6 and 10), then combine the numerators. Never add the denominators! Answer: 23/15."
+  },
+  {
+    "id": "sean-quest-019",
+    "question": "9 × (−1) = ?",
+    "answers": [
+      "0",
+      "−9",
+      "9",
+      "8"
+    ],
+    "correct": "−9",
+    "skill": "5.3 Multiply & Divide Integers",
+    "difficulty": "easy",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Same signs make a positive product; different signs make a negative product.",
+    "explanation": "Same signs make a positive product; different signs make a negative product. Answer: −9."
+  },
+  {
+    "id": "sean-quest-020",
+    "question": "8 × (−11) = ?",
+    "answers": [
+      "88",
+      "−88",
+      "−3",
+      "−80"
+    ],
+    "correct": "−88",
+    "skill": "5.3 Multiply & Divide Integers",
+    "difficulty": "easy",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Same signs make a positive product; different signs make a negative product.",
+    "explanation": "Same signs make a positive product; different signs make a negative product. Answer: −88."
+  },
+  {
+    "id": "sean-quest-021",
+    "question": "(−36) ÷ 6 = ?",
+    "answers": [
+      "−12",
+      "−6",
+      "−42",
+      "6"
+    ],
+    "correct": "−6",
+    "skill": "5.3 Multiply & Divide Integers",
+    "difficulty": "easy",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Same signs give a positive quotient; different signs give a negative quotient.",
+    "explanation": "Same signs give a positive quotient; different signs give a negative quotient. Answer: −6."
+  },
+  {
+    "id": "sean-quest-022",
+    "question": "(−10) × (−11) = ?",
+    "answers": [
+      "110",
+      "−21",
+      "100",
+      "−110"
+    ],
+    "correct": "110",
+    "skill": "5.3 Multiply & Divide Integers",
+    "difficulty": "easy",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Same signs make a positive product; different signs make a negative product.",
+    "explanation": "Same signs make a positive product; different signs make a negative product. Answer: 110."
+  },
+  {
+    "id": "sean-quest-023",
+    "question": "(−2) × (−7) = ?",
+    "answers": [
+      "−14",
+      "14",
+      "−9",
+      "12"
+    ],
+    "correct": "14",
+    "skill": "5.3 Multiply & Divide Integers",
+    "difficulty": "easy",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Same signs make a positive product; different signs make a negative product.",
+    "explanation": "Same signs make a positive product; different signs make a negative product. Answer: 14."
+  },
+  {
+    "id": "sean-quest-024",
+    "question": "(−5) × 1 = ?",
+    "answers": [
+      "5",
+      "−5",
+      "−4",
+      "−10"
+    ],
+    "correct": "−5",
+    "skill": "5.3 Multiply & Divide Integers",
+    "difficulty": "easy",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Same signs make a positive product; different signs make a negative product.",
+    "explanation": "Same signs make a positive product; different signs make a negative product. Answer: −5."
+  },
+  {
+    "id": "sean-quest-025",
+    "question": "(−2) ÷ (−3/5)",
+    "answers": [
+      "−10/3",
+      "3/10",
+      "10/3",
+      "−13/5"
+    ],
+    "correct": "10/3",
+    "skill": "5.3 Multiply & Divide Fractions",
+    "difficulty": "medium",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Keep, change, flip: multiply by the reciprocal of −3/5. Different signs → negative.",
+    "explanation": "Keep, change, flip: multiply by the reciprocal of −3/5. Different signs → negative. Answer: 10/3."
+  },
+  {
+    "id": "sean-quest-026",
+    "question": "1 ÷ (−3/5)",
+    "answers": [
+      "5/3",
+      "−5/3",
+      "2/5",
+      "−3/5"
+    ],
+    "correct": "−5/3",
+    "skill": "5.3 Multiply & Divide Fractions",
+    "difficulty": "medium",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Keep, change, flip: multiply by the reciprocal of −3/5. Different signs → negative.",
+    "explanation": "Keep, change, flip: multiply by the reciprocal of −3/5. Different signs → negative. Answer: −5/3."
+  },
+  {
+    "id": "sean-quest-027",
+    "question": "1 ÷ (−9/5)",
+    "answers": [
+      "−5/9",
+      "5/9",
+      "−4/5",
+      "−9/5"
+    ],
+    "correct": "−5/9",
+    "skill": "5.3 Multiply & Divide Fractions",
+    "difficulty": "medium",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Keep, change, flip: multiply by the reciprocal of −9/5. Different signs → negative.",
+    "explanation": "Keep, change, flip: multiply by the reciprocal of −9/5. Different signs → negative. Answer: −5/9."
+  },
+  {
+    "id": "sean-quest-028",
+    "question": "(−2/9) ÷ (−1/2)",
+    "answers": [
+      "4/9",
+      "−4/9",
+      "−13/18",
+      "9/4"
+    ],
+    "correct": "4/9",
+    "skill": "5.3 Multiply & Divide Fractions",
+    "difficulty": "medium",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Keep, change, flip: multiply by the reciprocal of −1/2. Different signs → negative.",
+    "explanation": "Keep, change, flip: multiply by the reciprocal of −1/2. Different signs → negative. Answer: 4/9."
+  },
+  {
+    "id": "sean-quest-029",
+    "question": "(−1/10) ÷ 3/2",
+    "answers": [
+      "7/5",
+      "−1/15",
+      "−15",
+      "−3/20"
+    ],
+    "correct": "−1/15",
+    "skill": "5.3 Multiply & Divide Fractions",
+    "difficulty": "medium",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Keep, change, flip: multiply by the reciprocal of 3/2. Different signs → negative.",
+    "explanation": "Keep, change, flip: multiply by the reciprocal of 3/2. Different signs → negative. Answer: −1/15."
+  },
+  {
+    "id": "sean-quest-030",
+    "question": "2/3 × (−1/2)",
+    "answers": [
+      "−4/3",
+      "1/6",
+      "−3",
+      "−1/3"
+    ],
+    "correct": "−1/3",
+    "skill": "5.3 Multiply & Divide Fractions",
+    "difficulty": "medium",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Multiply the numerators and the denominators, then simplify. Check the sign: different signs → negative.",
+    "explanation": "Multiply the numerators and the denominators, then simplify. Check the sign: different signs → negative. Answer: −1/3."
+  },
+  {
+    "id": "sean-quest-031",
+    "question": "(−9/10) × 3/2",
+    "answers": [
+      "−27/20",
+      "3/5",
+      "−3/5",
+      "27/20"
+    ],
+    "correct": "−27/20",
+    "skill": "5.3 Multiply & Divide Fractions",
+    "difficulty": "medium",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Multiply the numerators and the denominators, then simplify. Check the sign: different signs → negative.",
+    "explanation": "Multiply the numerators and the denominators, then simplify. Check the sign: different signs → negative. Answer: −27/20."
+  },
+  {
+    "id": "sean-quest-032",
+    "question": "Write 7/9 as a decimal.",
+    "answers": [
+      "1.285714285714…",
+      "0.777…",
+      "0.0777…",
+      "7.9"
+    ],
+    "correct": "0.777…",
+    "skill": "5.4 Fractions → Decimals",
+    "difficulty": "medium",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Divide the numerator by the denominator: 7 ÷ 9. If a remainder repeats, the digits repeat — put a bar over them.",
+    "explanation": "Divide the numerator by the denominator: 7 ÷ 9. If a remainder repeats, the digits repeat — put a bar over them. Answer: 0.777…."
+  },
+  {
+    "id": "sean-quest-033",
+    "question": "Write 3/11 as a decimal.",
+    "answers": [
+      "3.666…",
+      "−0.2727…",
+      "0.2727…",
+      "0.3"
+    ],
+    "correct": "0.2727…",
+    "skill": "5.4 Fractions → Decimals",
+    "difficulty": "medium",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Divide the numerator by the denominator: 3 ÷ 11. If a remainder repeats, the digits repeat — put a bar over them.",
+    "explanation": "Divide the numerator by the denominator: 3 ÷ 11. If a remainder repeats, the digits repeat — put a bar over them. Answer: 0.2727…."
+  },
+  {
+    "id": "sean-quest-034",
+    "question": "Write −2/15 as a decimal.",
+    "answers": [
+      "−7.5",
+      "−0.2",
+      "−0.1333…",
+      "−0.01333…"
+    ],
+    "correct": "−0.1333…",
+    "skill": "5.4 Fractions → Decimals",
+    "difficulty": "medium",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Divide the numerator by the denominator: 2 ÷ 15. If a remainder repeats, the digits repeat — put a bar over them.",
+    "explanation": "Divide the numerator by the denominator: 2 ÷ 15. If a remainder repeats, the digits repeat — put a bar over them. Answer: −0.1333…."
+  },
+  {
+    "id": "sean-quest-035",
+    "question": "Write 2/15 as a decimal.",
+    "answers": [
+      "0.1333…",
+      "−0.1333…",
+      "7.5",
+      "0.01333…"
+    ],
+    "correct": "0.1333…",
+    "skill": "5.4 Fractions → Decimals",
+    "difficulty": "medium",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Divide the numerator by the denominator: 2 ÷ 15. If a remainder repeats, the digits repeat — put a bar over them.",
+    "explanation": "Divide the numerator by the denominator: 2 ÷ 15. If a remainder repeats, the digits repeat — put a bar over them. Answer: 0.1333…."
+  },
+  {
+    "id": "sean-quest-036",
+    "question": "Write 7/20 as a decimal.",
+    "answers": [
+      "−0.35",
+      "0.35",
+      "0.7",
+      "2.857142857142…"
+    ],
+    "correct": "0.35",
+    "skill": "5.4 Fractions → Decimals",
+    "difficulty": "medium",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Divide the numerator by the denominator: 7 ÷ 20. If a remainder repeats, the digits repeat — put a bar over them.",
+    "explanation": "Divide the numerator by the denominator: 7 ÷ 20. If a remainder repeats, the digits repeat — put a bar over them. Answer: 0.35."
+  },
+  {
+    "id": "sean-quest-037",
+    "question": "Write −3/8 as a decimal.",
+    "answers": [
+      "−2.666…",
+      "−0.375",
+      "−3.8",
+      "0.375"
+    ],
+    "correct": "−0.375",
+    "skill": "5.4 Fractions → Decimals",
+    "difficulty": "medium",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Divide the numerator by the denominator: 3 ÷ 8. If a remainder repeats, the digits repeat — put a bar over them.",
+    "explanation": "Divide the numerator by the denominator: 3 ÷ 8. If a remainder repeats, the digits repeat — put a bar over them. Answer: −0.375."
+  },
+  {
+    "id": "sean-quest-038",
+    "question": "Write 0.2424… as a fraction in simplest form.",
+    "answers": [
+      "16/99",
+      "8/33",
+      "33/8",
+      "3/11"
+    ],
+    "correct": "8/33",
+    "skill": "5.4 Decimals → Fractions",
+    "difficulty": "medium",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Repeating decimals: 0.3̅ = 1/3, 0.6̅ = 2/3, 0.1̅ = 1/9. Use the repeating block over 9s.",
+    "explanation": "Repeating decimals: 0.3̅ = 1/3, 0.6̅ = 2/3, 0.1̅ = 1/9. Use the repeating block over 9s. Answer: 8/33."
+  },
+  {
+    "id": "sean-quest-039",
+    "question": "Write 0.4545… as a fraction in simplest form.",
+    "answers": [
+      "5/11",
+      "5/12",
+      "6/11",
+      "11/5"
+    ],
+    "correct": "5/11",
+    "skill": "5.4 Decimals → Fractions",
+    "difficulty": "medium",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Repeating decimals: 0.3̅ = 1/3, 0.6̅ = 2/3, 0.1̅ = 1/9. Use the repeating block over 9s.",
+    "explanation": "Repeating decimals: 0.3̅ = 1/3, 0.6̅ = 2/3, 0.1̅ = 1/9. Use the repeating block over 9s. Answer: 5/11."
+  },
+  {
+    "id": "sean-quest-040",
+    "question": "Write 0.125 as a fraction in simplest form.",
+    "answers": [
+      "8",
+      "1/9",
+      "1/8",
+      "1/4"
+    ],
+    "correct": "1/8",
+    "skill": "5.4 Decimals → Fractions",
+    "difficulty": "medium",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Use place value: read it as a fraction over 10, 100, or 1000, then simplify.",
+    "explanation": "Use place value: read it as a fraction over 10, 100, or 1000, then simplify. Answer: 1/8."
+  },
+  {
+    "id": "sean-quest-041",
+    "question": "Write 0.2727… as a fraction in simplest form.",
+    "answers": [
+      "4/11",
+      "2/11",
+      "1/4",
+      "3/11"
+    ],
+    "correct": "3/11",
+    "skill": "5.4 Decimals → Fractions",
+    "difficulty": "medium",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Repeating decimals: 0.3̅ = 1/3, 0.6̅ = 2/3, 0.1̅ = 1/9. Use the repeating block over 9s.",
+    "explanation": "Repeating decimals: 0.3̅ = 1/3, 0.6̅ = 2/3, 0.1̅ = 1/9. Use the repeating block over 9s. Answer: 3/11."
+  },
+  {
+    "id": "sean-quest-042",
+    "question": "Write 0.444… as a fraction in simplest form.",
+    "answers": [
+      "4/9",
+      "5/9",
+      "2/5",
+      "8/27"
+    ],
+    "correct": "4/9",
+    "skill": "5.4 Decimals → Fractions",
+    "difficulty": "medium",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Repeating decimals: 0.3̅ = 1/3, 0.6̅ = 2/3, 0.1̅ = 1/9. Use the repeating block over 9s.",
+    "explanation": "Repeating decimals: 0.3̅ = 1/3, 0.6̅ = 2/3, 0.1̅ = 1/9. Use the repeating block over 9s. Answer: 4/9."
+  },
+  {
+    "id": "sean-quest-043",
+    "question": "(−5/2) × (6 − (−2))",
+    "answers": [
+      "20",
+      "−13",
+      "−10",
+      "−20"
+    ],
+    "correct": "−20",
+    "skill": "5.5–5.6 Rational Expressions & Properties",
+    "difficulty": "hard",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Parentheses first: 6 − (−2) = 8. Then multiply by −5/2.",
+    "explanation": "Parentheses first: 6 − (−2) = 8. Then multiply by −5/2. Answer: −20."
+  },
+  {
+    "id": "sean-quest-044",
+    "question": "(−0.5) × (8 + 6) = ?",
+    "answers": [
+      "7",
+      "−7",
+      "−1",
+      "2"
+    ],
+    "correct": "−7",
+    "skill": "5.5–5.6 Rational Expressions & Properties",
+    "difficulty": "hard",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Add inside the parentheses first (14), then multiply by −0.5. Watch the sign!",
+    "explanation": "Add inside the parentheses first (14), then multiply by −0.5. Watch the sign! Answer: −7."
+  },
+  {
+    "id": "sean-quest-045",
+    "question": "(12 − 9) ÷ (−3) + (−10) = ?",
+    "answers": [
+      "5",
+      "9",
+      "−11",
+      "−9"
+    ],
+    "correct": "−11",
+    "skill": "5.5–5.6 Rational Expressions & Properties",
+    "difficulty": "hard",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Parentheses first: 12 − 9 = 3. Divide by (−3), then add (−10).",
+    "explanation": "Parentheses first: 12 − 9 = 3. Divide by (−3), then add (−10). Answer: −11."
+  },
+  {
+    "id": "sean-quest-046",
+    "question": "2.5 × (2 + (−4)) = ?",
+    "answers": [
+      "1",
+      "5",
+      "15",
+      "−5"
+    ],
+    "correct": "−5",
+    "skill": "5.5–5.6 Rational Expressions & Properties",
+    "difficulty": "hard",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Add inside the parentheses first (−2), then multiply by 2.5. Watch the sign!",
+    "explanation": "Add inside the parentheses first (−2), then multiply by 2.5. Watch the sign! Answer: −5."
+  },
+  {
+    "id": "sean-quest-047",
+    "question": "(−5/4) × (−3 − 8)",
+    "answers": [
+      "−17/4",
+      "55/4",
+      "−55/4",
+      "−25/4"
+    ],
+    "correct": "55/4",
+    "skill": "5.5–5.6 Rational Expressions & Properties",
+    "difficulty": "hard",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Parentheses first: −3 − 8 = −11. Then multiply by −5/4.",
+    "explanation": "Parentheses first: −3 − 8 = −11. Then multiply by −5/4. Answer: 55/4."
+  },
+  {
+    "id": "sean-quest-048",
+    "question": "(−12 − (−10)) ÷ (−2) + 6 = ?",
+    "answers": [
+      "−5",
+      "7",
+      "−11",
+      "4"
+    ],
+    "correct": "7",
+    "skill": "5.5–5.6 Rational Expressions & Properties",
+    "difficulty": "hard",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Parentheses first: −12 − (−10) = −2. Divide by (−2), then add 6.",
+    "explanation": "Parentheses first: −12 − (−10) = −2. Divide by (−2), then add 6. Answer: 7."
+  },
+  {
+    "id": "sean-quest-049",
+    "question": "4/5 of a pan of brownies is shared equally by 2 friends. What fraction of the whole pan does each friend get?",
+    "answers": [
+      "2/5",
+      "8/5",
+      "4/7",
+      "1/2"
+    ],
+    "correct": "2/5",
+    "skill": "5.5 Rational Word Problems",
+    "difficulty": "medium",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Sharing means dividing: 4/5 ÷ 2 = 4/5 × 1/2.",
+    "explanation": "Sharing means dividing: 4/5 ÷ 2 = 4/5 × 1/2. Answer: 2/5."
+  },
+  {
+    "id": "sean-quest-050",
+    "question": "A cliff top is 821 feet above sea level. A shipwreck is at −116 feet. What is the distance between them?",
+    "answers": [
+      "−937 ft",
+      "937 ft",
+      "947 ft",
+      "705 ft"
+    ],
+    "correct": "937 ft",
+    "skill": "5.5 Rational Word Problems",
+    "difficulty": "medium",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Distance = 821 − (−116) = 821 + 116.",
+    "explanation": "Distance = 821 − (−116) = 821 + 116. Answer: 937 ft."
+  },
+  {
+    "id": "sean-quest-051",
+    "question": "A pond’s water level changed by a total of −15 inches over 6 days. It changed the same amount each day. What was the change per day?",
+    "answers": [
+      "−2.5 in.",
+      "2.5 in.",
+      "−90 in.",
+      "−2 in."
+    ],
+    "correct": "−2.5 in.",
+    "skill": "5.5 Rational Word Problems",
+    "difficulty": "medium",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Divide the total by the days: −15 ÷ 6. Negative ÷ positive = negative.",
+    "explanation": "Divide the total by the days: −15 ÷ 6. Negative ÷ positive = negative. Answer: −2.5 in.."
+  },
+  {
+    "id": "sean-quest-052",
+    "question": "The high today was 6°F and the low was −10°F. How many degrees warmer was the high?",
+    "answers": [
+      "−4°F",
+      "16°F",
+      "−16°F",
+      "18°F"
+    ],
+    "correct": "16°F",
+    "skill": "5.5 Rational Word Problems",
+    "difficulty": "medium",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Difference = high − low = 6 − (−10) = 6 + 10.",
+    "explanation": "Difference = high − low = 6 − (−10) = 6 + 10. Answer: 16°F."
+  },
+  {
+    "id": "sean-quest-053",
+    "question": "The high today was 38°F and the low was −12°F. How many degrees warmer was the high?",
+    "answers": [
+      "−50°F",
+      "50°F",
+      "52°F",
+      "26°F"
+    ],
+    "correct": "50°F",
+    "skill": "5.5 Rational Word Problems",
+    "difficulty": "medium",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Difference = high − low = 38 − (−12) = 38 + 12.",
+    "explanation": "Difference = high − low = 38 − (−12) = 38 + 12. Answer: 50°F."
+  },
+  {
+    "id": "sean-quest-054",
+    "question": "A pond’s water level changed by a total of −3 inches over 4 days. It changed the same amount each day. What was the change per day?",
+    "answers": [
+      "−12 in.",
+      "−0.75 in.",
+      "−0.25 in.",
+      "0.75 in."
+    ],
+    "correct": "−0.75 in.",
+    "skill": "5.5 Rational Word Problems",
+    "difficulty": "medium",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Divide the total by the days: −3 ÷ 4. Negative ÷ positive = negative.",
+    "explanation": "Divide the total by the days: −3 ÷ 4. Negative ÷ positive = negative. Answer: −0.75 in.."
+  },
+  {
+    "id": "sean-quest-055",
+    "question": "At 6 PM it is 6°F. The temperature drops 1.5°F every hour for 5 hours, then rises 6°F by morning. What is the morning temperature?",
+    "answers": [
+      "4.5°F",
+      "19.5°F",
+      "−7.5°F",
+      "−1.5°F"
+    ],
+    "correct": "4.5°F",
+    "skill": "5.7 Multi-Step Rational Problems",
+    "difficulty": "hard",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Total drop = 1.5 × 5. Start at 6, subtract the drop, then add 6.",
+    "explanation": "Total drop = 1.5 × 5. Start at 6, subtract the drop, then add 6. Answer: 4.5°F."
+  },
+  {
+    "id": "sean-quest-056",
+    "question": "At 6 PM it is −5°F. The temperature drops 2°F every hour for 5 hours, then rises 3°F by morning. What is the morning temperature?",
+    "answers": [
+      "−12°F",
+      "−18°F",
+      "8°F",
+      "−15°F"
+    ],
+    "correct": "−12°F",
+    "skill": "5.7 Multi-Step Rational Problems",
+    "difficulty": "hard",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Total drop = 2 × 5. Start at −5, subtract the drop, then add 3.",
+    "explanation": "Total drop = 2 × 5. Start at −5, subtract the drop, then add 3. Answer: −12°F."
+  },
+  {
+    "id": "sean-quest-057",
+    "question": "Jordan has $35.00 in his account. He buys 5 games for $9.75 each, then deposits $22.00. What is his new balance?",
+    "answers": [
+      "−$13.75",
+      "$47.25",
+      "−$35.75",
+      "$8.25"
+    ],
+    "correct": "$8.25",
+    "skill": "5.7 Multi-Step Rational Problems",
+    "difficulty": "hard",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Spending is negative: 35 − (5 × $9.75) + 22. A balance below $0 is negative.",
+    "explanation": "Spending is negative: 35 − (5 × $9.75) + 22. A balance below $0 is negative. Answer: $8.25."
+  },
+  {
+    "id": "sean-quest-058",
+    "question": "A trail is 2/3 mile long. Maya walks 1/2 of the trail, then walks back 1/12 mile. How far from the start is she?",
+    "answers": [
+      "1/4 mi",
+      "1/12 mi",
+      "5/12 mi",
+      "7/12 mi"
+    ],
+    "correct": "1/4 mi",
+    "skill": "5.7 Multi-Step Rational Problems",
+    "difficulty": "hard",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "\"1/2 of\" means multiply: 2/3 × 1/2. Then subtract 1/12.",
+    "explanation": "\"1/2 of\" means multiply: 2/3 × 1/2. Then subtract 1/12. Answer: 1/4 mi."
+  },
+  {
+    "id": "sean-quest-059",
+    "question": "At 6 PM it is −6°F. The temperature drops 3°F every hour for 3 hours, then rises 8°F by morning. What is the morning temperature?",
+    "answers": [
+      "11°F",
+      "−23°F",
+      "−7°F",
+      "−15°F"
+    ],
+    "correct": "−7°F",
+    "skill": "5.7 Multi-Step Rational Problems",
+    "difficulty": "hard",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Total drop = 3 × 3. Start at −6, subtract the drop, then add 8.",
+    "explanation": "Total drop = 3 × 3. Start at −6, subtract the drop, then add 8. Answer: −7°F."
+  },
+  {
+    "id": "sean-quest-060",
+    "question": "Jordan has $45.00 in his account. He buys 3 games for $12.50 each, then deposits $14.00. What is his new balance?",
+    "answers": [
+      "$21.50",
+      "$46.50",
+      "−$6.50",
+      "$7.50"
+    ],
+    "correct": "$21.50",
+    "skill": "5.7 Multi-Step Rational Problems",
+    "difficulty": "hard",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Spending is negative: 45 − (3 × $12.50) + 14. A balance below $0 is negative.",
+    "explanation": "Spending is negative: 45 − (3 × $12.50) + 14. A balance below $0 is negative. Answer: $21.50."
+  },
+  {
+    "id": "sean-bb-5_1-01",
+    "question": "−13 + (−12) = ?",
+    "answers": [
+      "25",
+      "1",
+      "−1",
+      "−25"
+    ],
+    "correct": "−25",
+    "skill": "5.1 Add Rational Numbers",
+    "difficulty": "easy",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "SAME signs: add, keep the sign. DIFFERENT signs: subtract the sizes, then use the sign of the bigger one.",
+    "explanation": "SAME signs: add the sizes 13 + 12 = 25. Both negative, so keep the minus → −25"
+  },
+  {
+    "id": "sean-bb-5_1-02",
+    "question": "−0.6 + 2.4 = ?",
+    "answers": [
+      "−3",
+      "1.8",
+      "3",
+      "−1.8"
+    ],
+    "correct": "1.8",
+    "skill": "5.1 Add Rational Numbers",
+    "difficulty": "medium",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "SAME signs: add, keep the sign. DIFFERENT signs: subtract the sizes, then use the sign of the bigger one.",
+    "explanation": "DIFFERENT signs: subtract the sizes 2.4 − 0.6 = 1.8. The bigger size (2.4) is positive → 1.8"
+  },
+  {
+    "id": "sean-bb-5_1-03",
+    "question": "3 1/3 + (−3) = ?",
+    "answers": [
+      "6 1/3",
+      "1/3",
+      "−1/3",
+      "−6 1/3"
+    ],
+    "correct": "1/3",
+    "skill": "5.1 Add Rational Numbers",
+    "difficulty": "hard",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "SAME signs: add, keep the sign. DIFFERENT signs: subtract the sizes, then use the sign of the bigger one.",
+    "explanation": "DIFFERENT signs: subtract the sizes 3 1/3 − 3 = 1/3. The bigger size (3 1/3) is positive → 1/3"
+  },
+  {
+    "id": "sean-bb-5_1-04",
+    "question": "11 + (−12) = ?",
+    "answers": [
+      "1",
+      "23",
+      "−1",
+      "−23"
+    ],
+    "correct": "−1",
+    "skill": "5.1 Add Rational Numbers",
+    "difficulty": "easy",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "SAME signs: add, keep the sign. DIFFERENT signs: subtract the sizes, then use the sign of the bigger one.",
+    "explanation": "DIFFERENT signs: subtract the sizes 12 − 11 = 1. The bigger size (12) is negative → −1"
+  },
+  {
+    "id": "sean-bb-5_1-05",
+    "question": "−12.2 + 19.5 = ?",
+    "answers": [
+      "7.3",
+      "−31.7",
+      "31.7",
+      "−7.3"
+    ],
+    "correct": "7.3",
+    "skill": "5.1 Add Rational Numbers",
+    "difficulty": "medium",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "SAME signs: add, keep the sign. DIFFERENT signs: subtract the sizes, then use the sign of the bigger one.",
+    "explanation": "DIFFERENT signs: subtract the sizes 19.5 − 12.2 = 7.3. The bigger size (19.5) is positive → 7.3"
+  },
+  {
+    "id": "sean-bb-5_2-06",
+    "question": "−18 − 7 = ?",
+    "answers": [
+      "−11",
+      "−24",
+      "−25",
+      "25"
+    ],
+    "correct": "−25",
+    "skill": "5.2 Subtract Rational Numbers",
+    "difficulty": "easy",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Subtracting? Switch it to ADDING THE OPPOSITE. Keep the first number, change − to +, flip the sign of the second number.",
+    "explanation": "Add the opposite: −18 − 7 → −18 + (−7). SAME signs: add the sizes 18 + 7 = 25. Both negative, so keep the minus → −25"
+  },
+  {
+    "id": "sean-bb-5_2-07",
+    "question": "How far apart are −7.26 and 9.19 on a number line?",
+    "answers": [
+      "−16.45 units",
+      "16.45 units",
+      "16.46 units",
+      "1.93 units"
+    ],
+    "correct": "16.45 units",
+    "skill": "5.2 Subtract Rational Numbers",
+    "difficulty": "medium",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Subtracting? Switch it to ADDING THE OPPOSITE. Keep the first number, change − to +, flip the sign of the second number.",
+    "explanation": "Distance = the size of the difference: 9.19 − (−7.26) = 9.19 + 7.26 = 16.45"
+  },
+  {
+    "id": "sean-bb-5_2-08",
+    "question": "−2 − (−2/3) = ?",
+    "answers": [
+      "1 1/3",
+      "−1 1/3",
+      "−2 2/3",
+      "−1"
+    ],
+    "correct": "−1 1/3",
+    "skill": "5.2 Subtract Rational Numbers",
+    "difficulty": "hard",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Subtracting? Switch it to ADDING THE OPPOSITE. Keep the first number, change − to +, flip the sign of the second number.",
+    "explanation": "Add the opposite: −2 − (−2/3) → −2 + 2/3. DIFFERENT signs: subtract the sizes 2 − 2/3 = 1 1/3. The bigger size (2) is negative → −1 1/3"
+  },
+  {
+    "id": "sean-bb-5_2-09",
+    "question": "9 − (−18) = ?",
+    "answers": [
+      "−27",
+      "27",
+      "28",
+      "−9"
+    ],
+    "correct": "27",
+    "skill": "5.2 Subtract Rational Numbers",
+    "difficulty": "easy",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Subtracting? Switch it to ADDING THE OPPOSITE. Keep the first number, change − to +, flip the sign of the second number.",
+    "explanation": "Add the opposite: 9 − (−18) → 9 + 18. SAME signs: add the sizes 9 + 18 = 27. Both positive → 27"
+  },
+  {
+    "id": "sean-bb-5_2-10",
+    "question": "How far apart are −6.8 and 3.62 on a number line?",
+    "answers": [
+      "10.42 units",
+      "−10.42 units",
+      "10.43 units",
+      "−3.18 units"
+    ],
+    "correct": "10.42 units",
+    "skill": "5.2 Subtract Rational Numbers",
+    "difficulty": "medium",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "Subtracting? Switch it to ADDING THE OPPOSITE. Keep the first number, change − to +, flip the sign of the second number.",
+    "explanation": "Distance = the size of the difference: 3.62 − (−6.8) = 3.62 + 6.8 = 10.42"
+  },
+  {
+    "id": "sean-bb-5_3-11",
+    "question": "(−11)(−5) = ?",
+    "answers": [
+      "−55",
+      "53",
+      "55",
+      "56"
+    ],
+    "correct": "55",
+    "skill": "5.3 Multiply & Divide Rational Numbers",
+    "difficulty": "easy",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "SAME signs → positive. DIFFERENT signs → negative. Lots of numbers? Count the negatives: even → +, odd → −.",
+    "explanation": "SAME signs → positive. 11 × 5 = 55 → 55"
+  },
+  {
+    "id": "sean-bb-5_3-12",
+    "question": "(−4)(4)(5) = ?",
+    "answers": [
+      "−79",
+      "−82",
+      "−80",
+      "80"
+    ],
+    "correct": "−80",
+    "skill": "5.3 Multiply & Divide Rational Numbers",
+    "difficulty": "medium",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "SAME signs → positive. DIFFERENT signs → negative. Lots of numbers? Count the negatives: even → +, odd → −.",
+    "explanation": "Count the negatives: 1 (odd) → negative. 4 × 4 × 5 = 80 → −80"
+  },
+  {
+    "id": "sean-bb-5_3-13",
+    "question": "(−1 1/4)(1/2) = ?",
+    "answers": [
+      "−5/8",
+      "5/8",
+      "−2 5/8",
+      "3/8"
+    ],
+    "correct": "−5/8",
+    "skill": "5.3 Multiply & Divide Rational Numbers",
+    "difficulty": "hard",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "SAME signs → positive. DIFFERENT signs → negative. Lots of numbers? Count the negatives: even → +, odd → −.",
+    "explanation": "DIFFERENT signs → negative. Multiply tops and bottoms: 1 1/4 × 1/2 = 5/8 → −5/8"
+  },
+  {
+    "id": "sean-bb-5_3-14",
+    "question": "In a video game you lose 2 coins every time you hit a wall. You hit 6 walls. What is the change in your coins?",
+    "answers": [
+      "−14 coins",
+      "12 coins",
+      "−12 coins",
+      "−11 coins"
+    ],
+    "correct": "−12 coins",
+    "skill": "5.3 Multiply & Divide Rational Numbers",
+    "difficulty": "easy",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "SAME signs → positive. DIFFERENT signs → negative. Lots of numbers? Count the negatives: even → +, odd → −.",
+    "explanation": "6 equal groups of −2 → 6 × (−2) = −12"
+  },
+  {
+    "id": "sean-bb-5_3-15",
+    "question": "(−2)(3)(−3) = ?",
+    "answers": [
+      "18",
+      "16",
+      "19",
+      "−18"
+    ],
+    "correct": "18",
+    "skill": "5.3 Multiply & Divide Rational Numbers",
+    "difficulty": "medium",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "SAME signs → positive. DIFFERENT signs → negative. Lots of numbers? Count the negatives: even → +, odd → −.",
+    "explanation": "Count the negatives: 2 (even) → positive. 2 × 3 × 3 = 18 → 18"
+  },
+  {
+    "id": "sean-bb-5_3-16",
+    "question": "(1/2)(−3/5) = ?",
+    "answers": [
+      "−2 3/10",
+      "3/10",
+      "−3/10",
+      "7/10"
+    ],
+    "correct": "−3/10",
+    "skill": "5.3 Multiply & Divide Rational Numbers",
+    "difficulty": "hard",
+    "grade_band": "Accelerated Math (Module 5)",
+    "hint": "SAME signs → positive. DIFFERENT signs → negative. Lots of numbers? Count the negatives: even → +, odd → −.",
+    "explanation": "DIFFERENT signs → negative. Multiply tops and bottoms: 1/2 × 3/5 = 3/10 → −3/10"
+  }
+]

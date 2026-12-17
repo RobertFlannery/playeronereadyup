@@ -67,3 +67,40 @@ test("createInputState clears stuck keyboard and touch joystick state on blur/ca
   assert.equal(mv.dx, 0);
   assert.equal(mv.dy, 0);
 });
+
+test("Expanded Ian 4th-grade pack has 100 valid, distinct-choice, text-only questions and keeps all 16 originals", () => {
+  const raw = JSON.parse(fs.readFileSync(path.join(packsDir, "ian-4th-grade-division.json"), "utf8"));
+  const res = Core.validateQuestionPack(raw);
+  assert.equal(res.ok, true);
+  assert.equal(res.questions.length, 100);
+  assert.equal(Core.IAN_4TH_GRADE_PACK.length, 100);
+  for (const q of res.questions) {
+    assert.equal(q.answers.length, 4);
+    assert.equal(new Set(q.answers).size, 4, "Distinct choices required: " + q.question);
+    assert.ok(q.answers.includes(q.correct), "Correct answer must be in choices: " + q.question);
+    assert.ok(!/<[^>]+>/.test(q.question), "No raw HTML in question: " + q.question);
+    assert.ok(!/this rectangle|this shape|shaded squares|green area|this L-shape|this T-shape|this U-shape/i.test(q.question), "No missing-diagram reference: " + q.question);
+  }
+  const pencil = res.questions.find((q) => q.question.includes("26 kids") && q.question.includes("8 pencils"));
+  assert.ok(pencil);
+  assert.equal(pencil.correct, "10");
+});
+
+test("Sean's Module 5 Rational Numbers pack has 100 valid, distinct-choice questions covering 5.1-5.7", () => {
+  const raw = JSON.parse(fs.readFileSync(path.join(packsDir, "sean-module-5-rational-numbers.json"), "utf8"));
+  const res = Core.validateQuestionPack(raw);
+  assert.equal(res.ok, true);
+  assert.equal(res.questions.length, 100);
+  assert.equal(Core.SEAN_MODULE_5_PACK.length, 100);
+  for (const q of res.questions) {
+    assert.equal(q.answers.length, 4);
+    assert.equal(new Set(q.answers).size, 4, "Distinct choices required: " + q.question);
+    assert.ok(q.answers.includes(q.correct), "Correct answer must be in choices: " + q.question);
+    assert.ok(!/<[^>]+>/.test(q.question), "No raw HTML in question: " + q.question);
+  }
+  const skills = new Set(res.questions.map((q) => q.skill));
+  for (const prefix of ["5.1", "5.2", "5.3", "5.4", "5.5", "5.6", "5.7"]) {
+    assert.ok([...skills].some((s) => s.includes(prefix)), "Missing Module " + prefix + " questions");
+  }
+  assert.ok(res.questions.some((q) => q.question.includes("Find the sum: −8 + 13") && q.correct === "5"));
+});
