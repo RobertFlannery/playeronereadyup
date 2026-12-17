@@ -326,11 +326,96 @@ Ia.missingSide = function () {
   return { topic: 'Area: find the missing side', q: 'A rectangle has an area of ' + A + ' sq ' + u + '. One side is ' + W + ' ' + u + '. How long is the other side?', ans: I(L), mode: 'pos', unit: ' ' + u,
     dis: [I(A - W), I(L + 1), I(L - 1), I(A + W), I(2 * L)], expr: A + '/' + W, hint: 'Area = side \u00d7 side, so divide: ' + A + ' \u00f7 ' + W + '.' };
 };
+function longDivSteps(n, d) {
+  var ds = String(n), cur = 0, steps = [], started = false;
+  for (var i = 0; i < ds.length; i++) {
+    var dig = +ds[i];
+    cur = cur * 10 + dig;
+    if (!started) {
+      if (cur < d && i < ds.length - 1) continue;
+      started = true;
+      var qd = Math.floor(cur / d), rem = cur % d;
+      steps.push(cur + DV + d + ' = ' + qd + ' (' + (qd * d) + ', left ' + rem + ')');
+      cur = rem;
+    } else {
+      var qd2 = Math.floor(cur / d), rem2 = cur % d;
+      steps.push('bring down ' + dig + ' → ' + cur + DV + d + ' = ' + qd2 + ' (' + (qd2 * d) + ', left ' + rem2 + ')');
+      cur = rem2;
+    }
+  }
+  var q = Math.floor(n / d), r = n % d;
+  return 'Long division: ' + steps.join('; ') + '. Answer: ' + (r ? q + ' R ' + r : q + ' (no remainder)') + '.';
+}
+function fmtQR(q, r) { return r ? q + ' R ' + r : String(q); }
+function rawQR(q, r, d) { return q > 0 && r >= 0 && r < d && isFinite(q) ? { k: q + 'r' + r, s: fmtQR(q, r) } : null; }
+Ia.longDiv = function () {
+  var d = ri(2, 9), wantRem = Math.random() < 0.7, fourDigit = Math.random() < 0.45;
+  var n = fourDigit ? ri(1000, 9999) : ri(108, 999);
+  if (!wantRem) { n = Math.floor(n / d) * d; }
+  else if (n % d === 0) { n = n + ri(1, d - 1); if (n > 9999) n -= d; }
+  var q = Math.floor(n / d), r = n % d, cands = [rawQR(q, r, d)];
+  if (r > 0) {
+    var altR = d > 2 ? (r > 1 ? r - 1 : r + 1) : 0;
+    cands.push(rawQR(q, 0, d), rawQR(q + 1, r, d), rawQR(q - 1, r, d), rawQR(q, altR, d), rawQR(q + 10, r, d), rawQR(q - 10, r, d));
+  } else {
+    cands.push(rawQR(q + 1, 0, d), rawQR(q - 1, 0, d), rawQR(q, ri(1, d - 1), d), rawQR(q + 10, 0, d), rawQR(q - 10, 0, d), rawQR(q - 1, d - 1, d));
+  }
+  return { topic: 'Long division', q: n + DV + d, pure: true, raw: cands,
+    fill: function () { var dq = ri(-5, 5), rr = Math.random() < 0.7 ? ri(1, d - 1) : 0; return rawQR(q + dq, rr, d); },
+    meta: { type: 'longDiv', n: n, d: d, q: q, r: r }, hint: longDivSteps(n, d) };
+};
+function packWord(o) {
+  var total = o.a * o.b, q = Math.floor(total / o.d), r = total % o.d, ans = r > 0 ? q + 1 : q;
+  var step1 = 'Step 1: ' + o.a + X + o.b + ' = ' + total + ' ' + o.itemPlur + '. ';
+  var step2 = r > 0
+    ? 'Step 2: ' + total + DV + o.d + ' = ' + q + ' R ' + r + '. Since ' + r + ' more ' + (r === 1 ? o.itemSing : o.itemPlur) + ' ' + (r === 1 ? 'is' : 'are') + ' needed, round up to ' + ans + ' ' + o.unit + '.'
+    : 'Step 2: ' + total + DV + o.d + ' = ' + q + ' with no remainder, so ' + ans + ' ' + o.unit + ' is exact.';
+  var dis = r > 0
+    ? [I(q), I(ans + 1), I(Math.max(1, q - 1))]
+    : [I(ans + 1), I(Math.max(1, ans - 1)), I(ans + 2), I(total)];
+  return { topic: 'Multi-step word problem', q: o.q, ans: I(ans), mode: 'pos', unit: ' ' + o.unit, dis: dis,
+    meta: { type: 'multDivWord', a: o.a, b: o.b, d: o.d, total: total, q: q, r: r, ans: ans, unit: o.unit },
+    hint: step1 + step2 };
+}
+Ia.multDivWord = function () {
+  var t = ri(0, 7);
+  if (t === 0) {
+    return packWord({ a: 26, b: 3, d: 8, itemSing: 'pencil', itemPlur: 'pencils', unit: 'packs',
+      q: 'A teacher has 26 kids. She needs to give each kid 3 pencils. Each pack of pencils has 8 pencils. How many packs does the teacher need?' });
+  }
+  var wantEven = Math.random() < 0.25, a, b, d, g = 0;
+  function pickNums(a1, a2, b1, b2, d1, d2) {
+    do { g++; a = ri(a1, a2); b = ri(b1, b2); d = ri(d1, d2); }
+    while (g < 80 && (a === d || b === d || Math.floor(a * b / d) < 2 || (wantEven ? (a * b) % d !== 0 : (a * b) % d === 0)));
+    if (Math.floor(a * b / d) < 2) { a = 12; b = 3; d = 8; }
+  }
+  if (t === 1) { pickNums(14, 34, 2, 5, 4, 9);
+    return packWord({ a: a, b: b, d: d, itemSing: 'pencil', itemPlur: 'pencils', unit: 'packs',
+      q: 'A teacher has ' + a + ' kids. She needs to give each kid ' + b + ' pencils. Each pack has ' + d + ' pencils. How many packs does the teacher need?' }); }
+  if (t === 2) { pickNums(12, 32, 2, 5, 4, 9);
+    return packWord({ a: a, b: b, d: d, itemSing: 'granola bar', itemPlur: 'granola bars', unit: 'boxes',
+      q: 'A coach brings snacks for ' + a + ' players. Each player gets ' + b + ' granola bars. Each box has ' + d + ' bars. How many boxes does the coach need?' }); }
+  if (t === 3) { pickNums(12, 28, 2, 4, 4, 9);
+    return packWord({ a: a, b: b, d: d, itemSing: 'cupcake', itemPlur: 'cupcakes', unit: 'trays',
+      q: 'Maya is planning a party for ' + a + ' friends. Each friend gets ' + b + ' cupcakes. Each tray holds ' + d + ' cupcakes. How many trays does Maya need?' }); }
+  if (t === 4) { pickNums(3, 6, 16, 28, 6, 9);
+    return packWord({ a: a, b: b, d: d, itemSing: 'student', itemPlur: 'students', unit: 'vans',
+      q: a + ' classes are going on a field trip, with ' + b + ' students in each class. Each van holds ' + d + ' students. How many vans are needed?' }); }
+  if (t === 5) { pickNums(4, 9, 12, 25, 5, 9);
+    return packWord({ a: a, b: b, d: d, itemSing: 'sticker', itemPlur: 'stickers', unit: 'pages',
+      q: 'Ian buys ' + a + ' packs of ' + b + ' stickers. He puts ' + d + ' stickers on each page of his album. How many pages does he need for all his stickers?' }); }
+  if (t === 6) { pickNums(14, 30, 3, 6, 5, 9);
+    return packWord({ a: a, b: b, d: d, itemSing: 'marker', itemPlur: 'markers', unit: 'boxes',
+      q: 'A craft club has ' + a + ' kids. Each kid needs ' + b + ' markers. Each box holds ' + d + ' markers. How many boxes does the club need?' }); }
+  pickNums(3, 8, 12, 24, 5, 9);
+  return packWord({ a: a, b: b, d: d, itemSing: 'book', itemPlur: 'books', unit: 'shelves',
+    q: 'A library buys ' + a + ' sets of ' + b + ' books. Each shelf holds ' + d + ' books. How many shelves are needed to hold all the books?' });
+};
 var IAN = {
-  spark: [[0.3, Ia.mult1], [0.25, Ia.areaRect], [0.2, Ia.fracLike], [0.125, Ia.factor], [0.125, Ia.multiple]],
-  blast: [[0.3, Ia.multBig], [0.25, Ia.div], [0.15, Ia.areaRect], [0.3, Ia.missing]],
-  nova: [[0.6, Ia.missing], [0.4, Ia.word]],
-  heal: [[0.3, Ia.equiv], [0.25, Ia.missingSide], [0.15, Ia.fracLike], [0.15, Ia.factor], [0.15, Ia.multiple]]
+  spark: [[0.22, Ia.mult1], [0.20, Ia.areaRect], [0.16, Ia.fracLike], [0.11, Ia.factor], [0.11, Ia.multiple], [0.10, Ia.longDiv], [0.10, Ia.multDivWord]],
+  blast: [[0.26, Ia.longDiv], [0.22, Ia.multDivWord], [0.18, Ia.multBig], [0.14, Ia.missing], [0.10, Ia.div], [0.10, Ia.areaRect]],
+  nova: [[0.35, Ia.multDivWord], [0.25, Ia.longDiv], [0.25, Ia.missing], [0.15, Ia.word]],
+  heal: [[0.25, Ia.equiv], [0.20, Ia.missingSide], [0.15, Ia.fracLike], [0.15, Ia.factor], [0.15, Ia.multiple], [0.10, Ia.longDiv]]
 };
 
 var TRACKS = { sean: SEAN, ian: IAN };

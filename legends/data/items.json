@@ -1,0 +1,11 @@
+{
+  "status": "PROVISIONAL_STARTER_ITEMS_NOT_PLAYTESTED",
+  "items": [
+    {"id":"swift_boots","name":"Swift Boots","cost":300,"stats":{"move_speed":0.35},"passive":"None"},
+    {"id":"guardian_plate","name":"Guardian Plate","cost":650,"stats":{"hp":180,"armor":12},"passive":"None"},
+    {"id":"arcane_focus","name":"Arcane Focus","cost":700,"stats":{"ability_power":28,"mana":80},"passive":"None"},
+    {"id":"ranger_quiver","name":"Ranger Quiver","cost":700,"stats":{"attack_damage":18,"attack_speed_percent":8},"passive":"None"},
+    {"id":"healing_charm","name":"Healing Charm","cost":550,"stats":{"hp":120,"hp_regen_per_5s":5},"passive":"None"},
+    {"id":"spell_ward","name":"Spell Ward","cost":700,"stats":{"magic_resist":18,"hp":80},"passive":"Once every 45 seconds, gain a 60 HP magic shield for 2 seconds when hit by a champion ability."}
+  ]
+}

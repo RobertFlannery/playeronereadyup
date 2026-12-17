@@ -1,0 +1,226 @@
+[
+  {
+    "question": "A teacher has 26 kids. She needs to give each kid 3 pencils. Each pack of pencils has 8 pencils. How many packs does the teacher need?",
+    "answers": [
+      "10",
+      "9",
+      "8",
+      "11"
+    ],
+    "correct": "10",
+    "skill": "Multi-Step Word Problem",
+    "difficulty": "medium",
+    "hint": "First multiply 26 × 3 to find total pencils, then divide by 8. If there is a remainder, you need one extra pack!",
+    "explanation": "Step 1: 26 × 3 = 78 pencils needed. Step 2: 78 ÷ 8 = 9 R 6. Since 9 packs only hold 72 pencils, the teacher needs 1 more pack, so 10 packs."
+  },
+  {
+    "question": "432 ÷ 4 = ?",
+    "answers": [
+      "108",
+      "18",
+      "106",
+      "112"
+    ],
+    "correct": "108",
+    "skill": "Long Division",
+    "difficulty": "easy",
+    "hint": "Divide 4 ÷ 4 = 1, then 3 ÷ 4 = 0 (bring down 2 to make 32), then 32 ÷ 4 = 8.",
+    "explanation": "4 ÷ 4 = 1; bring down 3 (4 goes into 3 zero times); bring down 2 to get 32; 32 ÷ 4 = 8. Answer: 108."
+  },
+  {
+    "question": "587 ÷ 5 = ?",
+    "answers": [
+      "117 R 2",
+      "117",
+      "116 R 2",
+      "118 R 2"
+    ],
+    "correct": "117 R 2",
+    "skill": "Long Division",
+    "difficulty": "medium",
+    "hint": "5 goes into 5 once, into 8 once (remainder 3), and into 37 seven times with 2 left over.",
+    "explanation": "5 ÷ 5 = 1; 8 ÷ 5 = 1 R 3; bring down 7 → 37 ÷ 5 = 7 R 2. Check: 117 × 5 + 2 = 587."
+  },
+  {
+    "question": "A coach brings snacks for 18 players. Each player gets 4 granola bars. Each box holds 9 bars. How many boxes does the coach need?",
+    "answers": [
+      "8",
+      "7",
+      "9",
+      "6"
+    ],
+    "correct": "8",
+    "skill": "Multi-Step Word Problem",
+    "difficulty": "easy",
+    "hint": "Multiply 18 × 4 first, then divide by 9.",
+    "explanation": "Step 1: 18 × 4 = 72 granola bars. Step 2: 72 ÷ 9 = 8 boxes with no remainder."
+  },
+  {
+    "question": "756 ÷ 6 = ?",
+    "answers": [
+      "126",
+      "124",
+      "136",
+      "116"
+    ],
+    "correct": "126",
+    "skill": "Long Division",
+    "difficulty": "easy",
+    "hint": "6 goes into 7 once (R 1), into 15 twice (R 3), and into 36 six times.",
+    "explanation": "7 ÷ 6 = 1 R 1; 15 ÷ 6 = 2 R 3; 36 ÷ 6 = 6. Check: 126 × 6 = 756."
+  },
+  {
+    "question": "4 classes are going on a field trip, with 23 students in each class. Each van holds 7 students. How many vans are needed?",
+    "answers": [
+      "14",
+      "13",
+      "12",
+      "15"
+    ],
+    "correct": "14",
+    "skill": "Multi-Step Word Problem",
+    "difficulty": "medium",
+    "hint": "Find total students (4 × 23), then divide by 7 and round up if there is a remainder.",
+    "explanation": "Step 1: 4 × 23 = 92 students. Step 2: 92 ÷ 7 = 13 R 1. The 1 extra student still needs a seat, so 14 vans are needed."
+  },
+  {
+    "question": "829 ÷ 7 = ?",
+    "answers": [
+      "118 R 3",
+      "118",
+      "117 R 3",
+      "119 R 2"
+    ],
+    "correct": "118 R 3",
+    "skill": "Long Division",
+    "difficulty": "medium",
+    "hint": "7 goes into 8 once (R 1), into 12 once (R 5), and into 59 eight times (56) with 3 left.",
+    "explanation": "8 ÷ 7 = 1 R 1; 12 ÷ 7 = 1 R 5; 59 ÷ 7 = 8 R 3. Check: 118 × 7 + 3 = 829."
+  },
+  {
+    "question": "Ian buys 7 packs of 15 stickers. He puts 6 stickers on each page of his album. How many pages does he need for all his stickers?",
+    "answers": [
+      "18",
+      "17",
+      "16",
+      "19"
+    ],
+    "correct": "18",
+    "skill": "Multi-Step Word Problem",
+    "difficulty": "medium",
+    "hint": "Multiply 7 × 15 to get total stickers, then divide by 6. Don't forget any leftover stickers need a page!",
+    "explanation": "Step 1: 7 × 15 = 105 stickers. Step 2: 105 ÷ 6 = 17 R 3. Those 3 leftover stickers need one more page, so 18 pages."
+  },
+  {
+    "question": "1,248 ÷ 6 = ?",
+    "answers": [
+      "208",
+      "28",
+      "218",
+      "204"
+    ],
+    "correct": "208",
+    "skill": "Long Division",
+    "difficulty": "medium",
+    "hint": "6 goes into 12 twice, into 4 zero times, and into 48 eight times.",
+    "explanation": "12 ÷ 6 = 2; 4 ÷ 6 = 0; bring down 8 → 48 ÷ 6 = 8. Check: 208 × 6 = 1,248."
+  },
+  {
+    "question": "2,543 ÷ 8 = ?",
+    "answers": [
+      "317 R 7",
+      "317",
+      "318 R 7",
+      "316 R 5"
+    ],
+    "correct": "317 R 7",
+    "skill": "Long Division",
+    "difficulty": "hard",
+    "hint": "8 goes into 25 three times (R 1), into 14 once (R 6), and into 63 seven times (56) with 7 left.",
+    "explanation": "25 ÷ 8 = 3 R 1; 14 ÷ 8 = 1 R 6; 63 ÷ 8 = 7 R 7. Check: 317 × 8 + 7 = 2,543."
+  },
+  {
+    "question": "A craft club has 19 kids. Each kid needs 4 markers. Each box holds 6 markers. How many boxes does the club need?",
+    "answers": [
+      "13",
+      "12",
+      "11",
+      "14"
+    ],
+    "correct": "13",
+    "skill": "Multi-Step Word Problem",
+    "difficulty": "medium",
+    "hint": "Multiply 19 × 4 first, then divide by 6 and round up if there is a remainder.",
+    "explanation": "Step 1: 19 × 4 = 76 markers. Step 2: 76 ÷ 6 = 12 R 4. Since 12 boxes only give 72 markers, the club needs 13 boxes."
+  },
+  {
+    "question": "3,415 ÷ 9 = ?",
+    "answers": [
+      "379 R 4",
+      "379",
+      "378 R 4",
+      "380 R 5"
+    ],
+    "correct": "379 R 4",
+    "skill": "Long Division",
+    "difficulty": "hard",
+    "hint": "9 goes into 34 three times (R 7), into 71 seven times (R 8), and into 85 nine times (81) with 4 left.",
+    "explanation": "34 ÷ 9 = 3 R 7; 71 ÷ 9 = 7 R 8; 85 ÷ 9 = 9 R 4. Check: 379 × 9 + 4 = 3,415."
+  },
+  {
+    "question": "Maya is planning a party for 22 friends. Each friend gets 2 cupcakes. Each tray holds 6 cupcakes. How many trays does Maya need?",
+    "answers": [
+      "8",
+      "7",
+      "6",
+      "9"
+    ],
+    "correct": "8",
+    "skill": "Multi-Step Word Problem",
+    "difficulty": "easy",
+    "hint": "Find total cupcakes (22 × 2), then divide by 6.",
+    "explanation": "Step 1: 22 × 2 = 44 cupcakes. Step 2: 44 ÷ 6 = 7 R 2. Maya needs 1 extra tray for the last 2 cupcakes, so 8 trays."
+  },
+  {
+    "question": "1,852 ÷ 4 = ?",
+    "answers": [
+      "463",
+      "462",
+      "453",
+      "464"
+    ],
+    "correct": "463",
+    "skill": "Long Division",
+    "difficulty": "medium",
+    "hint": "4 goes into 18 four times (R 2), into 25 six times (R 1), and into 12 three times.",
+    "explanation": "18 ÷ 4 = 4 R 2; 25 ÷ 4 = 6 R 1; 12 ÷ 4 = 3. Check: 463 × 4 = 1,852."
+  },
+  {
+    "question": "A library buys 6 sets of 14 books. Each shelf holds 9 books. How many shelves are needed to hold all the books?",
+    "answers": [
+      "10",
+      "9",
+      "8",
+      "11"
+    ],
+    "correct": "10",
+    "skill": "Multi-Step Word Problem",
+    "difficulty": "medium",
+    "hint": "Multiply 6 × 14 first, then divide by 9. Any leftover books still need a shelf!",
+    "explanation": "Step 1: 6 × 14 = 84 books. Step 2: 84 ÷ 9 = 9 R 3. The last 3 books need one more shelf, so 10 shelves."
+  },
+  {
+    "question": "943 ÷ 3 = ?",
+    "answers": [
+      "314 R 1",
+      "314",
+      "313 R 1",
+      "315 R 1"
+    ],
+    "correct": "314 R 1",
+    "skill": "Long Division",
+    "difficulty": "easy",
+    "hint": "3 goes into 9 three times, into 4 once (R 1), and into 13 four times (12) with 1 left.",
+    "explanation": "9 ÷ 3 = 3; 4 ÷ 3 = 1 R 1; 13 ÷ 3 = 4 R 1. Check: 314 × 3 + 1 = 943."
+  }
+]

@@ -550,13 +550,32 @@ function drawField(){
   layer.ball=el("circle",{cx:200,cy:206,r:5,fill:"#fff",stroke:"#dc2626","stroke-width":1.2,opacity:0},svg);
 }
 function person(g,x,y,team,label){
-  var c=team==="home"?"#2563eb":"#dc2626", gg=el("g",{transform:"translate("+x+","+y+")"},g);
-  el("ellipse",{cx:0,cy:9,rx:8,ry:3,fill:"rgba(0,0,0,.25)"},gg);
-  el("rect",{x:-6,y:-4,width:12,height:13,rx:4,fill:c,stroke:"#fff","stroke-width":1.2},gg);
-  if(team==="home"){ el("circle",{cx:0,cy:-9,r:5.5,fill:"#fcd9b6"},gg); el("path",{d:"M-6,-10 Q0,-18 6,-10 L9,-10 L9,-8 L-6,-8 Z",fill:c},gg); }
-  else { el("rect",{x:-5.5,y:-15,width:11,height:10,rx:2,fill:"#cbd5e1",stroke:"#475569","stroke-width":1},gg);
-    el("circle",{cx:-2.2,cy:-10,r:1.4,fill:"#ef4444"},gg); el("circle",{cx:2.2,cy:-10,r:1.4,fill:"#ef4444"},gg);
-    el("line",{x1:0,y1:-15,x2:0,y2:-19,stroke:"#475569","stroke-width":1},gg); el("circle",{cx:0,cy:-19.5,r:1.6,fill:"#fbbf24"},gg); }
+  var home=team==="home", c=home?"#1d4ed8":"#b91c1c", c2=home?"#1e3a8a":"#7f1d1d", gg=el("g",{transform:"translate("+x+","+y+")"},g);
+  el("ellipse",{cx:0,cy:12,rx:9.5,ry:3.2,fill:"rgba(0,0,0,.28)"},gg);
+  /* Cleats & athletic legs in baseball pants */
+  el("ellipse",{cx:-3.2,cy:11.5,rx:3,ry:1.6,fill:"#0f172a"},gg); el("ellipse",{cx:3.2,cy:11.5,rx:3,ry:1.6,fill:"#0f172a"},gg);
+  el("path",{d:"M-5.2,3 L-5.2,10.5 L-1.2,10.5 L-0.5,4.5 L0.5,4.5 L1.2,10.5 L5.2,10.5 L5.2,3 Z",fill:home?"#f1f5f9":"#cbd5e1",stroke:"#475569","stroke-width":0.7},gg);
+  el("rect",{x:-5.3,y:2.2,width:10.6,height:1.8,rx:0.6,fill:"#0f172a"},gg);
+  /* Athletic jersey torso with sleeves, collar & piping */
+  el("path",{d:"M-6.5,-5.5 Q0,-7.5 6.5,-5.5 L9.2,-1.5 L6.5,0.2 L5.3,-2 L5.3,2.6 L-5.3,2.6 L-5.3,-2 L-6.5,0.2 L-9.2,-1.5 Z",fill:c,stroke:c2,"stroke-width":0.9,"stroke-linejoin":"round"},gg);
+  el("line",{x1:0,y1:-5.6,x2:0,y2:2.4,stroke:"#fff","stroke-width":0.9,opacity:.85},gg);
+  /* Arms + fielding glove on left hand */
+  el("path",{d:"M-8.2,-1.2 L-9.5,2.5",stroke:home?"#e9b793":"#94a3b8","stroke-width":2.6,"stroke-linecap":"round"},gg);
+  el("path",{d:"M8.2,-1.2 L9.5,2.5",stroke:home?"#e9b793":"#94a3b8","stroke-width":2.6,"stroke-linecap":"round"},gg);
+  if(label) el("circle",{cx:-10,cy:3,r:2.6,fill:"#92400e",stroke:"#451a03","stroke-width":0.8},gg);
+  if(home){
+    el("rect",{x:-1.8,y:-7.5,width:3.6,height:2.6,fill:"#e9b793"},gg);
+    el("ellipse",{cx:0,cy:-11.2,rx:4.8,ry:5.2,fill:"#f1bfa0",stroke:"#c9926b","stroke-width":0.6},gg);
+    el("circle",{cx:-1.7,cy:-11,r:0.85,fill:"#0f172a"},gg); el("circle",{cx:1.7,cy:-11,r:0.85,fill:"#0f172a"},gg);
+    el("path",{d:"M-5,-12.6 Q0,-19.2 5,-12.6 Z",fill:c,stroke:c2,"stroke-width":0.7},gg);
+    el("path",{d:"M-5.2,-12.6 Q1,-11.2 8.2,-12.4 L7.6,-10.8 Q0,-10 -5.2,-11.5 Z",fill:c2},gg);
+  } else {
+    el("rect",{x:-2,y:-7.5,width:4,height:2.6,fill:"#64748b"},gg);
+    el("path",{d:"M-5.2,-15.5 Q0,-18.5 5.2,-15.5 L5.6,-9 Q0,-6.5 -5.6,-9 Z",fill:"#cbd5e1",stroke:"#334155","stroke-width":0.9},gg);
+    el("rect",{x:-4.2,y:-13.2,width:8.4,height:3.2,rx:1.4,fill:"#0f172a"},gg);
+    el("rect",{x:-3.2,y:-12.3,width:6.4,height:1.4,rx:0.7,fill:"#ef4444"},gg);
+    el("path",{d:"M-4.6,-15.6 Q0,-19 4.6,-15.6",fill:"none",stroke:c,"stroke-width":2,"stroke-linecap":"round"},gg);
+  }
   if(label){ var t=el("text",{x:0,y:24,"text-anchor":"middle","font-size":9,"font-weight":800,fill:"#fff",stroke:"rgba(0,0,0,.6)","stroke-width":2.5,"paint-order":"stroke"},gg); t.textContent=label; }
   return gg; }
 function drawPlayers(){
@@ -566,7 +585,7 @@ function drawPlayers(){
   ["b1","b2","b3"].forEach(function(b,i){ var on=G.bases[i]; layer.bases[b].setAttribute("fill",on?"#fde047":"#fff");
     if(on) person(layer.runners,F[b][0]+(i===0?10:i===2?-10:0),F[b][1]-(i===1?10:2),batTeam); });
   var bt=person(layer.batter,180,278,batTeam); // batter + bat
-  el("line",{x1:6,y1:-2,x2:20,y2:-16,stroke:"#92400e","stroke-width":3.5,"stroke-linecap":"round",id:"bat"},bt);
+  el("path",{d:"M7,-1 L19,-17 L21.5,-15 L9,0.5 Z",fill:"#b45309",stroke:"#451a03","stroke-width":0.8,id:"bat"},bt);
 }
 function setBall(x,y,show,shadowY){ layer.ball.setAttribute("cx",x); layer.ball.setAttribute("cy",y); layer.ball.setAttribute("opacity",show?1:0);
   layer.shadow.setAttribute("cx",x); layer.shadow.setAttribute("cy",shadowY===undefined?y+4:shadowY); layer.shadow.setAttribute("opacity",show?1:0); }

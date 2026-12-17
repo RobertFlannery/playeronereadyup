@@ -1,0 +1,46 @@
+[
+  {
+    "question": "6 \u00d7 7 = ?",
+    "answers": [
+      "42",
+      "36",
+      "48",
+      "40"
+    ],
+    "correct": "42",
+    "skill": "Multiplication"
+  },
+  {
+    "question": "15 + 9 = ?",
+    "answers": [
+      "23",
+      "24",
+      "25",
+      "26"
+    ],
+    "correct": "24",
+    "skill": "Addition"
+  },
+  {
+    "question": "36 \u00f7 6 = ?",
+    "answers": [
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "correct": "6",
+    "skill": "Division"
+  },
+  {
+    "question": "20 \u2212 8 = ?",
+    "answers": [
+      "10",
+      "11",
+      "12",
+      "13"
+    ],
+    "correct": "12",
+    "skill": "Subtraction"
+  }
+]

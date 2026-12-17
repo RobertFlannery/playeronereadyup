@@ -1,0 +1,7 @@
+{
+  "schema_version":"1.0",
+  "note":"Adapter example only. Replace sample records with the owner's curriculum; never overwrite the source curriculum.",
+  "question_record":{"id":"owner-provided-stable-id","subject":"mathematics","grade_band":"owner-defined","skill_tag":"owner-defined","difficulty":"owner-defined","prompt":"OWNER CURRICULUM CONTENT GOES HERE","answer_type":"integer|decimal|fraction|multiple_choice|short_text","correct_answer":"owner-defined","explanation":"owner-provided explanation","estimated_seconds":12,"accessibility":{"read_aloud_supported":true}},
+  "game_mapping":{"correct_answer_focus_gain":1,"max_focus_stacks":3,"focus_expiry_seconds":45,"max_ability_damage_bonus_percent":9,"incorrect_answer_penalty":"none","question_cooldown_seconds":20},
+  "privacy":{"do_not_publish_individual_answers":true,"collect_only_progress_fields_needed":true,"parent_or_school_consent_flow_required_where_applicable":true}
+}

@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#173B79">
+  <title>Math Legends — 3D Fantasy MOBA</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%E2%9A%94%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <a class="back-link" href="../" title="Back to Arcade">◀ Arcade</a>
+      <img class="brand-logo" src="assets/ui/logo.webp" alt="Math Legends">
+      <div class="brand-sub">Emerald Forest Arena · Data-Driven 3D Practice</div>
+    </div>
+    <div class="stats-row">
+      <span class="pill">🏅 Lv <b id="statLevel">1</b></span>
+      <span class="pill">⭐ XP <b id="statXp">0</b></span>
+      <span class="pill">🪙 <b id="statCoins">500</b></span>
+      <span class="pill">⚡ Focus <b id="statFocus">0/3</b></span>
+      <span class="pill">🏆 Wins <b id="statWins">0</b></span>
+      <span class="pill hidden" id="timerPill">⏱ <b id="statTimer">0:00</b></span>
+      <button class="icon-btn hidden" id="shopTopBtn" type="button">🛒 Shop</button>
+      <button class="icon-btn hidden" id="pauseTopBtn" type="button">⏸ Pause</button>
+      <button class="icon-btn" id="settingsTopBtn" type="button">⚙ Settings</button>
+    </div>
+  </header>
+
+  <!-- CHAMPION SELECT SCREEN -->
+  <section id="selectScreen" class="select-screen" aria-label="Champion Selection">
+    <div class="select-header">
+      <h2>Champion Selection</h2>
+      <p>Choose your Math Legend and enter the Emerald Forest Arena! (Single-Player AI Practice)</p>
+    </div>
+
+    <div class="select-grid">
+      <div class="roster-col">
+        <div class="roster-title">CHAMPIONS (6)</div>
+        <div class="champ-cards" id="champCards"></div>
+      </div>
+
+      <div class="center-stage">
+        <div class="stage-visual">
+          <canvas id="previewCanvas" class="hidden" width="320" height="320" aria-label="3D Champion preview"></canvas>
+          <img id="officialSplash" src="assets/champions/nova/splash.webp" alt="Official champion artwork">
+        </div>
+        <div class="view-tabs" role="tablist" aria-label="Champion view mode">
+          <button type="button" class="view-tab active" data-view="art">🎨 Official Art</button>
+          <button type="button" class="view-tab" data-view="spin">🧊 3D View</button>
+          <button type="button" class="view-tab" data-view="front">Front</button>
+          <button type="button" class="view-tab" data-view="side">Side</button>
+          <button type="button" class="view-tab" data-view="back">Back</button>
+        </div>
+      </div>
+
+      <aside class="details-col">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <h3 id="prevName" style="margin:0;font-size:24px;color:#FFC857">NOVA</h3>
+            <span id="prevRole" class="tag">Fighter</span>
+          </div>
+          <div id="prevTitle" class="muted">The Number Knight · Crystal Sword</div>
+          <p id="prevDesc" class="muted" style="margin:6px 0 0"></p>
+        </div>
+
+        <div class="preview-stats">
+          <div class="stat-box"><small>Base HP</small><b id="prevHp">650</b></div>
+          <div class="stat-box"><small>Attack (AD)</small><b id="prevAtk">58</b></div>
+          <div class="stat-box"><small>Armor / MR</small><b id="prevDef">34 / 30</b></div>
+        </div>
+
+        <div class="abilities-box">
+          <h4>Official Balance Kit (Q / W / E / R)</h4>
+          <div class="ability-list" id="prevAbilities"></div>
+        </div>
+
+        <div class="pack-picker">
+          <h4>📚 Math Curriculum Source</h4>
+          <div class="pack-options">
+            <button type="button" class="pack-btn active" data-pack="ian" id="packBtnIan">
+              <b>Ian's Added 4th-Grade Pack</b> (16 questions)<br>
+              <span class="muted">Long division + multi-step word problems (added by request; not official curriculum)</span>
+            </button>
+            <button type="button" class="pack-btn" data-pack="sample" id="packBtnSample">
+              <b>Alpha 1 Placeholder Sample</b> (4 questions)<br>
+              <span class="muted">Starter sample pack (math-questions.json)</span>
+            </button>
+            <button type="button" class="pack-btn" id="uploadPackBtn">
+              📂 <b>Import Your Curriculum (JSON or CSV)…</b>
+            </button>
+          </div>
+          <input id="fileInput" type="file" accept=".json,.csv,application/json,text/csv" hidden>
+          <div id="packStatus" class="pack-note">Active: Ian's Added 4th-Grade Pack (16 questions)</div>
+          <div id="packError" class="pack-error hidden"></div>
+        </div>
+
+        <button type="button" id="startBattleBtn" class="ready-btn">⚔ READY!</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- LIVE 3D BATTLE SCREEN -->
+  <main id="battleScreen" class="battle-screen hidden" aria-label="Math Legends Battlefield">
+    <section class="arena-card">
+      <div class="arena-viewport" id="arenaViewport">
+        <canvas id="arena3d" aria-label="3D Emerald Forest battlefield"></canvas>
+        <canvas id="arenaOverlay" aria-hidden="true"></canvas>
+        <div class="hud-portrait-box">
+          <img id="hudPortrait" src="assets/champions/nova/portrait.webp" alt="Champion portrait">
+          <div class="hud-mini-bars">
+            <div class="hud-mini-name" id="hudMiniName">NOVA · Lv 1</div>
+            <div class="hud-mini-bar"><i id="hudMiniHp" style="background:#36B875"></i></div>
+            <div class="hud-mini-bar"><i id="hudMiniMana" style="background:#45DFFF"></i></div>
+          </div>
+        </div>
+        <div class="hud-banner" id="hudBanner">Push the lane with your minions and destroy the Enemy Tower!</div>
+        <div class="touch-controls" id="touchControls">
+          <div class="joy-zone" id="joyZone" aria-label="Movement joystick">
+            <div class="joy-knob" id="joyKnob"></div>
+          </div>
+          <div class="touch-actions">
+            <button type="button" id="touchAttack" class="cyan">⚔<br>Attack</button>
+            <button type="button" id="touchW">🛡<br>Skill W</button>
+            <button type="button" id="touchSpell" class="gold">✨<br>Math<br>Spell</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-bottom-bar">
+        <div class="ability-dock">
+          <button type="button" id="attackBtn" class="cyan">⚔ Attack [Space]</button>
+          <button type="button" id="qBtn" class="gold">✨ Q: <span id="qBtnLabel">Equation Strike</span> [Q/E]</button>
+          <button type="button" id="wBtn">🛡 W: <span id="wBtnLabel">Royal Guard</span> [W]</button>
+          <button type="button" id="shopBtn">🛒 Shop (<span id="shopGoldTag">500</span>g)</button>
+        </div>
+        <div class="muted">Move: <b>WASD / Arrows</b> · Pause: <b>P</b></div>
+      </div>
+    </section>
+
+    <aside class="side-col">
+      <section class="panel">
+        <h3 id="hudChampTitle">🛡 Nova · The Number Knight</h3>
+        <div class="meter-row"><span>Health</span><span id="hpText">650 / 650</span></div>
+        <div class="bar hp"><i id="hpBar"></i></div>
+        <div class="meter-row"><span>Mana (recharges automatically)</span><span id="manaText">300 / 300</span></div>
+        <div class="bar mana"><i id="manaBar"></i></div>
+        <div class="meter-row" style="margin-top:8px"><span>Math Focus Bonus</span><span id="focusText">0/3 (+0% ability dmg)</span></div>
+        <div class="meter-row" style="margin-top:8px"><span>Enemy Tower (Armor 90)</span><span id="enemyTowerText">1900 / 1900</span></div>
+        <div class="bar tower"><i id="enemyTowerBar"></i></div>
+        <div class="meter-row"><span>Ally Tower (Armor 90)</span><span id="allyTowerText">1900 / 1900</span></div>
+        <div class="bar mana"><i id="allyTowerBar"></i></div>
+      </section>
+
+      <section class="panel">
+        <h3>🎯 Battle Log &amp; Objectives</h3>
+        <div id="missionText" class="muted">Defeat the Emerald Golem north of the river for a team buff, buy items with Gold, and push with Melee/Caster/Siege waves!</div>
+        <div class="controls-grid">
+          <button type="button" id="pauseBtn">⏸ Pause</button>
+          <button type="button" id="restartBtn">↻ Restart</button>
+          <button type="button" id="changeChampBtn">🛡 Champions</button>
+          <button type="button" id="helpBtn">❔ How to Play</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h3>📚 Curriculum &amp; Items</h3>
+        <div id="battlePackName" class="muted">Ian's Added 4th-Grade Pack (16 questions)</div>
+        <div class="muted" style="margin-top:5px">Streak: <b id="statStreak" style="color:#FFC857">0</b> · Accuracy: <b id="statAcc" style="color:#45DFFF">100%</b></div>
+        <div class="muted" style="margin-top:5px">Items: <b id="ownedItemsText" style="color:#55F09E">None yet (open Shop)</b></div>
+        <button type="button" id="battleLoadBtn" style="margin-top:8px;width:100%">📂 Import Curriculum (JSON / CSV)</button>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="site-foot">
+    Math Legends · Single-player 3D AI Practice build (data-driven from combat_balance_v0_1.json). Online 5v5 requires an authoritative server (planned Milestone M6). No ads, no accounts, no public chat.
+  </footer>
+
+  <!-- MATH CHALLENGE MODAL -->
+  <div id="quizModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="quizHeading">
+    <div class="modal-card">
+      <div class="quiz-top">
+        <div>
+          <h2 id="quizHeading">📖 MATH CHALLENGE!</h2>
+          <div class="muted">Solve to gain Math Focus (+3% ability power, up to +9%) and unleash your spell!</div>
+          <div class="quiz-meta" style="margin-top:6px">
+            <span class="tag" id="quizSkill">Long Division</span>
+            <span class="tag" id="quizDiff">Medium</span>
+            <span class="tag" id="quizAbilityTag">Equation Strike</span>
+          </div>
+        </div>
+        <img class="quiz-mascot" src="assets/ui/quiz_mascot_quill.webp" alt="Quill cheering you on">
+      </div>
+      <div id="quizQuestion" class="quiz-q">6 × 7 = ?</div>
+      <div id="quizAnswers" class="answers-grid"></div>
+      <div id="quizFreeWrap" class="hidden" style="display:flex;gap:8px;margin-top:8px">
+        <input id="quizFreeInput" type="text" placeholder="Type your answer…" style="flex:1;padding:12px;border-radius:10px;border:2px solid #45dfff;background:#0a1730;color:#fff;font-size:18px">
+        <button type="button" id="quizFreeSubmit" class="gold">Submit</button>
+      </div>
+      <div id="quizHintBox" class="hint-box hidden"></div>
+      <div id="quizFeedback" class="explain-box hidden"></div>
+      <div class="quiz-footer">
+        <button type="button" id="quizHintBtn">💡 Show Hint</button>
+        <button type="button" id="quizContinueBtn" class="gold hidden">Unleash Spell ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ITEM SHOP MODAL (from data/items.json) -->
+  <div id="shopModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2>🛒 Emerald Forest Item Shop</h2>
+      <div class="muted">Match Gold: <b id="shopGoldModal" style="color:#FFC857">500</b>g · Items loaded directly from <code>data/items.json</code></div>
+      <div id="shopList" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px"></div>
+      <div style="display:flex;justify-content:flex-end;margin-top:14px">
+        <button type="button" id="closeShopBtn" class="gold">Back to Battle</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAUSE MODAL -->
+  <div id="pauseModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card" style="text-align:center">
+      <h2>⏸ Match Paused</h2>
+      <p class="muted">Your lane progress is safely paused.</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px">
+        <button type="button" id="resumeBtn" class="gold">▶ Resume Battle</button>
+        <button type="button" id="pauseRestartBtn">↻ Restart Match</button>
+        <button type="button" id="pauseSelectBtn">🛡 Change Champion</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VICTORY / DEFEAT MODAL -->
+  <div id="endModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2 id="endTitle">🏆 VICTORY!</h2>
+      <p id="endSubtitle" class="muted">You destroyed the enemy tower and defended the Emerald Forest!</p>
+      <div class="preview-stats" style="margin:12px 0">
+        <div class="stat-box"><small>Time</small><b id="endTime">1:24</b></div>
+        <div class="stat-box"><small>Accuracy</small><b id="endAcc">100%</b></div>
+        <div class="stat-box"><small>Reward</small><b id="endReward">+60 XP</b></div>
+      </div>
+      <div id="missedSection" class="hidden">
+        <h3 style="margin:10px 0 4px;font-size:14px;color:#FFC857">📝 Review Missed Questions</h3>
+        <div id="missedList" class="missed-list"></div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px">
+        <button type="button" id="endPlayAgainBtn" class="ready-btn" style="font-size:16px;padding:12px 18px">⚔ Play Again</button>
+        <button type="button" id="endChampBtn">🛡 Choose Champion</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS MODAL -->
+  <div id="settingsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2>⚙ Settings</h2>
+      <div class="setting-row">
+        <div><b>Sound Effects</b><div class="muted">Procedural sword, spell, and chime audio</div></div>
+        <input type="checkbox" id="optSound" checked>
+      </div>
+      <div class="setting-row">
+        <div><b>Show Explanations</b><div class="muted">Step-by-step math explanations after answers</div></div>
+        <input type="checkbox" id="optExplain" checked>
+      </div>
+      <div class="setting-row">
+        <div><b>Large Text</b><div class="muted">Increase font size for easier reading</div></div>
+        <input type="checkbox" id="optLargeText">
+      </div>
+      <div class="setting-row">
+        <div><b>Reduced Motion</b><div class="muted">Calm camera and crystal animations</div></div>
+        <input type="checkbox" id="optReducedMotion">
+      </div>
+      <div class="setting-row">
+        <div><b>Bot AI Difficulty</b><div class="muted">Changes bot reaction &amp; strategy (same fair stats!)</div></div>
+        <select id="optDifficulty">
+          <option value="explorer">Easy Bot</option>
+          <option value="challenger" selected>Normal Bot</option>
+          <option value="legend">Challenge Bot</option>
+        </select>
+      </div>
+      <div style="display:flex;justify-content:flex-end;margin-top:16px">
+        <button type="button" id="closeSettingsBtn" class="gold">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW TO PLAY MODAL -->
+  <div id="helpModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2>❔ How to Play Math Legends</h2>
+      <ul class="muted" style="padding-left:18px;line-height:1.65">
+        <li><b>Move:</b> Use <b>WASD / Arrow keys</b> on PC, or the <b>virtual joystick</b> on tablet and phone.</li>
+        <li><b>Basic Attack (Space):</b> Strike nearby enemy minions, the Emerald Golem, rival champion, or tower.</li>
+        <li><b>Q Math Spell (Q or E):</b> Answer a math question to build <b>Math Focus (+3% per stack, max +9%)</b> and unleash your champion's Q ability! Wrong answers have no penalty.</li>
+        <li><b>W Ability (W):</b> Cast your champion's defensive or utility W ability (shield, slow field, slam, etc.) using Mana.</li>
+        <li><b>Item Shop:</b> Spend match Gold earned from minions, the Emerald Golem, and champions to buy items from <code>data/items.json</code>.</li>
+      </ul>
+      <div style="display:flex;justify-content:flex-end;margin-top:16px">
+        <button type="button" id="closeHelpBtn" class="gold">Got it!</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="packs-data.js"></script>
+  <script src="engine3d.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

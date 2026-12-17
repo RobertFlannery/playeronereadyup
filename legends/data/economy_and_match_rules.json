@@ -1,0 +1,8 @@
+{
+  "status":"PROVISIONAL_STARTER_VALUES",
+  "match":{"team_size":5,"lanes":3,"target_duration_minutes":{"min":15,"max":25},"win_condition":"Destroy enemy core","level_cap":10},
+  "waves":{"spawn_every_seconds":30,"melee_minions":3,"ranged_minions":3,"siege_minion_every_waves":3},
+  "rewards":{"melee_minion_gold":20,"ranged_minion_gold":16,"siege_minion_gold":55,"champion_kill_gold":180,"assist_gold":70,"tower_team_gold":100,"major_objective_team_gold":80},
+  "anti_snowball":{"kill_gold_diminishes_for_repeated_kills_on_same_target":true,"comeback_objective_bonuses_capped":true,"no_permanent_math_skill_stat_bonus":true},
+  "match_end":{"post_match_summary":true,"show_learning_skills_practiced":true,"do_not_show_public_individual_math_scores":true}
+}
