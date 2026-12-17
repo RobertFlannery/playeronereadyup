@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Sean's Module 5 Study Guide & Practice Test</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%AE%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg1:#4338ca;--bg2:#1e1b4b;--ink:#0f172a;--muted:#475569;--card:#fff;--line:#e2e8f0;--blue:#2563eb;--gold:#fbbf24;--ok:#15803d;--okbg:#dcfce7;--bad:#b91c1c;--badbg:#fee2e2;--hintbg:#e0e7ff;--warnbg:#fef3c7;color-scheme:light dark}
+@media (prefers-color-scheme: dark){:root{--bg1:#1e1b4b;--bg2:#0b0a1f;--ink:#f1f5f9;--muted:#cbd5e1;--card:#1e293b;--line:#334155;--ok:#86efac;--okbg:#14532d;--bad:#fca5a5;--badbg:#7f1d1d;--hintbg:#312e81;--warnbg:#713f12}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:radial-gradient(circle at 50% -10%,var(--bg1) 0,var(--bg2) 70%) fixed var(--bg2);min-height:100%}
+body{margin:0;font-family:"Trebuchet MS","Arial Rounded MT Bold",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);min-height:100vh;overflow-x:hidden}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:740px;margin:0 auto;padding:14px 12px 40px}
+.top{color:#fff;text-align:center;margin-bottom:12px}
+.top .tag{font-size:12px;letter-spacing:2px;text-transform:uppercase;opacity:.85}
+.top h1{font-size:clamp(26px,6vw,38px);margin:6px 0 4px;line-height:1.1;color:var(--gold);text-shadow:0 3px 0 rgba(0,0,0,.3)}
+.top .sub{font-size:16px;margin:4px 0}
+.nav{font-size:14px;margin-top:6px}.nav a{color:#fff}
+.tabs{display:flex;gap:6px;background:rgba(255,255,255,.15);padding:5px;border-radius:999px;margin:0 auto 14px;max-width:520px}
+.tabs button{flex:1;border:0;border-radius:999px;padding:11px 8px;font-size:15px;font-weight:800;background:transparent;color:#fff}
+.tabs button.on{background:#fff;color:#1e1b4b;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.card{background:var(--card);border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:0 6px 0 rgba(0,0,0,.22);border-left:6px solid var(--blue)}
+.card.recent{border-left-color:#f59e0b}
+.card h2{margin:0;font-size:20px;line-height:1.25}
+.meta{font-size:13px;color:var(--muted)}
+.lbl{font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin:12px 0 4px}
+.card ul,.card ol{margin:0;padding-left:20px;line-height:1.5}
+.trick{background:var(--hintbg);border-radius:10px;padding:8px 12px}
+.warn{background:var(--warnbg);border-radius:10px;padding:8px 12px}
+.ex{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:17px;margin-bottom:4px}
+.ans{margin-top:6px;font-weight:800;color:var(--ok)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:15px;font-weight:700}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.panel{background:var(--card);border-radius:20px;padding:16px;box-shadow:0 6px 0 rgba(0,0,0,.22)}
+.panel h2{margin:0 0 6px;font-size:24px}
+.muted{color:var(--muted)}
+.big{display:inline-block;border:0;font-size:20px;font-weight:900;padding:12px 30px;border-radius:999px;background:linear-gradient(#fde047,#f59e0b);color:#7c2d12;box-shadow:0 5px 0 #b45309}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 #b45309}
+.ghost{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;font-size:15px;font-weight:700}
+.stats{display:flex;gap:8px;margin-bottom:8px}
+.stat{flex:1;text-align:center;background:var(--card);border-radius:12px;padding:6px 4px;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.stat small{display:block;font-size:12px;color:var(--muted)}
+.stat b{font-size:18px}
+.bar{height:10px;background:rgba(255,255,255,.3);border-radius:999px;overflow:hidden;margin-bottom:12px}
+.bar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.qhead{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted);font-weight:700;margin-bottom:8px}
+.qtext{font-size:20px;line-height:1.4;margin-bottom:14px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;width:100%;min-height:54px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:18px}
+.opt .L{font-weight:800;color:var(--muted);width:20px}
+.opt .T{flex:1}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+.fb{margin-top:14px;padding:12px;border-radius:14px}
+.fb.ok{background:var(--okbg)}.fb.no{background:var(--badbg)}
+.fb .h{font-size:18px;font-weight:800}
+.fb.ok .h{color:var(--ok)}.fb.no .h{color:var(--bad)}
+.fb ol{margin:8px 0 0;padding-left:20px;line-height:1.5}
+.hint{margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--hintbg)}
+.hidden{display:none!important}
+.center{text-align:center}
+.rankemoji{font-size:56px}
+.scorebig{font-size:42px;font-weight:900}
+.brk{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:14px;text-align:left}
+.brk .n{width:70px;flex:none}
+.brk .b{flex:1;height:10px;background:var(--line);border-radius:999px;overflow:hidden}
+.brk .b i{display:block;height:100%;background:var(--blue)}
+.brk .v{width:40px;text-align:right;flex:none}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+@media (prefers-reduced-motion: reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="tag">Sean's Accelerated Math · Into Math Advanced 1 · pp. 142–196</div>
+    <h1>🎮 Module 5 Study Guide &amp; Practice Test</h1>
+    <div class="sub">Rational Numbers · Lessons 5.1–5.7 · Good luck on the test, Sean! 🍀</div>
+    <div class="nav"><a href="../">⚾ Sean's Math Baseball</a> · <a href="../../">🕹️ Arcade</a></div>
+  </div>
+  <div class="tabs" role="tablist">
+    <button id="tabPlay" class="on" role="tab" aria-selected="true">📘 Playbook</button>
+    <button id="tabBattle" role="tab" aria-selected="false">⚔️ Boss Battle</button>
+  </div>
+  <div id="playbook"></div>
+  <div id="battle" class="hidden"></div>
+</div>
+<script>
+(function(){
+"use strict";
+var LESSONS=[
+{id:"5.1",title:"Adding Rational Numbers",pages:"pp. 142–148",emoji:"➕",
+ rule:["Same signs: add the absolute values and keep the sign.","Different signs: subtract the smaller absolute value from the bigger one, and keep the sign of the number with the bigger absolute value."],
+ trick:"Same signs add & keep. Different signs subtract, and the bigger size wins the sign.",
+ example:"−8 + 13",steps:["Different signs, so subtract: 13 − 8 = 5.","13 is farther from 0 than 8, and 13 is positive.","So the answer is positive."],answer:"5",
+ watch:"Two negatives added together make a MORE negative number: −6.4 + (−2.8) = −9.2, not −3.6."},
+{id:"5.2",title:"Subtracting Rational Numbers",pages:"pp. 149–156",emoji:"➖",
+ rule:["Subtracting a number is the same as adding its opposite.","Distance between two numbers on a number line = |a − b|."],
+ trick:"Keep · Change · Change: keep the first number, change minus to plus, change the second number to its opposite.",
+ example:"−9 − (−4)",steps:["Keep −9.","Change minus to plus.","Change −4 to +4.","−9 + 4: different signs, 9 − 4 = 5, keep the sign of 9."],answer:"−5",
+ watch:"Minus a negative is a plus: 7 − (−3) = 7 + 3 = 10. Don't leave it as 7 − 3."},
+{id:"5.3",title:"Multiplying & Dividing Rational Numbers",pages:"pp. 157–164",emoji:"✖️",
+ rule:["Same signs: the product or quotient is positive.","Different signs: the product or quotient is negative.","Many factors: count the negative signs. Even count → positive. Odd count → negative.","Dividing fractions: flip the second fraction (its reciprocal) and multiply."],
+ trick:"Same = +, different = −. Lots of factors? Count the minuses.",
+ example:"(−2/3) ÷ (−4/9)",steps:["Flip the second fraction and multiply: (−2/3) × (−9/4).","Multiply tops and bottoms: 18/12 = 3/2.","Same signs (both negative), so the answer is positive."],answer:"3/2",
+ watch:"Flip ONLY the second fraction, and decide the sign before you multiply."},
+{id:"5.4",title:"Writing Rational Numbers as Decimals",pages:"pp. 165–172",emoji:"🔢",
+ rule:["A fraction bar means divide: top ÷ bottom.","Terminating decimal: the division stops (like 5/8 = 0.625).","Repeating decimal: a digit or block repeats forever (like 7/11 = 0.6363…).","Mixed numbers: keep the whole number and turn only the fraction into a decimal.","One negative sign anywhere makes the whole fraction negative."],
+ trick:"Fraction bar = division sign. Top goes INTO the division, bottom does the dividing.",
+ example:"−4 3/5",steps:["Keep the 4. Divide 3 ÷ 5 = 0.6.","Put them together: 4.6.","The negative sign makes it negative."],answer:"−4.6",
+ watch:"Don't divide bottom ÷ top. 5/8 is 5 ÷ 8 = 0.625, not 8 ÷ 5 = 1.6."},
+{id:"5.5",title:"Multiplying & Dividing Rational Numbers in Context",pages:"pp. 173–178",emoji:"🚀",
+ rule:["Total change = (change each step) × (number of steps).","New amount = start + change. Down, lost, or spent is negative.","\"How many groups?\" means divide. Dividing by a fraction: flip and multiply."],
+ trick:"Each × how many = total change. Sharing into equal parts = divide.",
+ example:"A submarine dives 1.5 feet every minute for 6 minutes. What is the change in its depth?",steps:["Going down is negative: −1.5 feet per minute.","Change = 6 × (−1.5)."],answer:"−9 feet",
+ watch:"Read the question: does it ask for the CHANGE or the NEW amount? Start at 20 feet and change by −9 feet means the new depth is 11 feet."},
+{id:"5.6",title:"Apply Properties to Multi-Step Problems",pages:"pp. 179–186",emoji:"🧩",
+ rule:["Commutative Property: you can switch the order. a + b = b + a, and a · b = b · a.","Associative Property: you can regroup. (a + b) + c = a + (b + c).","Opposites add to 0 (Inverse Property of Addition). A number times its reciprocal is 1 (Inverse Property of Multiplication).","Adding 0 or multiplying by 1 doesn't change a number (Identity Properties).","Distributive Property: a(b + c) = a·b + a·c.","Follow the order of operations: parentheses, then multiply and divide left to right, then add and subtract left to right."],
+ trick:"Look for opposites that cancel, or friendly pairs that make nice numbers, before you calculate.",
+ example:"−3.7 + 8.2 + 3.7",steps:["−3.7 and 3.7 are opposites. Use the Commutative and Associative Properties to group them: (−3.7 + 3.7) + 8.2.","Opposites add to 0: 0 + 8.2."],answer:"8.2",
+ watch:"Subtracting a negative inside parentheses becomes adding: −1.5 + 2.9 − (−3.75) = −1.5 + 2.9 + 3.75 = 5.15."},
+{id:"5.7",title:"Multi-Step Problems with Rational Numbers in Context",pages:"pp. 187–196",emoji:"🏆",
+ rule:["Read the whole problem, then list what you know and what you're asked to find.","Break it into steps. Do one operation at a time.","Convert units first when the numbers use different units (gallons and quarts, meters and kilometers, feet and inches).","Estimate to check: is your answer reasonable? Is an estimate an overestimate or an underestimate?"],
+ trick:"Plan → Solve step by step → Check with an estimate.",
+ example:"A phone is worth $256.25. Its value changes by −$57.65 each year for 2 years. What is it worth after 2 years?",steps:["Total change: 2 × (−57.65) = −115.30.","New value: 256.25 + (−115.30) = 140.95.","Check: about 256 − 2 × 58 = 256 − 116 = 140. Close!"],answer:"$140.95",
+ watch:"\"The next two runs\" means 2 changes, so subtract 0.27 twice. And if a problem says you can't make part of a batch, round DOWN."}
+];
+var QUESTIONS=[
+{id:1,lesson:"5.1",q:"Find the sum: −8 + 13",opts:["5","−5","21","−21"],correct:0,hint:"The signs are different, so subtract the absolute values.",why:["Different signs → subtract: 13 − 8 = 5.","13 is farther from 0 and positive, so the answer is 5."]},
+{id:2,lesson:"5.1",q:"Find the sum: −6.4 + (−2.8)",opts:["−9.2","9.2","−3.6","3.6"],correct:0,hint:"Same signs: add the absolute values and keep that sign.",why:["Same signs (both negative) → add: 6.4 + 2.8 = 9.2.","Keep the negative sign: −9.2."]},
+{id:3,lesson:"5.2",q:"Find the difference: −9 − (−4)",opts:["−5","−13","5","13"],correct:0,hint:"Keep · Change · Change: rewrite it as adding the opposite.",why:["−9 − (−4) = −9 + 4.","Different signs → 9 − 4 = 5. 9 is bigger and negative, so the answer is −5."]},
+{id:4,lesson:"5.2",q:"At dawn the temperature was −4°F. At noon it was 9°F. How many degrees did the temperature rise?",opts:["13°F","5°F","−13°F","9°F"],correct:0,hint:"The rise is the distance between −4 and 9 on a number line.",why:["Rise = 9 − (−4) = 9 + 4.","The temperature rose 13°F."]},
+{id:5,lesson:"5.3",q:"Find the product: (−7) × (−6)",opts:["42","−42","13","−13"],correct:0,hint:"Look at the signs: are they the same or different?",why:["7 × 6 = 42.","Same signs (both negative) → positive: 42."]},
+{id:6,lesson:"5.3",q:"Find the quotient: (−2/3) ÷ (−4/9)",opts:["3/2","−3/2","8/27","−8/27"],correct:0,hint:"Flip the second fraction and multiply. Then check the signs.",why:["(−2/3) × (−9/4) = 18/12 = 3/2.","Same signs → positive: 3/2."]},
+{id:7,lesson:"5.4",q:"Write 5/8 as a decimal.",opts:["0.625","1.6","0.58","0.85"],correct:0,hint:"The fraction bar means divide: top ÷ bottom.",why:["5 ÷ 8 = 0.625.","The division stops, so 0.625 is a terminating decimal."]},
+{id:8,lesson:"5.4",q:"Which fraction is a terminating decimal?",opts:["3/20","5/6","2/7","4/9"],correct:0,hint:"Divide top ÷ bottom for each one. Which one stops?",why:["3 ÷ 20 = 0.15, which stops.","5/6 = 0.8333…, 2/7 = 0.285714285714…, and 4/9 = 0.444… all repeat forever."]},
+{id:9,lesson:"5.4",q:"Write −4 3/5 as a decimal.",opts:["−4.6","−4.35","4.6","−4.3"],correct:0,hint:"Keep the whole number. Change only the fraction: 3 ÷ 5.",why:["3 ÷ 5 = 0.6, so 4 3/5 = 4.6.","The negative sign makes it −4.6."]},
+{id:10,lesson:"5.5",q:"A submarine dives 1.5 feet every minute for 6 minutes. What is the change in the submarine's depth?",opts:["−9 feet","9 feet","−7.5 feet","−4.5 feet"],correct:0,hint:"Diving is a negative change. Multiply the change per minute by the number of minutes.",why:["Change = 6 × (−1.5).","= −9 feet (it went down 9 feet)."]},
+{id:11,lesson:"5.5",q:"Chen has 4 1/2 cups of blueberries. Each container holds 3/4 cup. How many containers can he fill?",opts:["6","3 3/8","5 1/4","3"],correct:0,hint:"\"How many groups?\" means divide. Dividing by a fraction? Flip it and multiply.",why:["4 1/2 ÷ 3/4 = 9/2 ÷ 3/4.","= 9/2 × 4/3 = 36/6 = 6 containers."]},
+{id:12,lesson:"5.5",q:"Coach Park writes a check for $12.25 to each of 8 players. What is the total change in the coach's bank account?",opts:["−$98.00","$98.00","−$20.25","−$96.00"],correct:0,hint:"Checks take money OUT, so each check is negative.",why:["Each check is −12.25.","8 × (−12.25) = −98. The account goes down $98.00."]},
+{id:13,lesson:"5.5",q:"The depth of water in a swimming pool decreases by 1/8 inch each day. What is the total change in depth after 2 weeks (14 days)?",opts:["−1 3/4 inches","−1/4 inch","1 3/4 inches","−1 1/8 inches"],correct:0,hint:"Decreases means negative. Multiply by the number of days.",why:["14 × (−1/8) = −14/8.","−14/8 = −7/4 = −1 3/4 inches."]},
+{id:14,lesson:"5.6",q:"Use properties to evaluate: −3.7 + 8.2 + 3.7",opts:["8.2","−8.2","15.6","0"],correct:0,hint:"Look for two numbers that are opposites.",why:["−3.7 and 3.7 are opposites: (−3.7 + 3.7) + 8.2.","0 + 8.2 = 8.2."]},
+{id:15,lesson:"5.6",q:"The high temperatures for a 4-day weekend were −2.6°F, 16.7°F, −3.4°F and 6.1°F. Use properties of addition to find the sum.",opts:["16.8°F","22.8°F","10.6°F","−16.8°F"],correct:0,hint:"Group the negatives together and the positives together.",why:["Negatives: −2.6 + (−3.4) = −6.","Positives: 16.7 + 6.1 = 22.8.","22.8 + (−6) = 16.8°F."]},
+{id:16,lesson:"5.6",q:"Evaluate: (4/7 · (−3/5)) · 7/4",opts:["−3/5","3/5","−12/35","−21/20"],correct:0,hint:"4/7 and 7/4 are reciprocals. What is a number times its reciprocal?",why:["Regroup: (4/7 · 7/4) · (−3/5).","4/7 · 7/4 = 1.","1 · (−3/5) = −3/5."]},
+{id:17,lesson:"5.6",q:"Evaluate: −1 1/2 + 2.9 − (−3 3/4)",opts:["5.15","2.35","−2.35","−5.15"],correct:0,hint:"Turn the mixed numbers into decimals, and remember that subtracting a negative is adding.",why:["−1 1/2 = −1.5 and 3 3/4 = 3.75.","−1.5 + 2.9 − (−3.75) = −1.5 + 2.9 + 3.75.","−1.5 + 6.65 = 5.15."]},
+{id:18,lesson:"5.6",q:"Andy rewrites 1 1/3 + (2 3/5 + 1 1/6) as (1 1/3 + 1 1/6) + 2 3/5. Which property is shown?",opts:["Commutative and Associative Properties of Addition","Distributive Property","Identity Property of Addition","Inverse Property of Multiplication"],correct:0,hint:"Did the order change? Did the grouping change?",why:["The numbers changed order (Commutative Property).","The parentheses moved to group different numbers (Associative Property).","Nothing was multiplied or distributed."]},
+{id:19,lesson:"5.7",q:"A phone has a value of $256.25. Its value changes by −$57.65 each year for 2 years. What is the value of the phone after 2 years?",opts:["$140.95","$198.60","$83.30","$371.55"],correct:0,hint:"First find the total change over 2 years. Then add it to the starting value.",why:["Total change: 2 × (−57.65) = −115.30.","256.25 + (−115.30) = $140.95."]},
+{id:20,lesson:"5.7",q:"Khalid has 2 bags of cornmeal that each contain 25 servings. One serving is 3/4 cup. Each batch of muffins needs 2.5 cups of cornmeal. What is the maximum number of batches he can make?",opts:["15","18","37","10"],correct:0,hint:"Find the total cups of cornmeal first. Then divide by the cups per batch.",why:["Servings: 2 × 25 = 50.","Cups: 50 × 3/4 = 37.5 cups.","Batches: 37.5 ÷ 2.5 = 15."]},
+{id:21,lesson:"5.7",q:"A bobsled team's first run takes 4.85 minutes. On each of the next two runs, the team's time changes by −0.27 minute compared to the run before. What was the team's time on the final run?",opts:["4.31 minutes","4.58 minutes","5.39 minutes","4.04 minutes"],correct:0,hint:"\"The next two runs\" means the change happens twice.",why:["Total change: 2 × (−0.27) = −0.54.","4.85 + (−0.54) = 4.31 minutes."]},
+{id:22,lesson:"5.7",q:"Kyle plans to make 15 turkey burger patties, each weighing 1/4 pound. Ground turkey costs $3.65 per pound. How much will the meat cost, rounded to the nearest cent?",opts:["$13.69","$13.68","$54.75","$3.90"],correct:0,hint:"Find the total pounds of turkey first, then multiply by the price per pound.",why:["Pounds: 15 × 1/4 = 3.75 lb.","Cost: 3.75 × 3.65 = 13.6875.","Round to the nearest cent: $13.69."]},
+{id:23,lesson:"5.7",q:"An aquarium can hold 3,744 cubic inches of water. Ben fills it 9/10 full. Water weighs about 0.036 pound per cubic inch. Which estimate of the weight of the water is closest to the exact value?",opts:["120 pounds","2 pounds","165 pounds","3,370 pounds"],correct:0,hint:"Estimate each step: 9/10 of about 3,700, then multiply by about 0.04.",why:["Water in the tank: 3,744 × 9/10 = 3,369.6 cubic inches.","Weight: 3,369.6 × 0.036 ≈ 121.3 pounds.","120 pounds is the closest choice."]},
+{id:24,lesson:"5.7",q:"Students sold 342 tickets to the school carnival for $11.75 each. Nine tickets were refunded. How much money did the school keep?",opts:["$3,912.75","$4,018.50","$3,807.00","$3,923.25"],correct:0,hint:"How many tickets were NOT refunded? Then multiply by the price.",why:["Tickets kept: 342 − 9 = 333.","333 × 11.75 = $3,912.75."]}
+];
+var LETTERS=["A","B","C","D"];
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function lessonOf(id){for(var i=0;i<LESSONS.length;i++){if(LESSONS[i].id===id)return LESSONS[i];}return LESSONS[0];}
+function byId(id){for(var i=0;i<QUESTIONS.length;i++){if(QUESTIONS[i].id===id)return QUESTIONS[i];}return null;}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function li(arr){return arr.map(function(x){return "<li>"+esc(x)+"</li>";}).join("");}
+
+/* ---------- tabs ---------- */
+function setMode(m){
+  $("playbook").classList.toggle("hidden",m!=="play");
+  $("battle").classList.toggle("hidden",m!=="battle");
+  $("tabPlay").classList.toggle("on",m==="play");
+  $("tabBattle").classList.toggle("on",m==="battle");
+  $("tabPlay").setAttribute("aria-selected",m==="play"?"true":"false");
+  $("tabBattle").setAttribute("aria-selected",m==="battle"?"true":"false");
+  window.scrollTo(0,0);
+}
+$("tabPlay").onclick=function(){setMode("play");};
+$("tabBattle").onclick=function(){setMode("battle");};
+
+/* ---------- playbook ---------- */
+var pbFilter="all";
+function renderPlaybook(){
+  var h='<div class="chips"><button class="chip'+(pbFilter==="all"?" on":"")+'" data-l="all">All lessons</button>';
+  LESSONS.forEach(function(l){h+='<button class="chip'+(pbFilter===l.id?" on":"")+'" data-l="'+l.id+'">'+l.emoji+" "+l.id+"</button>";});
+  h+="</div>";
+  LESSONS.forEach(function(l){
+    if(pbFilter!=="all"&&pbFilter!==l.id)return;
+    var recent=l.id==="5.6"||l.id==="5.7";
+    h+='<div class="card'+(recent?" recent":"")+'"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline"><h2>'+l.emoji+" Lesson "+l.id+": "+esc(l.title)+'</h2><span class="meta">'+l.pages+(recent?" · newest!":"")+"</span></div>";
+    h+='<div class="lbl">The rule</div><ul>'+li(l.rule)+"</ul>";
+    h+='<div class="lbl">Memory trick</div><div class="trick">💡 '+esc(l.trick)+"</div>";
+    h+='<div class="lbl">Worked example</div><div class="ex">'+esc(l.example)+"</div><ol>"+li(l.steps)+'</ol><div class="ans">Answer: '+esc(l.answer)+"</div>";
+    h+='<div class="lbl">Watch out!</div><div class="warn">⚠️ '+esc(l.watch)+"</div></div>";
+  });
+  $("playbook").innerHTML=h;
+  Array.prototype.forEach.call($("playbook").querySelectorAll(".chip"),function(b){b.onclick=function(){pbFilter=b.getAttribute("data-l");renderPlaybook();};});
+}
+
+/* ---------- boss battle ---------- */
+var S={filter:"all",round:null,label:"",pos:0,picked:null,hint:false,score:0,streak:0,best:0,results:{},done:false};
+function countFor(f){return QUESTIONS.filter(function(q){return f==="all"||q.lesson===f;}).length;}
+function startRound(ids,label,doShuffle){
+  S.round=doShuffle?shuffle(ids):ids.slice();S.label=label;S.pos=0;S.picked=null;S.hint=false;S.score=0;S.streak=0;S.best=0;S.results={};S.done=false;renderBattle();window.scrollTo(0,0);
+}
+function renderBattle(){
+  var b=$("battle");
+  if(!S.round){
+    var h='<div class="panel"><h2>⚔️ Module 5 Boss Battle</h2><p class="muted">Pick your battle. Answer each question, use a hint if you\'re stuck, and see your rank at the end!</p><div class="lbl" style="font-size:12px;font-weight:800;letter-spacing:1px;color:var(--muted)">CHOOSE A LEVEL</div><div class="chips">';
+    h+='<button class="chip'+(S.filter==="all"?" on":"")+'" data-f="all">Full Module 5 Test ('+countFor("all")+')</button>';
+    LESSONS.forEach(function(l){h+='<button class="chip'+(S.filter===l.id?" on":"")+'" data-f="'+l.id+'">'+l.emoji+" "+l.id+" ("+countFor(l.id)+")</button>";});
+    h+='</div><p class="muted">'+(S.filter==="all"?"All 7 lessons. Most questions are from the newest lessons, 5.4–5.7.":"Lesson "+S.filter+": "+esc(lessonOf(S.filter).title))+'</p><button class="big" id="startBtn">Start Battle ▶</button></div>';
+    b.innerHTML=h;
+    Array.prototype.forEach.call(b.querySelectorAll(".chip"),function(c){c.onclick=function(){S.filter=c.getAttribute("data-f");renderBattle();};});
+    $("startBtn").onclick=function(){startRound(QUESTIONS.filter(function(q){return S.filter==="all"||q.lesson===S.filter;}).map(function(q){return q.id;}),S.filter==="all"?"Full Module 5 Test":"Lesson "+S.filter+" practice",false);};
+    return;
+  }
+  var total=S.round.length;
+  var missed=S.round.filter(function(id){return S.results[id]===false;});
+  if(S.done){
+    var pct=total?Math.round(S.score/total*100):0;
+    var rank=pct>=90?["Module 5 Legend","👑","Incredible! You're ready for the test."]:pct>=75?["MVP","🏆","Great work! Review the ones you missed and you'll be unstoppable."]:pct>=50?["All-Star","⭐","Nice! Retry the missed questions to level up."]:["Rookie","🎮","Good start! Check the Playbook, then try again."];
+    var h='<div class="panel center"><div class="rankemoji">'+rank[1]+'</div><h2 style="font-size:26px">'+rank[0]+'</h2><div class="muted">'+esc(S.label)+'</div><div class="scorebig">'+S.score+" / "+total+'</div><div class="muted">'+pct+"% · Best streak: "+S.best+' 🔥</div><p>'+rank[2]+"</p><div>";
+    LESSONS.forEach(function(l){
+      var ids=S.round.filter(function(id){return byId(id).lesson===l.id;});
+      if(!ids.length)return;
+      var right=ids.filter(function(id){return S.results[id]===true;}).length;
+      h+='<div class="brk"><span class="n">'+l.emoji+" "+l.id+'</span><span class="b"><i style="width:'+(right/ids.length*100)+'%"></i></span><span class="v">'+right+"/"+ids.length+"</span></div>";
+    });
+    h+='</div><div class="row">';
+    if(missed.length)h+='<button class="big" id="retryBtn" style="font-size:17px">Retry Missed Questions ('+missed.length+")</button>";
+    h+='<button class="ghost" id="againBtn">Play Again (Shuffled)</button><button class="ghost" id="levelBtn">Change Level</button><button class="ghost" id="pbBtn">Open Playbook</button></div></div>';
+    b.innerHTML=h;
+    if(missed.length)$("retryBtn").onclick=function(){startRound(missed,"Retry missed questions",false);};
+    $("againBtn").onclick=function(){startRound(S.round,S.label,true);};
+    $("levelBtn").onclick=function(){S.round=null;renderBattle();};
+    $("pbBtn").onclick=function(){setMode("play");};
+    return;
+  }
+  var q=byId(S.round[S.pos]);
+  var answered=S.picked!==null;
+  var isRight=answered&&S.picked===q.correct;
+  var doneCount=S.pos+(answered?1:0);
+  var L=lessonOf(q.lesson);
+  var h='<div class="stats"><div class="stat"><small>Score</small><b>'+S.score+" / "+total+'</b></div><div class="stat"><small>Streak</small><b>'+S.streak+' 🔥</b></div><div class="stat"><small>Question</small><b>'+(S.pos+1)+" / "+total+'</b></div></div>';
+  h+='<div class="bar"><i style="width:'+(doneCount/total*100)+'%"></i></div>';
+  h+='<div class="panel"><div class="qhead"><span>'+L.emoji+" Lesson "+L.id+": "+esc(L.title)+"</span><span>"+esc(S.label)+'</span></div><div class="qtext">'+esc(q.q)+'</div><div class="opts">';
+  q.opts.forEach(function(o,i){
+    var cls="opt";var mark="";
+    if(answered&&i===q.correct){cls+=" right";mark="✅";}
+    else if(answered&&i===S.picked){cls+=" wrong";mark="❌";}
+    h+='<button class="'+cls+'" data-i="'+i+'"'+(answered?" disabled":"")+'><span class="L">'+LETTERS[i]+'</span><span class="T">'+esc(o)+"</span><span>"+mark+"</span></button>";
+  });
+  h+="</div>";
+  if(!answered){
+    h+='<div style="margin-top:12px"><button class="ghost" id="hintBtn">'+(S.hint?"Hide Hint":"💡 Hint")+"</button>"+(S.hint?'<div class="hint">'+esc(q.hint)+"</div>":"")+"</div>";
+  }else{
+    h+='<div class="fb '+(isRight?"ok":"no")+'"><div class="h">'+(isRight?"Correct! 🎉"+(S.streak>=3?" "+S.streak+" in a row! 🔥":""):"Not quite. The answer is "+esc(q.opts[q.correct])+".")+"</div><ol>"+li(q.why)+'</ol><div style="margin-top:12px"><button class="big" id="nextBtn" style="font-size:17px">'+(S.pos+1>=total?"See My Scoreboard ▶":"Next Question ▶")+"</button></div></div>";
+  }
+  h+='</div><div class="center" style="margin-top:12px"><button class="ghost" id="quitBtn">Quit to Level Select</button></div>';
+  b.innerHTML=h;
+  Array.prototype.forEach.call(b.querySelectorAll(".opt"),function(btn){btn.onclick=function(){
+    if(S.picked!==null)return;
+    var i=parseInt(btn.getAttribute("data-i"),10);
+    S.picked=i;
+    var ok=i===q.correct;
+    S.results[q.id]=ok;
+    if(ok){S.score++;S.streak++;if(S.streak>S.best)S.best=S.streak;}else{S.streak=0;}
+    renderBattle();
+  };});
+  if(!answered){$("hintBtn").onclick=function(){S.hint=!S.hint;renderBattle();};}
+  else{$("nextBtn").onclick=function(){if(S.pos+1>=total){S.done=true;}else{S.pos++;S.picked=null;S.hint=false;}renderBattle();window.scrollTo(0,0);};}
+  $("quitBtn").onclick=function(){S.round=null;renderBattle();};
+}
+renderPlaybook();
+renderBattle();
+window.__M5={LESSONS:LESSONS,QUESTIONS:QUESTIONS};
+})();
+</script>
+</body>
+</html>
