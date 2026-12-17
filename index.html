@@ -33,13 +33,18 @@ a.card:active{transform:translateY(3px)}
 .btn{display:inline-block;font-weight:900;font-size:20px;padding:10px 26px;border-radius:999px;background:linear-gradient(#fde047,#f59e0b);color:#7c2d12;box-shadow:0 5px 0 #b45309}
 .gray .who{background:#7c3aed}.gray .btn{background:#e2e8f0;color:#64748b;box-shadow:0 5px 0 #94a3b8}
 .who.ianwho{background:#7c3aed}.art.ian{background:repeating-linear-gradient(90deg,#14b8a6 0 30px,#0f766e 30px 60px)}
+.card.quest{grid-column:1/-1;border:4px solid #fde047}
+.art.questart{background:radial-gradient(circle at 30% 30%,#a78bfa 0,#6d28d9 45%,#1e1b4b 100%);gap:10px;display:flex;justify-content:center;align-items:center}
+.art.questart .e{font-size:76px;filter:drop-shadow(0 6px 0 rgba(0,0,0,.3))}
+.newb{position:absolute;top:12px;right:12px;background:#ef4444;color:#fff;font-weight:900;font-size:14px;letter-spacing:1px;padding:5px 12px;border-radius:999px;transform:rotate(6deg);box-shadow:0 4px 0 #7f1d1d}
+.who.both{background:linear-gradient(90deg,#2563eb,#7c3aed)}
 .foot{margin-top:34px;font-size:13px;opacity:.75}
 .fly{position:fixed;font-size:28px;opacity:.18;animation:float 9s ease-in-out infinite;z-index:0;pointer-events:none}
 @keyframes float{50%{transform:translateY(-24px) rotate(20deg)}}
 </style>
 </head>
 <body>
-<span class="fly" style="left:6%;top:12%">⚾</span><span class="fly" style="right:8%;top:22%;animation-delay:-3s">➗</span>
+<span class="fly" style="left:6%;top:12%">⚾</span><span class="fly" style="left:46%;top:6%;animation-delay:-4s">🪄</span><span class="fly" style="right:8%;top:22%;animation-delay:-3s">➗</span>
 <span class="fly" style="left:10%;bottom:14%;animation-delay:-5s">✖️</span><span class="fly" style="right:12%;bottom:10%;animation-delay:-2s">⭐</span>
 <div class="wrap">
   <div class="tag">Math Games Arcade</div>
@@ -47,6 +52,11 @@ a.card:active{transform:translateY(3px)}
   <div class="sub">Pick your game. Solve problems. Win big! 🏆</div>
   <div class="press">▶ PRESS START</div>
   <div class="cards">
+    <a class="card quest" href="quest/">
+      <div class="art questart"><span class="newb">NEW!</span><span class="e">🧙</span><span class="e" style="font-size:54px">✨</span><span class="e">🐉</span></div>
+      <div class="body"><span class="who both">SEAN + IAN · RPG ADVENTURE</span><h2>Spellbound Realms</h2>
+        <p>Create your wizard, solve math to cast spells, catch monster pets, shop for gear and defeat Ignis the Math Dragon! Separate saves for Sean and Ian.</p><span class="btn">START QUEST ▶</span></div>
+    </a>
     <a class="card" href="sean/">
       <div class="art base"><div class="dia"></div><span class="e">⚾</span></div>
       <div class="body"><span class="who">SEAN · PLAYER 1</span><h2>Sean's Math Baseball</h2>

@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Spellbound Realms · Math Wizard Quest · Player One Ready Up</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%99%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+html{background:#0f0a1f}
+body{margin:0;font-family:"Trebuchet MS","Arial Rounded MT Bold",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;min-height:100vh;overflow-x:hidden;background:radial-gradient(circle at 50% -10%,#7c3aed 0,#3b0764 45%,#0f0a1f 100%) fixed;-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer;touch-action:manipulation;color:inherit}
+.app{max-width:780px;margin:0 auto;padding:10px 12px 48px;position:relative}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.topbar a,.chip{color:#fff;text-decoration:none;font-weight:800;font-size:14px;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 14px;min-height:40px;display:inline-flex;align-items:center;gap:6px}
+.hidden{display:none!important}
+.btn{border:0;border-radius:18px;padding:12px 20px;font-weight:900;font-size:19px;min-height:52px;background:linear-gradient(#fde047,#f59e0b);color:#7c2d12;box-shadow:0 5px 0 #b45309;transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #b45309}
+.btn.alt{background:linear-gradient(#a5b4fc,#6366f1);color:#fff;box-shadow:0 5px 0 #3730a3}
+.btn.green{background:linear-gradient(#86efac,#16a34a);color:#052e16;box-shadow:0 5px 0 #166534}
+.btn.red{background:linear-gradient(#fca5a5,#dc2626);color:#fff;box-shadow:0 5px 0 #7f1d1d}
+.btn[disabled]{filter:grayscale(1);opacity:.55;cursor:not-allowed}
+.link{background:none;border:0;color:#e9d5ff;text-decoration:underline;font-weight:700;padding:8px;font-size:15px}
+h1.logo{font-size:clamp(34px,9vw,64px);margin:8px 0 0;line-height:.95;text-align:center;color:#fde047;text-shadow:0 4px 0 #7c2d12,0 8px 18px rgba(0,0,0,.5);letter-spacing:1px}
+h1.logo span{display:block;color:#c4b5fd;font-size:.42em;letter-spacing:5px;text-shadow:0 3px 0 #3b0764;margin-top:8px}
+.tagline{text-align:center;opacity:.9;margin:10px 0 18px;font-size:17px}
+.profiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.pcard{background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border:3px solid rgba(255,255,255,.3);border-radius:24px;padding:16px;text-align:center}
+.pcard.sean{border-color:#60a5fa}.pcard.ian{border-color:#c084fc}
+.pcard h2{margin:4px 0 2px;font-size:28px}
+.pcard .track{display:inline-block;font-size:12px;font-weight:900;letter-spacing:1px;padding:3px 10px;border-radius:999px;background:#2563eb}
+.pcard.ian .track{background:#7c3aed}
+.pcard .pv{height:150px;display:flex;justify-content:center;align-items:flex-end;gap:4px;margin:8px 0}
+.pcard .pv .wiz{height:150px;width:120px}.pcard .pv .petart{width:70px;height:70px}
+.pcard .stats{font-size:15px;margin-bottom:10px;opacity:.95}
+.egg{font-size:80px;line-height:150px}
+.panel{background:rgba(15,10,40,.72);border:2px solid rgba(255,255,255,.18);border-radius:22px;padding:14px;margin-top:12px}
+.panel h3{margin:0 0 10px;font-size:19px;color:#fde047}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.creator{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:700px){.creator{grid-template-columns:220px 1fr}}
+.preview{display:flex;align-items:flex-end;justify-content:center;gap:4px;background:radial-gradient(circle at 50% 80%,rgba(253,224,71,.25),transparent 65%);border-radius:20px;min-height:190px}
+.preview .wiz{width:140px;height:175px}.preview .petart{width:76px;height:76px}
+.sw{width:46px;height:46px;border-radius:50%;border:4px solid rgba(255,255,255,.35)}
+.sw.on{border-color:#fde047;box-shadow:0 0 0 3px #7c2d12,0 0 14px #fde047}
+.opt{background:rgba(255,255,255,.12);border:3px solid rgba(255,255,255,.25);border-radius:16px;padding:8px 12px;font-weight:800;min-height:48px}
+.opt.on{border-color:#fde047;background:rgba(253,224,71,.2)}
+.petpick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.petpick .opt{display:flex;flex-direction:column;align-items:center;padding:6px;font-size:14px}
+.petpick .petart{width:64px;height:64px}
+.petpick small{font-weight:600;opacity:.85;font-size:11px}
+input.name{font:inherit;font-size:20px;font-weight:800;padding:10px 14px;border-radius:14px;border:3px solid #a78bfa;width:100%;max-width:320px;background:#1e1b4b;color:#fff}
+.hud{display:flex;align-items:center;gap:10px;background:rgba(15,10,40,.78);border:2px solid rgba(255,255,255,.2);border-radius:20px;padding:8px 10px}
+.hud .mini{width:46px;height:58px;flex:none}
+.hud .who{flex:1;min-width:0}
+.hud .who b{font-size:17px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xpbar{height:9px;border-radius:9px;background:#312e81;overflow:hidden;margin-top:4px}.xpbar i{display:block;height:100%;background:linear-gradient(90deg,#22d3ee,#a78bfa)}
+.hud .money{display:flex;flex-direction:column;align-items:flex-end;font-weight:900;font-size:15px;gap:2px;white-space:nowrap}
+.navs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.navs button{background:rgba(255,255,255,.13);border:2px solid rgba(255,255,255,.28);border-radius:16px;padding:8px 4px;font-weight:800;font-size:13px;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.navs button span{font-size:22px}
+.worldmap{width:100%;display:block;border-radius:22px;margin-top:10px;background:#1e1b4b}
+.zn{cursor:pointer}.zn:focus{outline:none}
+.zn.sel circle.ring{stroke:#fde047;stroke-width:5;animation:ringp 1.2s infinite}
+@keyframes ringp{50%{stroke-width:9}}
+.zonecard{border-radius:22px;padding:14px;margin-top:12px;color:#fff;position:relative;overflow:hidden;border:3px solid rgba(255,255,255,.25)}
+.zonecard h2{margin:0;font-size:24px;text-shadow:0 2px 0 rgba(0,0,0,.4)}
+.zonecard .zt{background:rgba(15,10,40,.6);border-radius:14px;padding:8px 12px;margin-bottom:10px}
+.zonecard p{margin:4px 0 0;font-size:15px;text-shadow:0 1px 0 rgba(0,0,0,.5)}
+.zacts{display:grid;gap:10px}
+.zacts .btn{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;font-size:18px}
+.monrow{display:flex;gap:6px;margin-bottom:10px}.monrow svg{width:64px;height:64px;background:rgba(0,0,0,.2);border-radius:14px}
+.lock{background:rgba(0,0,0,.35);border-radius:16px;padding:12px;font-weight:800;text-align:center}
+/* battle */
+#arena{position:relative;height:255px;border-radius:22px;overflow:hidden;border:3px solid rgba(255,255,255,.3);touch-action:manipulation}
+#arena .decor{position:absolute;inset:0;width:100%;height:100%}
+.hpbox{position:absolute;top:8px;width:47%;background:rgba(15,23,42,.8);border-radius:12px;padding:5px 8px;font-size:12px;z-index:3}
+.hpbox.l{left:8px}.hpbox.r{right:8px;text-align:right}
+.hpbox b{font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hpbar{height:10px;background:#334155;border-radius:9px;overflow:hidden;margin-top:3px}.hpbar i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#a3e635);transition:width .45s}
+.hpbar i.low{background:linear-gradient(90deg,#ef4444,#f97316)}
+.fighter{position:absolute;bottom:8px;z-index:2}
+.fighter.me{left:3%;width:104px}.fighter.me .wiz{width:104px;height:130px;display:block}
+.fighter.pet{left:calc(3% + 98px);width:60px;bottom:6px}.fighter.pet svg{width:60px;height:60px;display:block}
+.fighter.foe{right:3%;width:136px}.fighter.foe.boss{width:166px}.fighter.foe svg{width:100%;height:auto;display:block;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.shield{position:absolute;inset:-6px;border-radius:50%;border:4px solid #67e8f9;box-shadow:0 0 18px #22d3ee inset,0 0 14px #22d3ee;opacity:.85;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.45}}
+.glow{animation:pulse 1.4s infinite}
+.shake{animation:shake .38s}
+@keyframes shake{20%{transform:translate(-7px,2px)}40%{transform:translate(7px,-2px)}60%{transform:translate(-4px,1px)}80%{transform:translate(4px,0)}}
+.hit{animation:hitf .45s}
+@keyframes hitf{30%{filter:brightness(2.4) drop-shadow(0 0 10px #fff)}}
+.lunge{animation:lunge .45s}
+@keyframes lunge{40%{transform:translateX(-70px) scale(1.08)}}
+.hop{animation:hop .5s}
+@keyframes hop{40%{transform:translateY(-24px)}}
+.cast{animation:castp .4s}
+@keyframes castp{40%{transform:translateX(10px) rotate(4deg)}}
+.faint{animation:faint .8s forwards}
+@keyframes faint{to{transform:translateY(40px) scale(.5);opacity:0}}
+.float{position:absolute;font-weight:900;font-size:28px;pointer-events:none;z-index:6;transform:translate(-50%,0);animation:floatup 1.1s forwards;text-shadow:0 2px 0 #000,0 0 8px rgba(0,0,0,.7);white-space:nowrap}
+.float.small{font-size:16px}
+@keyframes floatup{to{transform:translate(-50%,-64px);opacity:0}}
+.proj{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;z-index:5;pointer-events:none;transition:transform .45s cubic-bezier(.45,.05,.6,1)}
+.proj svg{width:100%;height:100%;animation:spin .45s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.burst{position:absolute;width:100px;height:100px;border-radius:50%;z-index:5;pointer-events:none;animation:burst .5s forwards}
+@keyframes burst{from{transform:translate(-50%,-50%) scale(.2);opacity:1}to{transform:translate(-50%,-50%) scale(1.7);opacity:0}}
+.sparkle{position:absolute;font-size:22px;z-index:6;pointer-events:none;animation:floatup 1s forwards}
+.blog{min-height:24px;text-align:center;font-weight:800;margin:8px 0 2px;font-size:16px}
+.status{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:14px;margin-bottom:8px;gap:8px;flex-wrap:wrap}
+.pips{display:inline-flex;gap:4px;vertical-align:middle}.pips i{width:14px;height:14px;border-radius:50%;background:#312e81;border:2px solid #a78bfa}.pips i.on{background:#fde047;border-color:#fde047;box-shadow:0 0 8px #fde047}
+.spells{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.spell{border:0;border-radius:18px;padding:10px 8px;min-height:84px;display:flex;align-items:center;gap:8px;text-align:left;font-weight:900;font-size:16px;color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.35)}
+.spell:active{transform:translateY(3px)}
+.spell svg{width:40px;height:40px;flex:none}
+.spell small{display:block;font-weight:700;font-size:11px;opacity:.92;margin-top:2px}
+.spell.spark{background:linear-gradient(#fde68a,#f59e0b);color:#451a03}
+.spell.blast{background:linear-gradient(#f0abfc,#a21caf)}
+.spell.nova{background:linear-gradient(#93c5fd,#4338ca)}
+.spell.heal{background:linear-gradient(#6ee7b7,#059669);color:#022c22}
+.spell.locked{filter:grayscale(.8);opacity:.6}
+.extra{display:flex;gap:10px;margin-top:10px}
+.extra .btn{flex:1;font-size:16px;min-height:48px;padding:8px}
+.qcard{background:#fff;color:#1e1b4b;border-radius:22px;padding:14px;box-shadow:0 6px 0 rgba(0,0,0,.3)}
+.qtopic{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.5px;background:#ede9fe;color:#5b21b6;border-radius:999px;padding:3px 10px;margin-bottom:6px}
+.qspell{float:right;font-size:12px;font-weight:900;color:#7c3aed}
+.qtext{font-size:22px;font-weight:900;line-height:1.35;margin:4px 0 10px;overflow-wrap:anywhere}
+.qtext.long{font-size:18px;font-weight:800}
+.diagram{display:block;width:100%;max-width:330px;height:auto;margin:0 auto 10px;background:#f8fafc;border-radius:14px;border:2px solid #e2e8f0}
+.diagram .dl{font:bold 15px "Trebuchet MS",sans-serif;fill:#1e293b}
+.diagram .dc{font:bold 13px "Trebuchet MS",sans-serif;fill:#b91c1c}
+.diagram .dm{font:bold 10px "Trebuchet MS",sans-serif;fill:#b91c1c}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choice{border:3px solid #c4b5fd;background:#f5f3ff;color:#1e1b4b;border-radius:16px;min-height:60px;padding:8px 6px;font-size:20px;font-weight:900;overflow-wrap:anywhere}
+.choice:active{transform:translateY(2px)}
+.choice.right{background:#bbf7d0;border-color:#16a34a}
+.choice.wrong{background:#fecaca;border-color:#dc2626}
+.choice[disabled]{cursor:default}
+.hintbox{margin-top:12px;background:#fef9c3;border:3px solid #facc15;border-radius:16px;padding:10px 12px;font-size:16px;font-weight:700;color:#422006}
+.hintbox b{color:#b91c1c}
+.hintbox .btn{margin-top:10px;width:100%}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.82em;line-height:1.08;margin:0 2px}
+.fr b{border-bottom:2px solid currentColor;padding:0 3px;font-weight:inherit}.fr i{font-style:normal;padding:0 3px}
+.rep{text-decoration:overline;text-decoration-thickness:2px}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(5,3,20,.72);display:flex;align-items:center;justify-content:center;padding:14px;z-index:50}
+.mbox{background:linear-gradient(170deg,#4c1d95,#1e1b4b);border:3px solid #fde047;border-radius:26px;padding:18px;width:100%;max-width:460px;max-height:92vh;overflow:auto;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.6);animation:pop .3s}
+@keyframes pop{from{transform:scale(.8);opacity:0}}
+.mbox h2{margin:4px 0 8px;font-size:28px;color:#fde047}
+.mbox .art{display:flex;justify-content:center;gap:6px;margin:6px 0}.mbox .art svg{width:110px;height:110px}
+.mbox .rw{font-size:18px;font-weight:800;margin:6px 0}
+.mbox .btns{display:grid;gap:10px;margin-top:14px}
+.mbox .qcard{text-align:left;margin-top:8px}
+.lvup{background:linear-gradient(90deg,#f59e0b,#fde047,#f59e0b);color:#7c2d12;font-weight:900;border-radius:14px;padding:8px;margin:8px 0;animation:pulse 1s infinite}
+/* shop + pets */
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+.tabs button{background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.25);border-radius:12px;padding:8px 2px;font-weight:800;min-height:44px;font-size:14px}
+.tabs button.on{background:#fde047;color:#7c2d12;border-color:#fde047}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.item{background:rgba(255,255,255,.1);border:3px solid rgba(255,255,255,.22);border-radius:18px;padding:10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
+.item.eq{border-color:#4ade80;background:rgba(74,222,128,.14)}
+.item svg{width:84px;height:96px}
+.item .nm{font-weight:900;font-size:15px}
+.item .st{font-size:12px;opacity:.9;min-height:16px}
+.item .btn{width:100%;font-size:15px;min-height:42px;padding:6px}
+.shophead{display:flex;align-items:center;gap:12px}
+.shophead .wiz{width:96px;height:120px;flex:none}
+.petcard svg{width:84px;height:84px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1e1b4b;border:2px solid #fde047;border-radius:999px;padding:10px 18px;font-weight:800;z-index:60;max-width:92vw;text-align:center;animation:pop .2s}
+@media(min-width:700px){
+ #arena{height:320px}
+ .fighter.me{width:134px}.fighter.me .wiz{width:134px;height:168px}
+ .fighter.pet{left:calc(3% + 128px);width:76px}.fighter.pet svg{width:76px;height:76px}
+ .fighter.foe{width:180px}.fighter.foe.boss{width:220px}
+ .qtext{font-size:26px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+ <!-- TITLE -->
+ <section id="title" class="screen">
+  <div class="topbar"><a href="../">◀ Arcade</a><button class="chip mute">🔊 Sound on</button></div>
+  <h1 class="logo">SPELLBOUND<br>REALMS<span>A MATH WIZARD QUEST</span></h1>
+  <p class="tagline">Solve math to cast spells, catch monster pets and defeat Ignis the Math Dragon! 🐉</p>
+  <div class="profiles" id="profiles"></div>
+  <p class="tagline" style="font-size:13px;opacity:.7;margin-top:18px">Each player has their own saved wizard on this device. No ads. No accounts.</p>
+ </section>
+ <!-- CREATOR -->
+ <section id="create" class="screen hidden">
+  <div class="topbar"><button class="chip" id="cBack">◀ Back</button><button class="chip mute">🔊 Sound on</button></div>
+  <h1 class="logo" style="font-size:38px">CREATE YOUR WIZARD</h1>
+  <p class="tagline" id="cTrack"></p>
+  <div class="creator">
+   <div class="preview" id="cPreview"></div>
+   <div>
+    <div class="panel"><h3>1. Wizard name</h3><input class="name" id="cName" maxlength="16" autocomplete="off"></div>
+    <div class="panel"><h3>2. Robe color</h3><div class="row" id="cRobes"></div></div>
+    <div class="panel"><h3>3. Hat style</h3><div class="row" id="cHats"></div></div>
+    <div class="panel"><h3>4. Starter pet</h3><div class="petpick" id="cPets"></div></div>
+   </div>
+  </div>
+  <div style="text-align:center;margin-top:16px"><button class="btn" id="cGo" style="font-size:22px;padding:14px 34px">BEGIN QUEST ✨</button></div>
+ </section>
+ <!-- MAP -->
+ <section id="map" class="screen hidden">
+  <div class="topbar"><a href="../">◀ Arcade</a><button class="chip mute">🔊 Sound on</button></div>
+  <div id="mapHud"></div>
+  <div class="navs"><button data-nav="map"><span>🗺️</span>Map</button><button data-nav="shop"><span>🛒</span>Shop</button><button data-nav="pets"><span>🐾</span>Pets</button><button data-nav="title"><span>🔄</span>Switch</button></div>
+  <svg class="worldmap" id="worldmap" viewBox="0 0 360 200" role="group" aria-label="World map"></svg>
+  <div id="zonePanel"></div>
+ </section>
+ <!-- BATTLE -->
+ <section id="battle" class="screen hidden">
+  <div id="arena"></div>
+  <div class="blog" id="blog"></div>
+  <div class="panel" id="bpanel" style="margin-top:6px"></div>
+ </section>
+ <!-- SHOP -->
+ <section id="shop" class="screen hidden">
+  <div class="topbar"><button class="chip" data-nav="map">◀ Map</button><button class="chip mute">🔊 Sound on</button></div>
+  <div id="shopHud"></div>
+  <div class="panel"><h3>🛒 Arcane Shop</h3><div class="tabs" id="shopTabs"></div><div class="grid" id="shopGrid"></div></div>
+ </section>
+ <!-- PETS -->
+ <section id="pets" class="screen hidden">
+  <div class="topbar"><button class="chip" data-nav="map">◀ Map</button><button class="chip mute">🔊 Sound on</button></div>
+  <div id="petsHud"></div>
+  <div class="panel"><h3>🐾 Pet Team</h3><p style="margin:0 0 10px;font-size:14px;opacity:.9">Your active pet joins Elemental Blast and Super Nova. Pets beat certain elements: 🔥 beats 🌿❄️ · ❄️ beats ⚡🔥 · ⚡ beats 🪨🌑 · 🪨 beats 🔥 · 🌿 beats 🪨 · 🌑 beats 🌿. Catch more with 💎 Star Crystals!</p><div class="grid" id="petGrid"></div></div>
+ </section>
+</div>
+<div id="modal" class="modal hidden"></div>
+<script src="problems.js"></script>
+<script>
+
+function shade(hex,amt){var c=parseInt(hex.slice(1),16),r=c>>16,g=(c>>8)&255,b=c&255;function f(v){return Math.max(0,Math.min(255,Math.round(amt<0?v*(1+amt):v+(255-v)*amt)))}return '#'+((1<<24)|(f(r)<<16)|(f(g)<<8)|f(b)).toString(16).slice(1)}
+function starPath(cx,cy,r,fill){var d='';for(var i=0;i<10;i++){var a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;d+=(i?'L':'M')+(cx+rr*Math.cos(a)).toFixed(1)+' '+(cy+rr*Math.sin(a)).toFixed(1)}return `<path d="${d}Z" fill="${fill}"/>`}
+var SKIN='#f6c9a0';
+function eyes(x1,x2,y,r,c,p){c=c||'#fff';p=p||'#111827';return `<circle cx="${x1}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${x2}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${x1+r*.2}" cy="${y+r*.15}" r="${r*.5}" fill="${p}"/><circle cx="${x2+r*.2}" cy="${y+r*.15}" r="${r*.5}" fill="${p}"/><circle cx="${x1+r*.35}" cy="${y-r*.2}" r="${r*.18}" fill="#fff"/><circle cx="${x2+r*.35}" cy="${y-r*.2}" r="${r*.18}" fill="#fff"/>`}
+function glowEyes(x1,x2,y,r,c){return `<circle cx="${x1}" cy="${y}" r="${r*1.8}" fill="${c}" opacity=".35"/><circle cx="${x2}" cy="${y}" r="${r*1.8}" fill="${c}" opacity=".35"/><circle cx="${x1}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${x2}" cy="${y}" r="${r}" fill="${c}"/>`}
+function hatSVG(style,c,trim,star){
+ if(style==='wide')return `<ellipse cx="60" cy="48" rx="40" ry="8" fill="${shade(c,-.25)}"/><path d="M42 47 Q44 22 58 15 Q72 6 88 13 Q74 17 75 30 Q77 40 78 47 Z" fill="${c}"/><path d="M43 43 Q60 38 77 43" stroke="${trim}" stroke-width="4" fill="none"/>${starPath(72,22,4,trim)}`;
+ if(style==='floppy')return `<path d="M38 50 Q42 24 57 13 Q74 1 96 20 Q80 17 77 29 L82 50 Z" fill="${c}"/><circle cx="96" cy="21" r="5.5" fill="${trim}"/><path d="M38 49 Q60 42 82 49" stroke="${shade(c,-.3)}" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+ if(style==='crown')return `<path d="M40 49 L41 22 L51 35 L60 16 L69 35 L79 22 L80 49 Z" fill="#facc15" stroke="#a16207" stroke-width="2" stroke-linejoin="round"/><circle cx="60" cy="40" r="4" fill="#ef4444"/><circle cx="48" cy="43" r="3" fill="#3b82f6"/><circle cx="72" cy="43" r="3" fill="#22c55e"/><circle cx="60" cy="16" r="3" fill="#fde047"/><circle cx="41" cy="22" r="2.5" fill="#fde047"/><circle cx="79" cy="22" r="2.5" fill="#fde047"/>`;
+ if(style==='phoenix')return `<path d="M60 22 Q64 2 74 6 Q68 12 72 18 Q82 10 86 18 Q78 20 78 30" stroke="#f97316" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M62 20 Q66 8 72 9" stroke="#fde047" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M40 53 Q38 22 60 20 Q82 22 80 53 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/><path d="M43 47 Q60 41 77 47" stroke="#fbbf24" stroke-width="4" fill="none"/><path d="M60 25 L65 34 L60 41 L55 34 Z" fill="#fbbf24"/>`;
+ return `<path d="M36 50 Q60 44 84 50 L63 3 Z" fill="${c}"/><ellipse cx="60" cy="50" rx="31" ry="7" fill="${shade(c,-.25)}"/><path d="M40 46 Q60 41 80 46" stroke="${trim}" stroke-width="4" fill="none"/>${star?starPath(61,27,10,'#fde047')+starPath(70,12,3,'#fff'):starPath(60,31,5,trim)}`;
+}
+function wizardSVG(pr,cls,override){
+ var eq=Object.assign({},pr.equip,override||{});var R=ITEMS[eq.robe],H=ITEMS[eq.hat],W=ITEMS[eq.wand];
+ var robe=R.color||pr.look.robe,trim=R.trim||'#fde047',hatC=H.color||shade(pr.look.robe,-.3),style=H.style||pr.look.hat,dk=shade(robe,-.4);
+ var st=R.stars?starPath(47,112,4.5,trim)+starPath(73,124,4,trim)+starPath(67,96,3.2,trim)+starPath(44,132,3.2,trim)+starPath(78,138,2.6,trim):'';
+ var flame=R.flame?`<path d="M36 140 Q40 126 46 136 Q50 122 56 136 Q60 120 64 136 Q70 122 74 136 Q80 126 84 140 Z" fill="#fbbf24" opacity=".9"/>`:'';
+ return `<svg class="${cls||'wiz'}" viewBox="0 0 120 150" aria-hidden="true">
+<ellipse cx="60" cy="144" rx="34" ry="5" fill="rgba(0,0,0,.28)"/>
+<path d="M46 84 Q30 92 30 106" stroke="${robe}" stroke-width="11" stroke-linecap="round" fill="none"/><circle cx="30" cy="108" r="6" fill="${SKIN}"/>
+<path d="M30 142 Q33 100 46 74 L74 74 Q87 100 90 142 Z" fill="${robe}" stroke="${dk}" stroke-width="2"/>${flame}
+<path d="M31 140 Q60 132 89 140" stroke="${trim}" stroke-width="5" fill="none"/><path d="M60 77 V137" stroke="${trim}" stroke-width="3" opacity=".6"/>${st}
+<line x1="92" y1="104" x2="110" y2="58" stroke="${W.color}" stroke-width="5" stroke-linecap="round"/>
+<circle cx="110" cy="56" r="11" fill="${W.gem}" opacity=".35" class="glow"/><circle cx="110" cy="56" r="5.5" fill="${W.gem}" stroke="#fff" stroke-width="1.5"/>
+<path d="M74 84 Q90 90 92 101" stroke="${robe}" stroke-width="11" stroke-linecap="round" fill="none"/><circle cx="93" cy="103" r="6" fill="${SKIN}"/>
+<path d="M42 54 Q40 74 48 77 L72 77 Q80 74 78 54 Z" fill="#7c4a1e"/>
+<circle cx="60" cy="61" r="17" fill="${SKIN}"/>
+<circle cx="54" cy="62" r="2.8" fill="#1e293b"/><circle cx="66" cy="62" r="2.8" fill="#1e293b"/><circle cx="55" cy="61" r="1" fill="#fff"/><circle cx="67" cy="61" r="1" fill="#fff"/>
+<circle cx="50" cy="68" r="3" fill="#fb7185" opacity=".45"/><circle cx="70" cy="68" r="3" fill="#fb7185" opacity=".45"/>
+<path d="M54 69 Q60 74 66 69" stroke="#7c2d12" stroke-width="2" fill="none" stroke-linecap="round"/>
+${hatSVG(style,hatC,trim,H.star)}</svg>`;
+}
+var SH='<ellipse cx="50" cy="93" rx="27" ry="4" fill="rgba(0,0,0,.25)"/>';
+var PETART={
+ fox:`${SH}<path d="M68 72 Q97 68 92 38 Q86 52 79 50 Q90 40 84 22 Q78 46 62 60 Z" fill="#fb923c"/><path d="M84 28 Q89 40 82 49 Q91 45 92 37 Q93 29 84 22Z" fill="#fde047"/><ellipse cx="50" cy="71" rx="22" ry="17" fill="#f97316"/><ellipse cx="50" cy="77" rx="12" ry="9" fill="#fff7ed"/><path d="M28 40 L30 15 L45 32 Z" fill="#ea580c"/><path d="M72 40 L70 15 L55 32 Z" fill="#ea580c"/><path d="M33 34 L32 22 L40 31Z" fill="#fde68a"/><path d="M67 34 L68 22 L60 31Z" fill="#fde68a"/><ellipse cx="50" cy="45" rx="23" ry="19" fill="#f97316"/><path d="M35 50 Q50 67 65 50 Q58 59 50 59 Q42 59 35 50Z" fill="#fff7ed"/>${eyes(41,59,43,4.2)}<circle cx="50" cy="53" r="3" fill="#1e293b"/><ellipse cx="40" cy="87" rx="6" ry="4" fill="#c2410c"/><ellipse cx="60" cy="87" rx="6" ry="4" fill="#c2410c"/>`,
+ owl:`${SH}<path d="M30 30 L25 10 L43 24Z" fill="#60a5fa"/><path d="M70 30 L75 10 L57 24Z" fill="#60a5fa"/><ellipse cx="50" cy="56" rx="28" ry="33" fill="#93c5fd" stroke="#3b82f6" stroke-width="2"/><path d="M23 48 Q11 70 26 86 Q31 66 29 52Z" fill="#60a5fa"/><path d="M77 48 Q89 70 74 86 Q69 66 71 52Z" fill="#60a5fa"/><ellipse cx="50" cy="69" rx="17" ry="19" fill="#eff6ff"/><path d="M41 64 l3 3 l3 -3 M53 64 l3 3 l3 -3 M47 74 l3 3 l3 -3" stroke="#93c5fd" stroke-width="2" fill="none"/><circle cx="39" cy="42" r="11" fill="#fff" stroke="#3b82f6" stroke-width="2"/><circle cx="61" cy="42" r="11" fill="#fff" stroke="#3b82f6" stroke-width="2"/><circle cx="40" cy="43" r="5.5" fill="#1e3a8a"/><circle cx="60" cy="43" r="5.5" fill="#1e3a8a"/><circle cx="42" cy="41" r="1.8" fill="#fff"/><circle cx="62" cy="41" r="1.8" fill="#fff"/><path d="M45 51 L55 51 L50 59Z" fill="#f59e0b"/><path d="M40 89 l3 -5 l3 5 M54 89 l3 -5 l3 5" stroke="#f59e0b" stroke-width="3" fill="none"/>${starPath(82,22,6,'#e0f2fe')}`,
+ pup:`${SH}<path d="M70 68 L86 60 L80 56 L95 42 L83 50 L88 54 L72 62Z" fill="#facc15" stroke="#a16207" stroke-width="1.5"/><ellipse cx="50" cy="71" rx="24" ry="16" fill="#fde047"/><rect x="33" y="78" width="9" height="12" rx="4" fill="#eab308"/><rect x="58" y="78" width="9" height="12" rx="4" fill="#eab308"/><ellipse cx="50" cy="45" rx="22" ry="20" fill="#fde047"/><path d="M30 34 Q16 40 21 62 Q32 54 35 40Z" fill="#a16207"/><path d="M70 34 Q84 40 79 62 Q68 54 65 40Z" fill="#a16207"/><ellipse cx="50" cy="54" rx="11" ry="8" fill="#fffbeb"/><ellipse cx="50" cy="50" rx="4" ry="3" fill="#1e293b"/><path d="M47 58 Q50 63 53 58" fill="#fb7185"/>${eyes(41,59,42,4.2)}<path d="M31 61 Q50 70 69 61" stroke="#2563eb" stroke-width="5" fill="none"/><path d="M50 64 L47 70 L51 70 L48 76" stroke="#fde047" stroke-width="2.5" fill="none"/><path d="M40 24 L44 30 M50 20 L50 27 M60 24 L56 30" stroke="#facc15" stroke-width="2.5" stroke-linecap="round"/>`
+};
+function petSVG(id,cls){if(PETART[id])return `<svg class="${cls||'petart'}" viewBox="0 0 100 100" aria-hidden="true">${PETART[id]}</svg>`;return monsterSVG(id,cls||'petart')}
+var MS='<ellipse cx="70" cy="132" rx="42" ry="6" fill="rgba(0,0,0,.28)"/>';
+var MONART={
+ slime:`${MS}<path d="M20 124 Q18 64 70 50 Q122 64 120 124 Q96 132 70 128 Q44 132 20 124Z" fill="#4ade80" stroke="#15803d" stroke-width="3"/><ellipse cx="48" cy="72" rx="10" ry="6" fill="#fff" opacity=".55" transform="rotate(-25 48 72)"/>${eyes(56,84,90,9)}<path d="M58 108 Q70 118 82 108" stroke="#14532d" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="70" cy="44" r="6" fill="#4ade80" stroke="#15803d" stroke-width="2"/>`,
+ goblin:`${MS}<path d="M100 84 L124 52" stroke="#78350f" stroke-width="9" stroke-linecap="round"/><circle cx="124" cy="50" r="10" fill="#92400e"/><path d="M44 128 Q44 96 70 94 Q96 96 96 128Z" fill="#65a30d"/><path d="M30 62 L6 46 L36 78Z" fill="#84cc16"/><path d="M110 62 L134 46 L104 78Z" fill="#84cc16"/><ellipse cx="70" cy="70" rx="38" ry="32" fill="#84cc16" stroke="#3f6212" stroke-width="3"/><path d="M40 44 Q50 28 62 40 Q70 26 80 40 Q92 28 100 46 Q70 36 40 44Z" fill="#15803d"/>${eyes(56,84,66,8,'#fef08a','#7c2d12')}<path d="M52 86 Q70 98 88 86 Z" fill="#3f6212"/><path d="M58 87 L61 93 L64 88 M76 88 L79 93 L82 87" fill="#fff"/>`,
+ treant:`${MS}<path d="M46 132 Q50 92 48 70 L92 70 Q90 92 94 132 Q82 124 70 132 Q58 124 46 132Z" fill="#92400e" stroke="#451a03" stroke-width="3"/><path d="M50 84 Q26 78 14 56 M90 84 Q114 78 126 56" stroke="#78350f" stroke-width="9" stroke-linecap="round" fill="none"/><circle cx="14" cy="52" r="12" fill="#16a34a"/><circle cx="126" cy="52" r="12" fill="#16a34a"/><circle cx="46" cy="44" r="26" fill="#15803d"/><circle cx="94" cy="44" r="26" fill="#15803d"/><circle cx="70" cy="30" r="28" fill="#22c55e"/><circle cx="58" cy="22" r="5" fill="#f472b6"/><circle cx="92" cy="34" r="4" fill="#f472b6"/>${glowEyes(58,82,92,5,'#fde047')}<path d="M58 112 Q70 104 82 112" stroke="#451a03" stroke-width="4" fill="none"/><path d="M60 80 Q70 76 80 80" stroke="#451a03" stroke-width="3" fill="none"/>`,
+ batling:`${MS}<path d="M52 76 Q20 50 4 66 Q16 70 14 82 Q26 78 30 92 Q40 84 52 92Z" fill="#7e22ce" stroke="#3b0764" stroke-width="2"/><path d="M88 76 Q120 50 136 66 Q124 70 126 82 Q114 78 110 92 Q100 84 88 92Z" fill="#7e22ce" stroke="#3b0764" stroke-width="2"/><path d="M50 52 L46 28 L62 46Z" fill="#a855f7"/><path d="M90 52 L94 28 L78 46Z" fill="#a855f7"/><circle cx="70" cy="80" r="30" fill="#a855f7" stroke="#581c87" stroke-width="3"/>${eyes(60,80,76,7,'#fecaca','#b91c1c')}<path d="M60 92 Q70 98 80 92" stroke="#3b0764" stroke-width="3" fill="none"/><path d="M63 93 L65 100 L67 94 M73 94 L75 100 L77 93" fill="#fff"/>`,
+ golem:`${MS}<rect x="22" y="70" width="24" height="44" rx="10" fill="#78716c" stroke="#44403c" stroke-width="3"/><rect x="94" y="70" width="24" height="44" rx="10" fill="#78716c" stroke="#44403c" stroke-width="3"/><rect x="40" y="58" width="60" height="70" rx="14" fill="#a8a29e" stroke="#44403c" stroke-width="3"/><rect x="48" y="24" width="44" height="38" rx="10" fill="#d6d3d1" stroke="#44403c" stroke-width="3"/><path d="M98 56 L104 34 L110 56Z M106 58 L114 42 L118 60Z" fill="#22d3ee" stroke="#0e7490" stroke-width="1.5"/>${glowEyes(60,80,42,4.5,'#22d3ee')}<path d="M58 52 H82" stroke="#44403c" stroke-width="3"/><path d="M52 84 L62 94 L56 106 M86 80 L80 96" stroke="#57534e" stroke-width="2.5" fill="none"/>`,
+ hydra:`${MS}<ellipse cx="70" cy="110" rx="42" ry="22" fill="#0d9488" stroke="#134e4a" stroke-width="3"/><path d="M48 104 Q22 80 24 46 M70 98 Q70 64 70 30 M92 104 Q118 80 116 46" stroke="#14b8a6" stroke-width="13" fill="none" stroke-linecap="round"/><ellipse cx="24" cy="40" rx="16" ry="12" fill="#2dd4bf" stroke="#134e4a" stroke-width="2"/><ellipse cx="70" cy="24" rx="17" ry="13" fill="#2dd4bf" stroke="#134e4a" stroke-width="2"/><ellipse cx="116" cy="40" rx="16" ry="12" fill="#2dd4bf" stroke="#134e4a" stroke-width="2"/>${glowEyes(19,29,37,2.6,'#f0abfc')}${glowEyes(65,75,21,2.8,'#f0abfc')}${glowEyes(111,121,37,2.6,'#f0abfc')}<path d="M46 96 L52 80 L58 96Z M64 92 L70 74 L76 92Z M82 96 L88 80 L94 96Z" fill="#a5f3fc" stroke="#0e7490" stroke-width="1.5"/><path d="M14 46 Q24 50 34 46 M60 30 Q70 34 80 30 M106 46 Q116 50 126 46" stroke="#134e4a" stroke-width="2" fill="none"/>`,
+ imp:`${MS}<path d="M84 110 Q110 112 112 92 L104 96 L116 74 L100 90" stroke="#facc15" stroke-width="5" fill="none" stroke-linejoin="round"/><path d="M40 76 Q18 60 16 82 Q28 80 40 92Z" fill="#1e40af"/><path d="M100 76 Q122 60 124 82 Q112 80 100 92Z" fill="#1e40af"/><ellipse cx="70" cy="96" rx="30" ry="30" fill="#2563eb" stroke="#1e3a8a" stroke-width="3"/><path d="M50 72 L40 46 L60 66Z" fill="#facc15"/><path d="M90 72 L100 46 L80 66Z" fill="#facc15"/>${eyes(58,82,90,8,'#fef9c3','#1e3a8a')}<path d="M54 108 Q70 122 86 108 Q70 114 54 108Z" fill="#fff"/><ellipse cx="70" cy="40" rx="30" ry="12" fill="#cbd5e1" opacity=".9"/><path d="M64 42 L58 56 L66 54 L60 66" stroke="#facc15" stroke-width="3" fill="none"/>`,
+ knight:`${MS}<path d="M100 120 L134 30" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/><path d="M134 30 L128 46 L138 42Z" fill="#e2e8f0"/><circle cx="40" cy="108" r="22" fill="#fff"/><circle cx="70" cy="114" r="24" fill="#f8fafc"/><circle cx="100" cy="108" r="22" fill="#fff"/><path d="M42 98 Q42 64 70 62 Q98 64 98 98Z" fill="#e0f2fe" stroke="#64748b" stroke-width="3"/><path d="M48 60 Q48 26 70 24 Q92 26 92 60 Z" fill="#cbd5e1" stroke="#475569" stroke-width="3"/><rect x="54" y="40" width="32" height="7" rx="3" fill="#0f172a"/><rect x="58" y="41" width="9" height="5" fill="#38bdf8"/><rect x="73" y="41" width="9" height="5" fill="#38bdf8"/><path d="M70 24 Q76 6 90 10 Q80 14 78 26" fill="#ef4444"/><path d="M64 70 L70 92 L76 70" stroke="#facc15" stroke-width="3" fill="none"/>`,
+ griffin:`${MS}<path d="M52 72 Q12 40 4 70 Q22 70 20 86 Q38 80 46 96Z" fill="#fcd34d" stroke="#92400e" stroke-width="2"/><path d="M88 72 Q128 40 136 70 Q118 70 120 86 Q102 80 94 96Z" fill="#fcd34d" stroke="#92400e" stroke-width="2"/><ellipse cx="70" cy="104" rx="34" ry="24" fill="#d97706" stroke="#78350f" stroke-width="3"/><rect x="46" y="116" width="10" height="14" rx="4" fill="#92400e"/><rect x="84" y="116" width="10" height="14" rx="4" fill="#92400e"/><circle cx="70" cy="62" r="24" fill="#fff" stroke="#94a3b8" stroke-width="3"/><path d="M70 64 L90 70 L72 78Z" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>${eyes(60,76,56,5.5,'#fff','#1e293b')}<path d="M52 44 L48 30 L60 40 M88 44 L92 30 L80 40" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M20 20 L12 36 L22 34 L14 50" stroke="#facc15" stroke-width="3" fill="none"/><path d="M124 18 L118 32 L126 30 L120 44" stroke="#facc15" stroke-width="3" fill="none"/>`,
+ drake:`${MS}<path d="M100 110 Q130 116 132 96 Q120 104 108 100" fill="#dc2626"/><path d="M56 80 Q30 54 18 74 Q32 76 34 90Z" fill="#f97316" stroke="#7c2d12" stroke-width="2"/><ellipse cx="74" cy="104" rx="36" ry="22" fill="#dc2626" stroke="#7f1d1d" stroke-width="3"/><path d="M50 98 L60 108 L56 118 M86 96 L94 110 M72 92 L78 102 L74 112" stroke="#fde047" stroke-width="3" fill="none"/><path d="M44 96 Q30 64 50 50 Q72 40 82 60 Q86 74 70 82 Q58 86 52 98Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="3"/><path d="M52 52 L46 36 L58 46 M72 46 L76 30 L80 48" stroke="#fbbf24" stroke-width="4" stroke-linecap="round" fill="none"/>${glowEyes(58,72,60,3.5,'#fde047')}<path d="M62 74 Q70 78 78 72" stroke="#7f1d1d" stroke-width="3" fill="none"/><path d="M80 68 Q96 64 100 72 Q92 70 86 76" fill="#fb923c"/><rect x="56" y="118" width="10" height="12" rx="4" fill="#991b1b"/><rect x="84" y="118" width="10" height="12" rx="4" fill="#991b1b"/>`,
+ shade:`${MS}<circle cx="112" cy="70" r="14" fill="#c026d3" opacity=".4"/><circle cx="112" cy="70" r="8" fill="#e879f9"/><path d="M96 92 L110 76" stroke="#581c87" stroke-width="6" stroke-linecap="round"/><path d="M30 130 Q44 80 52 56 L88 56 Q96 80 110 130 Q90 120 70 130 Q50 120 30 130Z" fill="#3b0764" stroke="#1e1b4b" stroke-width="3"/><path d="M42 70 Q44 22 70 16 Q96 22 98 70 Q86 60 70 60 Q54 60 42 70Z" fill="#4c1d95" stroke="#1e1b4b" stroke-width="3"/><ellipse cx="70" cy="58" rx="20" ry="16" fill="#0f0a1f"/>${glowEyes(62,78,56,3.6,'#e879f9')}${starPath(70,96,7,'#a855f7')}`,
+ ignis:`<ellipse cx="70" cy="134" rx="56" ry="6" fill="rgba(0,0,0,.3)"/><path d="M44 66 Q4 18 0 60 Q12 58 10 74 Q24 66 26 84 Q36 74 44 90Z" fill="#b91c1c" stroke="#450a0a" stroke-width="2"/><path d="M96 66 Q136 18 140 60 Q128 58 130 74 Q116 66 114 84 Q104 74 96 90Z" fill="#b91c1c" stroke="#450a0a" stroke-width="2"/><ellipse cx="70" cy="104" rx="38" ry="28" fill="#dc2626" stroke="#450a0a" stroke-width="3"/><ellipse cx="70" cy="108" rx="22" ry="18" fill="#fca5a5"/><text x="70" y="117" text-anchor="middle" font-size="24" font-weight="900" fill="#7f1d1d" font-family="Georgia,serif">π</text><path d="M42 58 Q40 22 70 20 Q100 22 98 58 Q96 80 70 82 Q44 80 42 58Z" fill="#ef4444" stroke="#450a0a" stroke-width="3"/><path d="M48 32 Q34 10 30 4 Q46 12 56 26 M92 32 Q106 10 110 4 Q94 12 84 26" fill="#fbbf24" stroke="#92400e" stroke-width="2"/>${glowEyes(57,83,46,4.5,'#fde047')}<path d="M54 40 L64 44 M86 40 L76 44" stroke="#450a0a" stroke-width="3"/><ellipse cx="70" cy="66" rx="16" ry="9" fill="#7f1d1d"/><path d="M58 63 L61 69 L64 64 M76 64 L79 69 L82 63" fill="#fff"/><circle cx="64" cy="58" r="2" fill="#450a0a"/><circle cx="76" cy="58" r="2" fill="#450a0a"/><rect x="46" y="122" width="12" height="12" rx="4" fill="#7f1d1d"/><rect x="82" y="122" width="12" height="12" rx="4" fill="#7f1d1d"/><text x="22" y="40" font-size="14" fill="#fde047" font-weight="900">+</text><text x="110" y="44" font-size="14" fill="#fde047" font-weight="900">÷</text>`
+};
+function monsterSVG(id,cls){return `<svg class="${cls||'mon'}" viewBox="0 0 140 140" aria-hidden="true">${MONART[id]||MONART.slime}</svg>`}
+var SPELLART={
+ spark:`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="#fde047" opacity=".35"/><path d="M27 4 L12 27 H23 L19 44 L36 19 H25 Z" fill="#fff7ae" stroke="#b45309" stroke-width="2" stroke-linejoin="round"/></svg>`,
+ blast:`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="#e879f9" opacity=".35"/><circle cx="24" cy="24" r="12" fill="#f0abfc" stroke="#86198f" stroke-width="2"/>${starPath(24,24,9,'#fff')}</svg>`,
+ nova:`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#60a5fa" opacity=".35"/>${starPath(24,24,20,'#c7d2fe')}${starPath(24,24,11,'#fff')}</svg>`,
+ heal:`<svg viewBox="0 0 48 48"><path d="M24 4 L40 10 V24 Q40 38 24 44 Q8 38 8 24 V10 Z" fill="#a7f3d0" stroke="#065f46" stroke-width="2.5"/><path d="M24 15 V33 M15 24 H33" stroke="#059669" stroke-width="5" stroke-linecap="round"/></svg>`,
+ crystal:`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="#67e8f9" opacity=".35"/>${starPath(24,24,18,'#a5f3fc')}${starPath(24,24,9,'#fff')}</svg>`
+};
+
+
+var Q=window.QuestMath;
+var KEY='poru-spellbound-v1';
+var ZONES=[
+ {id:'woods',name:'Whispering Woods',emoji:'🌲',el:'nature',wild:['slime','goblin'],boss:'treant',lvl:1,chest:'hat_star',color:'#16a34a',desc:'A misty forest where slimes bounce and goblins hide in the moss.',
+  bg:'linear-gradient(#a7f3d0 0,#d9f99d 58%,#4d7c0f 58%,#365314 100%)',decor:'<circle cx="8%" cy="40%" r="40" fill="#15803d"/><circle cx="92%" cy="38%" r="46" fill="#166534"/><circle cx="20%" cy="30%" r="30" fill="#22c55e"/><circle cx="78%" cy="26%" r="26" fill="#22c55e"/>'},
+ {id:'caverns',name:'Crystal Caverns',emoji:'💎',el:'earth',wild:['batling','golem'],boss:'hydra',lvl:2,chest:'wand_crystal',color:'#0891b2',desc:'Glittering tunnels full of bats, rock giants and a three-headed hydra.',
+  bg:'linear-gradient(#1e1b4b 0,#4c1d95 58%,#3f3f46 58%,#18181b 100%)',decor:'<path d="M5% 58% L10% 30% L15% 58%Z" fill="#22d3ee" opacity=".7"/><path d="M84% 58% L89% 22% L95% 58%Z" fill="#a78bfa" opacity=".8"/><path d="M40% 0 L44% 16% L48% 0Z" fill="#67e8f9" opacity=".6"/>'},
+ {id:'citadel',name:'Sky Citadel',emoji:'☁️',el:'storm',wild:['imp','knight'],boss:'griffin',lvl:3,chest:'robe_moon',color:'#0284c7',desc:'Castle towers above the clouds, guarded by storm imps and cloud knights.',
+  bg:'linear-gradient(#38bdf8 0,#e0f2fe 58%,#f1f5f9 58%,#cbd5e1 100%)',decor:'<ellipse cx="15%" cy="22%" rx="50" ry="16" fill="#fff"/><ellipse cx="80%" cy="14%" rx="60" ry="18" fill="#fff"/><rect x="46%" y="20%" width="26" height="80" fill="#94a3b8"/><path d="M45% 20% L49% 6% L53% 20%Z" fill="#6366f1"/>'},
+ {id:'peak',name:"Dragon's Peak",emoji:'🌋',el:'fire',wild:['drake','shade'],boss:'ignis',lvl:4,chest:'hat_phoenix',color:'#dc2626',desc:'A smoking volcano. At the top waits Ignis, the Math Dragon!',
+  bg:'linear-gradient(#450a0a 0,#f97316 58%,#292524 58%,#0c0a09 100%)',decor:'<path d="M30% 58% L50% 12% L70% 58%Z" fill="#57534e"/><path d="M46% 20% L50% 12% L54% 20% Q50% 26% 46% 20%Z" fill="#fbbf24"/><circle cx="10%" cy="20%" r="4" fill="#fde047"/><circle cx="88%" cy="30%" r="3" fill="#fde047"/>'}
+];
+var MON={
+ slime:{name:'Slime',el:'nature',move:'Goo Splash'},goblin:{name:'Moss Goblin',el:'nature',move:'Club Bonk'},treant:{name:'Elder Treant',el:'nature',boss:1},
+ batling:{name:'Batling',el:'shadow',move:'Sonic Squeak'},golem:{name:'Stone Golem',el:'earth',move:'Rock Slam'},hydra:{name:'Crystal Hydra',el:'earth',boss:1},
+ imp:{name:'Storm Imp',el:'storm',move:'Zap Trick'},knight:{name:'Cloud Knight',el:'storm',move:'Sky Lance'},griffin:{name:'Tempest Griffin',el:'storm',boss:1},
+ drake:{name:'Lava Drake',el:'fire',move:'Magma Spit'},shade:{name:'Shadow Mage',el:'shadow',move:'Hex Orb'},ignis:{name:'Ignis the Math Dragon',el:'fire',boss:1}
+};
+var STARTERS={fox:{name:'Ember Fox',el:'fire',move:'Fire Pounce',emo:'🔥'},owl:{name:'Frost Owl',el:'ice',move:'Blizzard Hoot',emo:'❄️'},pup:{name:'Volt Pup',el:'storm',move:'Thunder Bark',emo:'⚡'}};
+var ELEMO={fire:'🔥',ice:'❄️',storm:'⚡',nature:'🌿',earth:'🪨',shadow:'🌑'};
+var BEATS={fire:['nature','ice'],ice:['storm','fire'],storm:['earth','shadow'],earth:['fire'],nature:['earth'],shadow:['nature']};
+function petInfo(id){return STARTERS[id]||MON[id]}
+var ITEMS={
+ wand_oak:{slot:'wand',name:'Oak Wand',cost:0,color:'#92400e',gem:'#fde047'},
+ wand_crystal:{slot:'wand',name:'Crystal Wand',cost:60,pow:.1,color:'#a5f3fc',gem:'#22d3ee'},
+ wand_storm:{slot:'wand',name:'Storm Staff',cost:150,pow:.2,color:'#475569',gem:'#facc15'},
+ wand_dragon:{slot:'wand',name:'Dragon Scepter',cost:320,pow:.35,color:'#991b1b',gem:'#f97316'},
+ hat_basic:{slot:'hat',name:'Apprentice Hat',cost:0},
+ hat_star:{slot:'hat',name:'Starlight Hat',cost:50,hp:6,style:'pointy',color:'#1e3a8a',star:1},
+ hat_crown:{slot:'hat',name:'Crown of Wits',cost:140,hp:14,style:'crown',color:'#facc15'},
+ hat_phoenix:{slot:'hat',name:'Phoenix Helm',cost:280,hp:25,style:'phoenix',color:'#dc2626'},
+ robe_basic:{slot:'robe',name:'Apprentice Robe',cost:0},
+ robe_moon:{slot:'robe',name:'Moonweave Robe',cost:90,hp:10,color:'#312e81',trim:'#c7d2fe',stars:1},
+ robe_ember:{slot:'robe',name:'Ember Robe',cost:170,hp:6,pow:.1,color:'#b91c1c',trim:'#fbbf24',flame:1},
+ robe_galaxy:{slot:'robe',name:'Galaxy Robe',cost:340,hp:30,pow:.1,color:'#1e1b4b',trim:'#f0abfc',stars:1}
+};
+var ROBES=['#7c3aed','#2563eb','#dc2626','#16a34a','#ea580c','#db2777','#0d9488','#334155'];
+var SPELLS=[
+ {id:'spark',name:'Spark Bolt',tier:'spark',base:12,d:'Quick problem · steady damage'},
+ {id:'blast',name:'Elemental Blast',tier:'blast',base:18,d:'Medium problem · pet assist!'},
+ {id:'nova',name:'Super Nova',tier:'nova',base:34,d:'Hard problem · HUGE damage'},
+ {id:'heal',name:'Healing Shield',tier:'heal',base:0,d:'Heal 35% + block next hit'}
+];
+/* ---------- storage ---------- */
+var store=load(),P=null,B=null,selZone=0,shopTab='wand',busy=false;
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.profiles)return s}catch(e){}return{v:1,muted:false,last:null,profiles:{sean:null,ian:null}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}}
+function newProfile(track,name,look,pet){return{track:track,name:name,look:look,lvl:1,xp:0,gold:25,crystals:3,unlocked:0,bosses:[0,0,0,0],chests:[0,0,0,0],inv:['wand_oak','hat_basic','robe_basic'],equip:{wand:'wand_oak',hat:'hat_basic',robe:'robe_basic'},pets:[{id:pet,lvl:1,xp:0}],active:0,stats:{correct:0,wrong:0,wins:0,caught:0}}}
+function gearSum(k){var s=0;for(var sl in P.equip){var it=ITEMS[P.equip[sl]];if(it&&it[k])s+=it[k]}return s}
+function maxHP(){return 80+10*(P.lvl-1)+gearSum('hp')}
+function power(){return 1+.07*(P.lvl-1)+gearSum('pow')}
+function xpNeed(l){return 30+25*(l-1)}
+function petNeed(l){return 25+20*(l-1)}
+function activePet(){return P.pets[P.active]||P.pets[0]}
+/* ---------- helpers ---------- */
+function $(s){return document.querySelector(s)}
+function el(id){return document.getElementById(id)}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function show(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.toggle('hidden',s.id!==id)});window.scrollTo(0,0)}
+function toast(t){document.querySelectorAll('.toast').forEach(function(x){x.remove()});var d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},1800)}
+/* ---------- sound (Web Audio, no files) ---------- */
+var AC=null;
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){AC=null}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+function tone(f,dur,type,vol,when,slide){if(store.muted)return;var c=ac();if(!c)return;var t=c.currentTime+(when||0),o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+dur);g.gain.setValueAtTime(vol||.12,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+dur+.05)}
+function noise(dur,vol){if(store.muted)return;var c=ac();if(!c)return;var b=c.createBuffer(1,Math.floor(c.sampleRate*dur),c.sampleRate),d=b.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);var s=c.createBufferSource(),g=c.createGain();s.buffer=b;g.gain.value=vol||.2;s.connect(g);g.connect(c.destination);s.start()}
+var SFX={click:function(){tone(700,.05,'square',.04)},correct:function(){tone(523,.1,'triangle',.14);tone(659,.1,'triangle',.14,.08);tone(784,.18,'triangle',.14,.16)},wrong:function(){tone(240,.28,'sawtooth',.07,0,130)},
+ cast:function(){tone(260,.4,'sawtooth',.06,0,1300)},hit:function(){noise(.25,.25);tone(120,.2,'square',.08,0,60)},heal:function(){[523,659,784,1046].forEach(function(f,i){tone(f,.18,'sine',.1,i*.07)})},
+ coin:function(){tone(988,.08,'square',.06);tone(1319,.2,'square',.06,.08)},level:function(){[523,659,784,1046,1319].forEach(function(f,i){tone(f,.2,'triangle',.13,i*.11)})},
+ ouch:function(){tone(180,.2,'square',.08,0,90)},catch:function(){[784,988,1175,1568].forEach(function(f,i){tone(f,.15,'sine',.12,i*.09)})}};
+function muteBtns(){document.querySelectorAll('.mute').forEach(function(b){b.textContent=store.muted?'🔇 Sound off':'🔊 Sound on'})}
+/* ---------- title ---------- */
+function renderTitle(){
+ P=null;var h='';
+ [['sean','Sean','Accelerated Math · Module 5'],['ian','Ian','4th Grade Math']].forEach(function(t){
+  var pr=store.profiles[t[0]];
+  h+='<div class="pcard '+t[0]+'"><span class="track">'+(t[0]==='sean'?'PLAYER 1':'PLAYER 2')+' · '+t[2]+'</span><h2>'+esc(pr?pr.name:t[1])+'</h2>';
+  if(pr){P=pr;h+='<div class="pv">'+wizardSVG(pr)+petSVG(activePet().id)+'</div><div class="stats">⭐ Level '+pr.lvl+' · 🪙 '+pr.gold+' · 🐾 '+pr.pets.length+' pets · 👑 '+pr.bosses.filter(Boolean).length+'/4 bosses</div><button class="btn" data-play="'+t[0]+'">PLAY ▶</button><br><button class="link" data-reset="'+t[0]+'">Start over</button>';P=null}
+  else h+='<div class="pv"><div class="egg">🧙</div></div><div class="stats">No wizard yet!</div><button class="btn" data-new="'+t[0]+'">CREATE WIZARD ✨</button>';
+  h+='</div>'});
+ el('profiles').innerHTML=h;show('title');
+}
+/* ---------- creator ---------- */
+var draft=null;
+function openCreator(track){draft={track:track,name:track==='sean'?'Sean':'Ian',look:{robe:track==='sean'?'#2563eb':'#7c3aed',hat:'pointy'},pet:'fox'};renderCreator();show('create')}
+function renderCreator(){
+ var fake={look:draft.look,equip:{wand:'wand_oak',hat:'hat_basic',robe:'robe_basic'}};
+ el('cPreview').innerHTML=wizardSVG(fake)+petSVG(draft.pet);
+ el('cTrack').textContent=draft.track==='sean'?'Sean · Accelerated Math (Module 5 rational numbers)':'Ian · 4th Grade (area, Missing Piece, multiply, divide, fractions)';
+ el('cName').value=draft.name;
+ el('cRobes').innerHTML=ROBES.map(function(c){return'<button class="sw'+(c===draft.look.robe?' on':'')+'" data-robe="'+c+'" style="background:'+c+'" aria-label="Robe color '+c+'"></button>'}).join('');
+ el('cHats').innerHTML=[['pointy','Pointy'],['wide','Wide Brim'],['floppy','Floppy']].map(function(h){return'<button class="opt'+(h[0]===draft.look.hat?' on':'')+'" data-hat="'+h[0]+'">'+h[1]+'</button>'}).join('');
+ el('cPets').innerHTML=Object.keys(STARTERS).map(function(k){var s=STARTERS[k];return'<button class="opt'+(k===draft.pet?' on':'')+'" data-pet="'+k+'">'+petSVG(k)+'<b>'+s.name+'</b><small>'+s.emo+' '+s.move+'</small></button>'}).join('');
+}
+/* ---------- map ---------- */
+function hudHTML(){
+ var need=xpNeed(P.lvl),ap=activePet();
+ return'<div class="hud">'+wizardSVG(P,'mini')+'<div class="who"><b>'+esc(P.name)+' · Lv '+P.lvl+'</b><div style="font-size:12px;opacity:.85">XP '+P.xp+'/'+need+' · ❤️ '+maxHP()+' · '+petInfo(ap.id).name+' Lv '+ap.lvl+'</div><div class="xpbar"><i style="width:'+Math.min(100,P.xp/need*100)+'%"></i></div></div><div class="money"><span id="hudGold">🪙 '+P.gold+'</span><span>💎 '+P.crystals+'</span></div></div>';
+}
+function renderMap(){
+ el('mapHud').innerHTML=hudHTML();
+ var pos=[[70,146],[150,66],[230,140],[298,58]],path='M70 146 C 100 146, 120 70, 150 66 S 205 138, 230 140 S 275 60, 298 58',g='';
+ ZONES.forEach(function(z,i){var lk=i>P.unlocked,p=pos[i];
+  g+='<g class="zn'+(i===selZone?' sel':'')+'" data-zone="'+i+'" tabindex="0" role="button" aria-label="'+z.name+'"><circle class="ring" cx="'+p[0]+'" cy="'+p[1]+'" r="34" fill="none" stroke="transparent"/><circle cx="'+p[0]+'" cy="'+p[1]+'" r="29" fill="'+(lk?'#475569':z.color)+'" stroke="#fff" stroke-width="3"/><text x="'+p[0]+'" y="'+(p[1]+10)+'" text-anchor="middle" font-size="28">'+(lk?'🔒':z.emoji)+'</text>'+(P.bosses[i]?'<text x="'+(p[0]+22)+'" y="'+(p[1]-18)+'" font-size="18">👑</text>':'')+'<text x="'+p[0]+'" y="'+(p[1]+(i%2?-40:48))+'" text-anchor="middle" font-size="12" font-weight="900" fill="#fff" stroke="#1e1b4b" stroke-width="3" paint-order="stroke">'+z.name+'</text></g>'});
+ el('worldmap').innerHTML='<defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4338ca"/><stop offset="1" stop-color="#0f172a"/></linearGradient></defs><rect width="360" height="200" fill="url(#mg)"/><circle cx="30" cy="30" r="2" fill="#fff"/><circle cx="200" cy="20" r="1.5" fill="#fff"/><circle cx="330" cy="150" r="2" fill="#fff"/><circle cx="100" cy="180" r="1.5" fill="#fff"/><path d="'+path+'" stroke="#fde047" stroke-width="5" stroke-dasharray="2 10" stroke-linecap="round" fill="none" opacity=".8"/>'+g;
+ var z=ZONES[selZone],lk=selZone>P.unlocked,h='<div class="zonecard" style="background:'+z.bg+'"><div class="zt"><h2>'+z.emoji+' '+z.name+'</h2><p>'+z.desc+'</p></div>';
+ if(lk)h+='<div class="lock">🔒 Defeat '+MON[ZONES[selZone-1].boss].name+' in '+ZONES[selZone-1].name+' to unlock!</div>';
+ else{h+='<div class="monrow">'+z.wild.map(function(m){return monsterSVG(m)}).join('')+monsterSVG(z.boss)+'</div><div class="zacts"><button class="btn" data-act="wild">⚔️ Find a wild monster</button><button class="btn alt" data-act="chest">🎁 '+(P.chests[selZone]?'Treasure chest (opened)':'Treasure chest — solve to unlock!')+'</button><button class="btn red" data-act="boss">👑 '+(P.bosses[selZone]?'Rematch: ':'BOSS: ')+MON[z.boss].name+'</button></div>'}
+ el('zonePanel').innerHTML=h+'</div>';
+ show('map');
+}
+/* ---------- question card ---------- */
+var curProblem=null;
+function cardHTML(p,label){
+ var long=!p.pure;
+ return'<div class="qcard"><span class="qspell">'+(label||'')+'</span><span class="qtopic">'+esc(p.topic)+'</span><div class="qtext'+(long?' long':'')+'">'+p.q+(p.pure?' = ?':'')+'</div>'+(p.diagram||'')+'<div class="choices">'+p.choices.map(function(c,i){return'<button class="choice" data-ch="'+i+'">'+c+'</button>'}).join('')+'</div><div class="hintslot"></div></div>';
+}
+function askIn(container,tier,label){
+ return new Promise(function(resolve){
+  var p=Q.generate(P.track,tier);curProblem=p;container.innerHTML=cardHTML(p,label);
+  var done=false;
+  container.querySelectorAll('.choice').forEach(function(b){b.onclick=function(){
+   if(done)return;done=true;var i=+b.dataset.ch,ok=i===p.answer;
+   container.querySelectorAll('.choice').forEach(function(x){x.disabled=true});
+   container.querySelectorAll('.choice')[p.answer].classList.add('right');
+   if(ok){SFX.correct();P.stats.correct++;setTimeout(function(){resolve(true)},520)}
+   else{b.classList.add('wrong');SFX.wrong();P.stats.wrong++;
+    container.querySelector('.hintslot').innerHTML='<div class="hintbox">Not quite! Correct answer: <b>'+p.choices[p.answer]+'</b><br>💡 '+p.hint+'<button class="btn green gotit">Got it ▶</button></div>';
+    var g=container.querySelector('.gotit');g.onclick=function(){resolve(false)};g.scrollIntoView({block:'nearest',behavior:'smooth'})}
+  }});
+ });
+}
+/* ---------- modal ---------- */
+function modal(html){var m=el('modal');m.innerHTML='<div class="mbox">'+html+'</div>';m.classList.remove('hidden');return m.querySelector('.mbox')}
+function closeModal(){el('modal').classList.add('hidden');el('modal').innerHTML=''}
+/* ---------- rewards ---------- */
+function gainXP(x){P.xp+=x;var ups=0;while(P.xp>=xpNeed(P.lvl)){P.xp-=xpNeed(P.lvl);P.lvl++;ups++}return ups}
+function petXP(x){var ap=activePet();ap.xp+=x;var up=0;while(ap.xp>=petNeed(ap.lvl)){ap.xp-=petNeed(ap.lvl);ap.lvl++;up++}return up}
+/* ---------- battle ---------- */
+function startBattle(boss){
+ var z=ZONES[selZone],id=boss?z.boss:pick(z.wild),m=MON[id],lvl=boss?z.lvl*2+1:z.lvl*2-1+ri(0,1),max=Math.round((30+lvl*10)*(boss?2.1:1));
+ var mx=maxHP();
+ B={z:selZone,boss:!!boss,id:id,m:m,lvl:lvl,hp:max,max:max,atk:(4+lvl*1.4)*(boss?1.25:1),php:mx,pmax:mx,streak:0,charge:0,shield:0,over:false};
+ el('arena').style.background=z.bg;
+ el('arena').innerHTML='<svg class="decor" aria-hidden="true">'+z.decor+'</svg><div class="hpbox l"><b>'+esc(P.name)+' Lv '+P.lvl+' <span id="shIcon"></span></b><div class="hpbar"><i id="pHP"></i></div><span id="pHPt"></span></div><div class="hpbox r"><b>'+(B.boss?'👑 ':'')+m.name+' Lv '+lvl+' '+ELEMO[m.el]+'</b><div class="hpbar"><i id="mHP"></i></div><span id="mHPt"></span></div><div class="fighter me" id="fMe">'+wizardSVG(P)+'<div class="shield hidden" id="shield"></div></div><div class="fighter pet" id="fPet">'+petSVG(activePet().id)+'</div><div class="fighter foe'+(B.boss?' boss':'')+'" id="fFoe">'+monsterSVG(id)+'</div>';
+ updateBars();show('battle');
+ blog(B.boss?'👑 '+m.name+' blocks the path! Pick a spell!':'A wild '+m.name+' appeared! Pick a spell!');
+ spellPanel();
+}
+function blog(t){el('blog').innerHTML=t}
+function updateBars(){var a=Math.max(0,B.php)/B.pmax,b=Math.max(0,B.hp)/B.max;el('pHP').style.width=a*100+'%';el('pHP').classList.toggle('low',a<.3);el('mHP').style.width=b*100+'%';el('mHP').classList.toggle('low',b<.3);el('pHPt').textContent=Math.max(0,B.php)+' / '+B.pmax+' HP';el('mHPt').textContent=Math.max(0,B.hp)+' / '+B.max+' HP';el('shield').classList.toggle('hidden',!B.shield);el('shIcon').textContent=B.shield?'🛡️':''}
+function owned(id){return P.pets.some(function(p){return p.id===id})}
+function canCatch(){return !B.boss&&B.hp<=B.max*.35&&P.crystals>0&&!owned(B.id)}
+function spellPanel(){
+ var mult=Math.round(Math.min(B.streak,5)*10);
+ var h='<div class="status"><span>🔥 Streak '+B.streak+(mult?' (+'+mult+'% dmg)':'')+'</span><span>Nova charge <span class="pips">'+[0,1,2].map(function(i){return'<i class="'+(i<B.charge?'on':'')+'"></i>'}).join('')+'</span></span></div><div class="spells">';
+ SPELLS.forEach(function(s){var lockd=s.id==='nova'&&B.charge<3;h+='<button class="spell '+s.id+(lockd?' locked':'')+'" data-spell="'+s.id+'">'+SPELLART[s.id]+'<span>'+s.name+'<small>'+(lockd?'Charge with 3 correct answers':s.d)+'</small></span></button>'});
+ h+='</div><div class="extra">'+(canCatch()?'<button class="btn alt" data-catch="1">💎 Toss Star Crystal ('+P.crystals+')</button>':'')+(!B.boss?'<button class="btn red" data-flee="1">🏃 Run</button>':'')+'</div>';
+ el('bpanel').innerHTML=h;
+}
+function center(node){var a=el('arena').getBoundingClientRect(),r=node.getBoundingClientRect();return{x:r.left-a.left+r.width/2,y:r.top-a.top+r.height/2}}
+function floatText(node,txt,color,small){var c=center(node),d=document.createElement('div');d.className='float'+(small?' small':'');d.style.left=c.x+'px';d.style.top=(c.y-30)+'px';d.style.color=color;d.textContent=txt;el('arena').appendChild(d);setTimeout(function(){d.remove()},1150)}
+function burst(node,color){var c=center(node),d=document.createElement('div');d.className='burst';d.style.left=c.x+'px';d.style.top=c.y+'px';d.style.background='radial-gradient(circle,'+color+' 0,transparent 70%)';el('arena').appendChild(d);setTimeout(function(){d.remove()},520)}
+function anim(node,cls,ms){node.classList.remove(cls);void node.offsetWidth;node.classList.add(cls);setTimeout(function(){node.classList.remove(cls)},ms||500)}
+function projectile(fromNode,toNode,art,ms){return new Promise(function(res){var a=center(fromNode),b=center(toNode),d=document.createElement('div');d.className='proj';d.innerHTML=art;d.style.left=a.x+'px';d.style.top=(a.y-20)+'px';el('arena').appendChild(d);requestAnimationFrame(function(){requestAnimationFrame(function(){d.style.transform='translate('+(b.x-a.x)+'px,'+(b.y-a.y+20)+'px) scale(1.4)'})});setTimeout(function(){d.remove();res()},ms||470)})}
+async function onSpell(id){
+ if(busy||B.over)return;
+ var s=SPELLS.filter(function(x){return x.id===id})[0];
+ if(id==='nova'&&B.charge<3){toast('Super Nova needs 3 correct answers to charge! ⚡');return}
+ busy=true;SFX.click();blog(s.name+'! Solve it to cast!');
+ var ok=await askIn(el('bpanel'),s.tier,SPELLS.indexOf(s)>=0?s.name:'');
+ if(ok){B.streak++;if(id==='nova')B.charge=0;else B.charge=Math.min(3,B.charge+1);await cast(s)}
+ else{B.streak=0;blog('The spell fizzled! 💨')}
+ if(B.over){busy=false;return}
+ if(B.hp<=0){await victory(false);busy=false;return}
+ await monsterTurn();busy=false;
+}
+async function cast(s){
+ var me=el('fMe'),foe=el('fFoe'),pet=el('fPet');
+ if(s.id==='heal'){var amt=Math.round(B.pmax*.35);B.php=Math.min(B.pmax,B.php+amt);B.shield=.5;SFX.heal();anim(me,'hop');burst(me,'#6ee7b7');floatText(me,'+'+amt+' HP','#4ade80');updateBars();blog('✨ Healed '+amt+' HP and raised a shield!');await sleep(700);return}
+ anim(me,'cast',400);SFX.cast();
+ await projectile(me,foe,SPELLART[s.id],s.id==='nova'?620:470);
+ var mult=1+.1*Math.min(B.streak-1,5),dmg=Math.max(1,Math.round(s.base*power()*mult*(.9+Math.random()*.2)));
+ B.hp-=dmg;SFX.hit();anim(foe,'hit',450);anim(el('arena'),'shake',380);burst(foe,s.id==='nova'?'#93c5fd':s.id==='blast'?'#f0abfc':'#fde047');
+ floatText(foe,'-'+dmg+(s.id==='nova'?' 💥':''),s.id==='nova'?'#93c5fd':'#fde047');updateBars();
+ blog((s.id==='nova'?'💥 SUPER NOVA! ':'')+s.name+' hits for '+dmg+'!'+(B.streak>1?' 🔥 x'+B.streak+' streak!':''));
+ await sleep(420);
+ if((s.id==='blast'||s.id==='nova')&&B.hp>0){
+  var ap=activePet(),pi=petInfo(ap.id),sup=(BEATS[pi.el]||[]).indexOf(B.m.el)>=0,pd=Math.round((5+2*ap.lvl)*(sup?1.5:1));
+  anim(pet,'hop');await projectile(pet,foe,'<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="14" fill="#fff" opacity=".9"/><text x="24" y="31" text-anchor="middle" font-size="20">'+ELEMO[pi.el]+'</text></svg>',380);
+  B.hp-=pd;SFX.hit();anim(foe,'hit');floatText(foe,'-'+pd+(sup?' Super!':''),'#fb923c',sup);updateBars();
+  blog(pi.name+' uses '+(pi.move||'Pet Strike')+' for '+pd+'!'+(sup?' Super effective! '+ELEMO[pi.el]:''));await sleep(450);
+ }
+}
+async function monsterTurn(){
+ if(B.hp<=0||B.over)return;
+ await sleep(450);var foe=el('fFoe'),me=el('fMe');anim(foe,'lunge',450);await sleep(220);
+ if(Math.random()<.1){floatText(me,'MISS!','#e2e8f0');blog(B.m.name+' missed! 😅')}
+ else{var raw=Math.round(B.atk*(.85+Math.random()*.3)),blocked=B.shield?Math.round(raw*B.shield):0,dmg=raw-blocked;B.shield=0;B.php-=dmg;SFX.ouch();anim(el('arena'),'shake');anim(me,'hit');floatText(me,'-'+dmg,'#f87171');blog(B.m.name+' attacks for '+dmg+'!'+(blocked?' 🛡️ Shield blocked '+blocked+'!':''))}
+ updateBars();await sleep(500);
+ if(B.php<=0){defeat();return}
+ spellPanel();
+}
+async function onCatch(){
+ if(busy||!canCatch())return;busy=true;P.crystals--;save();SFX.click();blog('💎 Solve it to power the Star Crystal!');
+ var ok=await askIn(el('bpanel'),'spark','💎 Catch');
+ if(ok){var foe=el('fFoe');await projectile(el('fMe'),foe,SPELLART.crystal,500);SFX.catch();foe.classList.add('faint');burst(foe,'#67e8f9');await sleep(700);P.pets.push({id:B.id,lvl:Math.max(1,B.lvl-1),xp:0});P.stats.caught++;await victory(true);busy=false;return}
+ blog('The crystal cracked! 💔');await monsterTurn();busy=false;
+}
+async function victory(caught){
+ B.over=true;var foe=el('fFoe');if(!caught){foe.classList.add('faint');await sleep(650)}
+ var gold=B.boss?60*(B.z+1):8+4*B.lvl+ri(0,5),xp=(B.boss?3:1)*(12+6*B.lvl);
+ P.gold+=gold;P.stats.wins++;var ups=gainXP(xp),pup=petXP(Math.round(xp/2));
+ var first=false;if(B.boss&&!P.bosses[B.z]){P.bosses[B.z]=1;first=true;if(B.z<3)P.unlocked=Math.max(P.unlocked,B.z+1)}
+ save();SFX.coin();if(ups)setTimeout(SFX.level,350);
+ var h='<h2>'+(caught?'Caught! 🎉':B.boss?'Boss Defeated! 👑':'Victory! ✨')+'</h2><div class="art">'+(caught?monsterSVG(B.id):wizardSVG(P))+'</div>';
+ if(caught)h+='<div class="rw">'+B.m.name+' joined your pet team!</div>';
+ h+='<div class="rw">+'+gold+' 🪙 gold &nbsp; +'+xp+' ⭐ XP</div>';
+ if(ups)h+='<div class="lvup">⭐ LEVEL UP! You are now Level '+P.lvl+'! More HP and spell power!</div>';
+ if(pup)h+='<div class="rw">🐾 '+petInfo(activePet().id).name+' grew to Lv '+activePet().lvl+'!</div>';
+ if(first&&B.z<3)h+='<div class="lvup">🗺️ New zone unlocked: '+ZONES[B.z+1].name+'!</div>';
+ if(first&&B.z===3)h+='<div class="lvup">🏆 YOU BEAT IGNIS THE MATH DRAGON! You are a Grand Math Wizard!</div>';
+ var rec=!caught&&!B.boss&&!owned(B.id)&&P.crystals>0;
+ h+='<div class="btns">'+(rec?'<button class="btn alt" id="recBtn">💎 Recruit '+B.m.name+' (1 crystal + 1 problem)</button>':'')+'<button class="btn" id="toMap">Back to the map ▶</button></div>';
+ var box=modal(h);
+ el('toMap').onclick=function(){closeModal();if(first&&B.z<3)selZone=B.z+1;renderMap()};
+ if(rec)el('recBtn').onclick=async function(){
+  P.crystals--;save();box.innerHTML='<h2>Recruit '+B.m.name+'</h2><div class="art">'+monsterSVG(B.id)+'</div><div id="recQ"></div>';
+  var ok=await askIn(el('recQ'),'spark','💎 Recruit');
+  if(ok){P.pets.push({id:B.id,lvl:Math.max(1,B.lvl-1),xp:0});P.stats.caught++;save();SFX.catch();box.innerHTML='<h2>New Pet! 🐾</h2><div class="art">'+monsterSVG(B.id)+'</div><div class="rw">'+B.m.name+' joined your team! Swap pets on the Pets page.</div><div class="btns"><button class="btn" id="toMap2">Back to the map ▶</button></div>'}
+  else box.innerHTML='<h2>It ran away!</h2><div class="rw">No worries — every mistake is practice. Try again next battle!</div><div class="btns"><button class="btn" id="toMap2">Back to the map ▶</button></div>';
+  el('toMap2').onclick=function(){closeModal();renderMap()};
+ };
+}
+function defeat(){
+ B.over=true;save();el('fMe').classList.add('faint');
+ setTimeout(function(){var b=modal('<h2>Oof! You fainted 💫</h2><div class="art">'+monsterSVG(B.id)+'</div><div class="rw">Your wizard rests at camp and heals up. Tip: use 🛡️ Healing Shield when your HP gets low!</div><div class="btns"><button class="btn" id="toMap">Back to the map ▶</button></div>');el('toMap').onclick=function(){closeModal();renderMap()}},700);
+}
+async function openChest(){
+ var z=ZONES[selZone];
+ if(P.chests[selZone]){var b0=modal('<h2>🎁 Empty Chest</h2><div class="rw">You already found this treasure! Beat monsters for more gold.</div><div class="btns"><button class="btn" id="cx">OK</button></div>');el('cx').onclick=closeModal;return}
+ var box=modal('<h2>🎁 Locked Chest</h2><div class="rw">Solve the magic lock to open it!</div><div id="chestQ"></div>');
+ var ok=await askIn(el('chestQ'),'blast','🔐 Lock');
+ if(!ok){box.innerHTML='<h2>Still locked 🔒</h2><div class="rw">Almost! Try the lock again anytime.</div><div class="btns"><button class="btn" id="cx">OK</button></div>';el('cx').onclick=function(){closeModal();renderMap()};return}
+ var gold=40*(selZone+1),it=ITEMS[z.chest],has=P.inv.indexOf(z.chest)>=0;
+ P.gold+=gold;P.crystals+=2;P.chests[selZone]=1;if(!has){P.inv.push(z.chest);P.equip[it.slot]=z.chest}save();SFX.coin();
+ box.innerHTML='<h2>Treasure! 🎉</h2><div class="art">'+wizardSVG(P)+'</div><div class="rw">+'+gold+' 🪙 &nbsp; +2 💎 Star Crystals</div>'+(!has?'<div class="lvup">New gear: '+it.name+' (equipped!)</div>':'')+'<div class="btns"><button class="btn" id="cx">Awesome! ▶</button></div>';
+ el('cx').onclick=function(){closeModal();renderMap()};
+}
+/* ---------- shop ---------- */
+function statTxt(it){var a=[];if(it.pow)a.push('+'+Math.round(it.pow*100)+'% spell power');if(it.hp)a.push('+'+it.hp+' max HP');return a.join(' · ')||'Starter gear'}
+function renderShop(){
+ el('shopHud').innerHTML=hudHTML();
+ el('shopTabs').innerHTML=[['wand','🪄 Wands'],['hat','🎩 Hats'],['robe','👘 Robes'],['item','💎 Items']].map(function(t){return'<button class="'+(t[0]===shopTab?'on':'')+'" data-tab="'+t[0]+'">'+t[1]+'</button>'}).join('');
+ var h='';
+ if(shopTab==='item'){h='<div class="item">'+SPELLART.crystal.replace('<svg','<svg style="width:70px;height:70px"')+'<div class="nm">Star Crystal</div><div class="st">Catch or recruit monster pets. You have '+P.crystals+'.</div><button class="btn" data-buy="crystal">Buy · 25 🪙</button></div>'}
+ else Object.keys(ITEMS).forEach(function(k){var it=ITEMS[k];if(it.slot!==shopTab)return;var have=P.inv.indexOf(k)>=0,eq=P.equip[it.slot]===k,o={};o[it.slot]=k;
+  h+='<div class="item'+(eq?' eq':'')+'">'+wizardSVG(P,'wiz',o)+'<div class="nm">'+it.name+'</div><div class="st">'+statTxt(it)+'</div>'+(eq?'<button class="btn green" disabled>Equipped ✓</button>':have?'<button class="btn green" data-equip="'+k+'">Equip</button>':'<button class="btn" data-buy="'+k+'">Buy · '+it.cost+' 🪙</button>')+'</div>'});
+ el('shopGrid').innerHTML=h;show('shop');
+}
+function buy(k){
+ if(k==='crystal'){if(P.gold<25){toast('Not enough gold! Win battles to earn more 🪙');return}P.gold-=25;P.crystals++;SFX.coin();save();renderShop();toast('+1 💎 Star Crystal!');return}
+ var it=ITEMS[k];if(P.inv.indexOf(k)>=0)return;if(P.gold<it.cost){toast('Need '+(it.cost-P.gold)+' more gold! ⚔️');return}
+ P.gold-=it.cost;P.inv.push(k);P.equip[it.slot]=k;SFX.coin();save();renderShop();toast('You got the '+it.name+'! ✨');
+}
+/* ---------- pets ---------- */
+function renderPets(){
+ el('petsHud').innerHTML=hudHTML();
+ el('petGrid').innerHTML=P.pets.map(function(p,i){var pi=petInfo(p.id),act=i===P.active;return'<div class="item petcard'+(act?' eq':'')+'">'+petSVG(p.id,'petart')+'<div class="nm">'+pi.name+'</div><div class="st">'+ELEMO[pi.el]+' '+pi.el+' · Lv '+p.lvl+' · '+(pi.move||'Pet Strike')+'</div>'+(act?'<button class="btn green" disabled>Active ✓</button>':'<button class="btn" data-active="'+i+'">Make active</button>')+'</div>'}).join('');
+ show('pets');
+}
+/* ---------- events ---------- */
+document.addEventListener('click',function(e){
+ var t=e.target.closest('button,[data-zone]');if(!t)return;var d=t.dataset;
+ if(t.classList.contains('mute')){store.muted=!store.muted;save();muteBtns();if(!store.muted)SFX.click();return}
+ if(d.play){P=store.profiles[d.play];store.last=d.play;save();selZone=Math.min(P.unlocked,selZone);SFX.click();renderMap();return}
+ if(d.new){openCreator(d.new);return}
+ if(d.reset){if(confirm('Start over with a brand-new wizard for '+(d.reset==='sean'?'Sean':'Ian')+'? This erases this wizard only.')){store.profiles[d.reset]=null;save();renderTitle()}return}
+ if(d.robe){draft.look.robe=d.robe;renderCreator();return}
+ if(d.hat){draft.look.hat=d.hat;renderCreator();return}
+ if(d.pet){draft.pet=d.pet;renderCreator();return}
+ if(t.id==='cGo'){draft.name=(el('cName').value||'').trim().slice(0,16)||(draft.track==='sean'?'Sean':'Ian');store.profiles[draft.track]=newProfile(draft.track,draft.name,draft.look,draft.pet);store.last=draft.track;P=store.profiles[draft.track];save();selZone=0;SFX.level();renderMap();return}
+ if(t.id==='cBack'||d.nav==='title'){renderTitle();return}
+ if(d.zone!==undefined){selZone=+d.zone;SFX.click();renderMap();return}
+ if(d.act==='wild'){startBattle(false);return}
+ if(d.act==='boss'){startBattle(true);return}
+ if(d.act==='chest'){openChest();return}
+ if(d.nav==='map'){renderMap();return}
+ if(d.nav==='shop'){renderShop();return}
+ if(d.nav==='pets'){renderPets();return}
+ if(d.tab){shopTab=d.tab;renderShop();return}
+ if(d.buy){buy(d.buy);return}
+ if(d.equip){var it=ITEMS[d.equip];P.equip[it.slot]=d.equip;save();SFX.click();renderShop();return}
+ if(d.active!==undefined){P.active=+d.active;save();SFX.click();renderPets();toast(petInfo(activePet().id).name+' is ready to battle!');return}
+ if(d.spell){onSpell(d.spell);return}
+ if(d.catch){onCatch();return}
+ if(d.flee){if(busy)return;B.over=true;toast('You escaped safely! 🏃');renderMap();return}
+});
+document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.zone!==undefined){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+window.__QUEST={get store(){return store},get P(){return P},get B(){return B},get problem(){return curProblem},Q:Q,ITEMS:ITEMS};
+muteBtns();renderTitle();
+
+</script>
+</body>
+</html>
