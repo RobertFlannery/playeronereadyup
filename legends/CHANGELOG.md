@@ -1,5 +1,10 @@
 # Changelog — Math Legends
 
+## New champion and arena models from the Dec 17 delivery
+- Added the delivery's code-built models: nova-model.js (Nova), champions-v2.js (Cipher, Rumble, Quill, Blaze, Frost), world-models.js (arena, towers, nexus bases, minions, Emerald Golem), and the delivery's patched engine3d.js hooks. The three model scripts load before engine3d.js.
+- nova-animations.js is included for reference (used by the delivery's Nova.glb export tool); the game does not load it.
+- Question packs and gameplay unchanged: Ian's 4th-Grade Pack (100), Sean's Module 5 Pack (100), Alpha 1 sample (4). The delivery's math-before-every-attack change was not included.
+
 ## Milestone 1 + Milestone 2 Foundation (Dec 17, 2026)
 ### Gameplay & Stability (Milestone 1)
 - Fixed the `" suis"` typo in Alpha 1's inline `6 × 7` question (now matches `math-questions.json` with `"40"`).
